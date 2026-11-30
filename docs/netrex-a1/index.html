@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>膨大な紙・FAXをExcelに変換｜ビズリポ</title>
+<meta name="description" content="FAXで届く価格改定表から、紙のカタログ、倉庫にある商品の情報まで。倉庫作業・読み取り・データ化を一括で代行し、業務で使えるデータに整えます。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://bizzrepo.com/">
+<meta property="og:title" content="膨大な紙・FAXをExcelに変換｜ビズリポ">
+<meta property="og:description" content="FAXで届く価格改定表から、紙のカタログ、倉庫にある商品の情報まで。倉庫作業・読み取り・データ化を一括で代行し、業務で使えるデータに整えます。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/fv_paper.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c:#0babe0; --c-d:#007caa; --t:#078fc2; --t-s:#006a92; --c-l:#e6f7fc; --c-ll:#f2fbfe;
+  --o:#ed6d1d; --o-d:#d65c10; --o-s:#c2500a;
+  --ink:#333; --ink2:#555; --mute:#767676; --line:#dde3e7; --g:#f7f7f7;
+  --hd:76px; --h2:32px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hd) + 8px)}
+body{margin:0;font-family:"Noto Sans JP",sans-serif;color:var(--ink);font-size:16px;line-height:1.9;font-weight:400;background:#fff;-webkit-text-size-adjust:100%;line-break:strict}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3{margin:0}
+.nb{white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.hd{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--hd);background:#fff;border-top:4px solid var(--c);transition:box-shadow .3s}
+.hd.is-on{box-shadow:0 2px 14px rgba(0,40,60,.10)}
+.hd__in{height:100%;max-width:1320px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:28px}
+.hd__logo{display:block;width:178px;flex:none}
+.hd__nav{margin-left:auto;display:flex;gap:28px}
+.hd__nav a{font-size:15px;font-weight:500;text-decoration:none;position:relative;padding:6px 0}
+.hd__nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--c);transform:scaleX(0);transition:transform .25s}
+.hd__nav a:hover::after,.hd__nav a[aria-current="true"]::after{transform:scaleX(1)}
+.hd__btns{display:flex;gap:12px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;text-decoration:none;color:#fff;font-weight:700;transition:background .2s,transform .2s}
+.pill span{text-align:center}
+.pill::before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff;flex:none}
+.pill:hover{transform:translateY(-1px)}
+.pill:focus-visible,.hd__nav a:focus-visible,.hd__logo:focus-visible{outline:3px solid var(--c-d);outline-offset:3px}
+.pill--s{height:40px;padding:0 22px;font-size:14px}
+.pill--c{background:var(--c-d)}.pill--c:hover{background:#006a92}
+.pill--o{background:var(--o-s)}.pill--o:hover{background:#a84506}
+.pill--l{min-height:64px;padding:12px 44px;font-size:18px;box-shadow:0 6px 18px rgba(194,80,10,.25)}
+.fv{position:relative;padding-top:var(--hd);overflow:hidden;background:#fff}
+.fv__photo{position:absolute;inset:0;z-index:0;margin:0}
+.fv__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.fv__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.92) 42%,rgba(255,255,255,.55) 70%,rgba(255,255,255,.35) 100%)}
+.fv__in{position:static;max-width:1240px;margin:0 auto;padding:88px 40px 96px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"main vis" "cta vis";column-gap:56px;align-items:center}
+.fv__main,.fv__vis,.fv__cta{position:relative;z-index:1}
+.fv__main{grid-area:main;align-self:end}
+.fv__vis{grid-area:vis}
+.fv__cta{grid-area:cta;align-self:start;margin-top:36px}
+.h1{font-weight:900;line-height:1.38;letter-spacing:.01em}
+.h1__a{display:block;font-size:50px}
+.h1__a em{font-style:normal;color:var(--t)}
+.h1__b{display:block;font-size:24px;font-weight:700;line-height:1.6;margin-top:16px}
+.fv__lead{margin-top:24px;font-size:16px;line-height:2;color:var(--ink);max-width:36em}
+.cv{background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(0,50,80,.16);padding:28px 28px 24px}
+.cv__row{display:grid;grid-template-columns:118px 40px minmax(0,1fr);align-items:center}
+.cv__src{display:grid;gap:10px}
+.cv__src li{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--ink2);line-height:1.4}
+.cv__src svg{width:34px;height:34px;flex:none}
+.cv__arw{width:28px;height:28px;justify-self:center}
+.cv__tbl{border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:12px}
+.cv__tbl div{display:grid;grid-template-columns:1.4fr 1fr .8fr}
+.cv__tbl div span{padding:9px 10px;border-right:1px solid var(--line)}
+.cv__tbl div span:last-child{border-right:0}
+.cv__tbl .th{background:var(--c-d);color:#fff;font-weight:700}
+.cv__tbl .tr{border-top:1px solid var(--line)}
+.cv__tbl .tr span::before{content:"";display:block;height:7px;margin:5px 0;border-radius:4px;background:#d7e8ef}
+.cv__tbl .tr:nth-child(odd){background:var(--c-ll)}
+.cv__steps{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:700;flex-wrap:wrap}
+.cv__steps .st{padding:6px 14px;border-radius:6px;background:var(--c-l);color:var(--t-s)}
+.cv__steps .st--out{background:var(--c-d);color:#fff}
+.cv__steps svg{width:22px;height:14px}
+.sec{padding:112px 0}
+.sec--g{background:var(--g)}
+.sec--c{background:var(--c-l)}
+.h2{font-size:var(--h2);font-weight:700;line-height:1.5;text-align:center;color:var(--t);letter-spacing:.02em}
+.h2-lead{max-width:780px;margin:20px auto 0;text-align:center;font-size:16px;color:var(--ink)}
+.sec__body{margin-top:56px}
+.iss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:980px;margin-left:auto;margin-right:auto}
+.iss__card{background:#fff;border-radius:12px;padding:36px 36px 34px;box-shadow:0 4px 16px rgba(0,40,60,.06)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--t-s);background:var(--c-l);border-radius:4px;padding:2px 10px;line-height:1.7}
+.iss__t{margin-top:14px;font-size:21px;font-weight:700;line-height:1.55}
+.iss__b{margin-top:14px;font-size:15px;color:var(--ink2)}
+.iss__close{max-width:980px;margin:48px auto 0;text-align:center;font-size:20px;font-weight:700;line-height:1.7}
+.iss__close span.u{background:linear-gradient(transparent 62%,#bfeaf8 62%)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;max-width:980px;margin:0 auto;counter-reset:s}
+.steps3 li{position:relative;text-align:center}
+.steps3 li+li::before{content:"";position:absolute;left:-34px;top:44px;width:20px;height:20px;border-top:3px solid var(--c);border-right:3px solid var(--c);transform:rotate(45deg)}
+.steps3__ic{width:96px;height:96px;margin:0 auto;border-radius:50%;background:var(--c-l);display:grid;place-items:center}
+.steps3__ic svg{width:52px;height:52px}
+.steps3__t{margin-top:16px;font-size:18px;font-weight:700;line-height:1.5}
+.vals{margin-top:72px;display:grid;gap:24px}
+.val{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding:40px 44px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.val__t{margin-top:12px;font-size:22px;font-weight:700;line-height:1.55}
+.val__b{font-size:16px}
+.chk{margin-top:18px;display:grid;gap:8px}
+.chk li{position:relative;padding-left:28px;font-size:15px;line-height:1.75;color:var(--ink2)}
+.chk li::before{content:"";position:absolute;left:3px;top:.42em;width:14px;height:8px;border-left:2.5px solid var(--c);border-bottom:2.5px solid var(--c);transform:rotate(-45deg)}
+.dg{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,.92fr) 92px minmax(0,1fr);align-items:stretch}
+.dg__col{display:flex;flex-direction:column}
+.dg__hd{padding:10px 8px;text-align:center;color:#fff;font-size:17px;font-weight:500;background:var(--mute);letter-spacing:.06em}
+.dg__col--mid .dg__hd{background:var(--c-d)}
+.dg__box{flex:1;margin-top:14px;border:2px dashed #b9b9b9;padding:26px 18px 22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:20px}
+.dg__col--mid .dg__box{border:0;background:var(--c-l);justify-content:center;gap:44px}
+.dg__arw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-top:56px}
+.dg__arw svg{width:72px;height:26px}
+.dg__arw span{display:block;background:var(--c-d);color:#fff;font-size:13px;font-weight:700;padding:5px 12px 5px 10px;clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%);padding-right:18px;white-space:nowrap}
+.docs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.doc{position:relative;width:76px;height:96px;border:3px solid #4b5862;border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:8px 3px 16px;font-size:11px;font-weight:700;line-height:1.3;text-align:center;clip-path:polygon(0 0,100% 0,100% 86%,84% 100%,0 100%)}
+.doc::after{content:"";position:absolute;right:-3px;bottom:-3px;width:15px;height:16px;background:#4b5862;clip-path:polygon(100% 0,0 100%,0 0)}
+.docs .doc:not(:has(svg)){justify-content:space-between}
+.doc__f{display:block;background:var(--c-d);color:#fff;font-family:Roboto,sans-serif;font-size:10px;letter-spacing:.08em;border-radius:3px;padding:1px 7px}
+.doc svg{width:30px;height:26px;flex:none}
+.docs--paper{padding-top:18px;border-top:1px solid #d6d6d6;width:100%}
+.docs--paper .doc{border-color:var(--o)}
+.docs--paper .doc::after{background:var(--o)}
+.dg__cap{text-align:center;font-size:14px;line-height:1.7;color:var(--ink2)}
+.dg__cap b{display:block;font-size:16px;color:var(--ink)}
+.dg__logo{width:200px}
+.db{position:relative;width:150px;height:144px;margin-top:26px;background:#007caa;border-radius:0 0 75px 75px/0 0 26px 26px}
+.db::before{content:"";position:absolute;left:0;top:-26px;width:150px;height:52px;border-radius:50%;background:#0b98cf}
+.db::after{content:"";position:absolute;left:0;top:-8px;width:150px;height:52px;border-radius:50%;border-bottom:5px solid #e6f7fc;clip-path:inset(50% 0 0 0)}
+.db span{position:absolute;left:0;right:0;top:46px;text-align:center;color:#fff;font-weight:700;font-size:18px;line-height:1.35}
+.db span small{display:block;font-size:13px;font-weight:500}
+.outs{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px 10px;align-items:center}
+.outs .doc{width:74px;height:98px}
+.outs__lb--w{grid-column:2 / 4}
+.outs__lb{font-size:14px;font-weight:700;line-height:1.4}
+.outs__lb small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.otbl{max-width:900px;margin:0 auto;width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,40,60,.06)}
+.otbl th,.otbl td{padding:22px 28px;text-align:left;font-size:16px;line-height:1.7;border-bottom:1px solid var(--line)}
+.otbl thead th{background:var(--c-d);color:#fff;font-weight:700;font-size:15px;padding:14px 28px}
+.otbl tbody th{width:32%;font-weight:700;color:var(--t-s);background:var(--c-ll)}
+.otbl tbody tr:last-child th,.otbl tbody tr:last-child td{border-bottom:0}
+.note{max-width:900px;margin:28px auto 0;text-align:center;font-size:15px;color:var(--ink2)}
+.case{max-width:1000px;margin:0 auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.case__top{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:44px;padding:44px 48px;align-items:center}
+.case__logo{width:200px}
+.case__co{margin-top:14px;font-size:15px;font-weight:500;color:var(--ink2)}
+.case__t{margin-top:12px;font-size:26px;font-weight:700;line-height:1.55;color:var(--ink)}
+.case__t em{font-style:normal;color:var(--t-s)}
+.case__ph img{width:100%;border-radius:8px}
+.case__ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.case__ba>div{padding:36px 48px 40px}
+.case__ba>div+div{background:var(--c-ll);border-left:1px solid var(--line)}
+.case__lb{display:inline-block;font-size:14px;font-weight:700;padding:3px 14px;border-radius:4px;background:#e9e9e9;color:var(--ink2)}
+.case__ba>div+div .case__lb{background:var(--c-d);color:#fff}
+.dot-l{margin-top:16px;display:grid;gap:10px}
+.dot-l li{position:relative;padding-left:20px;font-size:15px;line-height:1.75}
+.dot-l li::before{content:"";position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:50%;background:#b0b0b0}
+.case__ba>div+div .dot-l li::before{background:var(--c)}
+.price{max-width:780px;margin:0 auto;background:#fff;border-radius:14px;border-top:6px solid var(--c);box-shadow:0 8px 28px rgba(0,40,60,.08);padding:44px 48px 48px;text-align:center}
+.price__t{font-size:24px;font-weight:700;line-height:1.5}
+.price__tags{margin-top:20px;display:flex;justify-content:center;gap:12px}
+.price__tags li{font-size:15px;font-weight:700;color:var(--c-d);border:1.5px solid var(--c);border-radius:999px;padding:4px 22px}
+.price__btn{margin-top:32px}
+.end{background:var(--c-d);color:#fff;padding:96px 0 104px;text-align:center}
+.end__t{font-size:var(--h2);font-weight:700;line-height:1.5;letter-spacing:.02em}
+.end__p{margin:20px auto 0;max-width:720px;font-size:16px}
+.end__btn{margin-top:40px}
+.ft{background:#fff;padding:36px 0;border-top:1px solid var(--line)}
+.ft__in{display:flex;justify-content:center}
+.ft__logo{width:150px}
+.sticky{display:none}
+.fx{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.fx.hh-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fx{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:1100px){
+  .h1__a{font-size:42px}
+  .fv__in{column-gap:36px}
+  .dg{grid-template-columns:minmax(0,1fr) 64px minmax(0,.92fr) 64px minmax(0,1fr)}
+  .dg__arw svg{width:52px}
+  .val{grid-template-columns:220px minmax(0,1fr);gap:28px}
+}
+@media (max-width:900px){
+  :root{--hd:60px;--h2:23px}
+  .hd__in{padding:0 16px}
+  .hd__logo{width:140px}
+  .hd__nav,.hd__btns{display:none}
+  .wrap{padding:0 20px}
+  .fv__in{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "photo" "vis" "cta";padding:36px 20px 52px}
+  .fv__photo{position:relative;inset:auto;grid-area:photo;height:220px;margin-top:28px;border-radius:12px;overflow:hidden;z-index:0}
+  .fv__photo::after{display:none}
+  .fv__vis{margin:-56px 12px 0}
+  .fv__cta{margin-top:28px;text-align:center}
+  .h1__a{font-size:32px}
+  .h1__b{font-size:18px;margin-top:12px}
+  .fv__lead{margin-top:18px;font-size:15px;line-height:1.9}
+  .cv{padding:18px 16px 16px}
+  .cv__row{grid-template-columns:96px 28px minmax(0,1fr)}
+  .cv__src li{font-size:12px;gap:6px}
+  .cv__src svg{width:26px;height:26px}
+  .cv__arw{width:20px;height:20px}
+  .cv__tbl{font-size:11px}
+  .cv__tbl div span{padding:6px 6px}
+  .cv__steps{font-size:13px;gap:6px;margin-top:14px;padding-top:14px}
+  .cv__steps .st{padding:4px 8px;font-size:12px}
+  .cv__steps{flex-wrap:nowrap}
+  .pill--l{width:100%;max-width:400px;font-size:15px;padding:12px 14px;min-height:60px;gap:8px;line-height:1.5}
+  .sec{padding:72px 0}
+  .h2-lead{margin-top:16px;font-size:15px;text-align:left}
+  .sec__body{margin-top:36px}
+  .iss{grid-template-columns:minmax(0,1fr);gap:16px}
+  .iss__card{padding:26px 22px}
+  .iss__t{font-size:18px}
+  .iss__close{margin-top:32px;font-size:17px;text-align:left}
+  .steps3{grid-template-columns:minmax(0,1fr);gap:40px;max-width:360px}
+  .steps3 li+li::before{left:50%;top:-30px;margin-left:-10px;transform:rotate(135deg)}
+  .steps3__ic{width:80px;height:80px}
+  .steps3__ic svg{width:44px;height:44px}
+  .steps3__t{margin-top:10px;font-size:17px}
+  .vals{margin-top:48px;gap:16px}
+  .val{grid-template-columns:minmax(0,1fr);gap:14px;padding:26px 22px}
+  .val__t{font-size:19px;margin-top:10px}
+  .val__b{font-size:15px}
+  .chk li{font-size:14px}
+  .dg{margin-top:48px;grid-template-columns:minmax(0,1fr);max-width:420px;margin-left:auto;margin-right:auto}
+  .dg__arw{flex-direction:row;padding:18px 0}
+  .dg__arw svg{width:26px;height:40px;transform:rotate(90deg)}
+  .dg__box{padding:22px 14px 20px}
+  .otbl th,.otbl td{padding:14px 16px;font-size:14px}
+  .otbl thead th{padding:12px 16px;font-size:13px}
+  .otbl tbody th{width:36%}
+  .note{font-size:14px;text-align:left}
+  .case__top{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 22px}
+  .case__logo{width:170px}
+  .case__t{font-size:20px}
+  .case__ba{grid-template-columns:minmax(0,1fr)}
+  .case__ba>div{padding:26px 22px 28px}
+  .case__ba>div+div{border-left:0;border-top:1px solid var(--line)}
+  .dot-l li{font-size:14px}
+  .price{padding:32px 22px 34px}
+  .price__t{font-size:19px}
+  .price__tags li{font-size:14px;padding:3px 16px}
+  .end{padding:64px 0 72px}
+  .end__p{font-size:15px;text-align:left}
+  .sticky{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(140%);transition:transform .35s ease}
+  .sticky.is-on{transform:none}
+  .sticky .pill{width:100%;min-height:54px;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+  body{padding-bottom:0}
+  .ft{padding:28px 0 96px}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="hd__in">
+    <a class="hd__logo" href="#top"><img src="img/logo.svg" alt="ビズリポ" width="179" height="40"></a>
+    <nav class="hd__nav" aria-label="ページ内">
+      <a href="#value">提供価値</a>
+      <a href="#case">導入事例</a>
+      <a href="#price">費用</a>
+    </nav>
+    <div class="hd__btns">
+      <a class="pill pill--s pill--c" href="https://bizzrepo.com/contact/">お問い合わせ</a>
+      <a class="pill pill--s pill--o" href="https://bizzrepo.com/#form">デモの申込</a>
+    </div>
+  </div>
+</header>
+<main>
+<section class="fv" id="top">
+  <div class="fv__in">
+    <div class="fv__main fx">
+      <h1 class="h1"><span class="h1__a"><span class="nb">膨大な</span><wbr><span class="nb">紙・FAXを</span><wbr><span class="nb"><em>Excelに変換</em>。</span></span><span class="h1__b"><span class="nb">商社様における</span><wbr><span class="nb">商品登録・価格更新の</span><wbr><span class="nb">手間を削減します。</span></span></h1>
+      <p class="fv__lead">FAXで届く価格改定表から、紙のカタログ、倉庫にある商品の情報まで。倉庫作業・読み取り・データ化を一括で代行し、業務で使えるデータに整えます。新商品・価格変更の継続的な更新作業を大幅に効率化します。</p>
+    </div>
+    <figure class="fv__photo"><img src="img/fv_paper.jpg" alt="オフィスに積み上がった紙の書類とファイル" width="1800" height="1200" fetchpriority="high"></figure>
+    <div class="fv__vis fx" data-d="2">
+      <div class="cv" aria-hidden="true">
+        <div class="cv__row">
+          <ul class="cv__src">
+            <li><svg viewBox="0 0 34 34"><path d="M7 3h15l6 6v22H7z" fill="#fff" stroke="#4b5862" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 3v6h6" fill="none" stroke="#4b5862" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 15h13M11 20h13M11 25h8" stroke="#9aa7b0" stroke-width="2" stroke-linecap="round"/></svg>紙</li>
+            <li><svg viewBox="0 0 34 34"><rect x="4" y="13" width="26" height="16" rx="3" fill="#fff" stroke="#4b5862" stroke-width="2.2"/><path d="M10 13V4h14v9" fill="#fff" stroke="#4b5862" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 8h8" stroke="#9aa7b0" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="21" r="2" fill="#0babe0"/><path d="M9 21h9" stroke="#9aa7b0" stroke-width="2" stroke-linecap="round"/></svg>FAX</li>
+            <li><svg viewBox="0 0 34 34"><rect x="3" y="8" width="28" height="20" rx="3" fill="#fff" stroke="#4b5862" stroke-width="2.2"/><path d="M11 8l2-3h8l2 3" fill="none" stroke="#4b5862" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="18" r="5.5" fill="none" stroke="#0babe0" stroke-width="2.2"/></svg>商品情報の写真</li>
+          </ul>
+          <svg class="cv__arw" viewBox="0 0 28 28"><path d="M4 14h18M15 6l8 8-8 8" fill="none" stroke="#0babe0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="cv__tbl">
+            <div class="th"><span>商品名</span><span>型番</span><span>価格</span></div>
+            <div class="tr"><span></span><span></span><span></span></div>
+            <div class="tr"><span></span><span></span><span></span></div>
+            <div class="tr"><span></span><span></span><span></span></div>
+            <div class="tr"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <p class="cv__steps"><span class="st">読み取り</span><span class="st">データ整備</span><svg viewBox="0 0 22 14"><path d="M1 7h17M13 2l6 5-6 5" fill="none" stroke="#0babe0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="st st--out">ファイル納品</span></p>
+      </div>
+    </div>
+    <div class="fv__cta fx" data-d="3">
+      <a class="pill pill--l pill--o" href="https://bizzrepo.com/#form"><span><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化について</span><wbr><span class="nb">相談する</span></span></a>
+    </div>
+  </div>
+</section>
+<section class="sec sec--g" id="issue">
+  <div class="wrap">
+    <h2 class="h2 fx"><span class="nb">商品登録や</span><wbr><span class="nb">価格更新に、</span><wbr><span class="nb">毎日追われて</span><wbr><span class="nb">いませんか？</span></h2>
+    <div class="sec__body">
+      <div class="iss">
+        <article class="iss__card fx">
+          <span class="tag">課題①</span>
+          <h3 class="iss__t"><span class="nb">紙・FAXで届く</span><wbr><span class="nb">書類が多く、</span><wbr><span class="nb">事務作業が</span><wbr><span class="nb">減らない</span></h3>
+          <p class="iss__b">メーカーから届く商品情報など、紙・FAXで届く情報が多く、Excelや基幹システムへ手入力と、転記後の確認に時間がかかっている。</p>
+        </article>
+        <article class="iss__card fx" data-d="1">
+          <span class="tag">課題②</span>
+          <h3 class="iss__t"><span class="nb">メーカーからの</span><wbr><span class="nb">価格変更が頻繁で、</span><wbr><span class="nb">更新作業が膨大</span></h3>
+          <p class="iss__b">仕入先ごとに資料の形式が異なり、その都度、必要な情報を探して加工。更新のたびに同じ作業が繰り返し発生している。</p>
+        </article>
+      </div>
+      <p class="iss__close fx"><span class="nb">登録・更新を</span><wbr><span class="nb">担当者の手作業で</span><wbr><span class="nb">回し続ける負担を、</span><wbr><span class="u"><span class="nb">データ化の作業代行と</span><wbr><span class="nb">変換ルールの整備で</span></span><wbr><span class="nb">軽減します。</span></p>
+    </div>
+  </div>
+</section>
+<section class="sec" id="value">
+  <div class="wrap">
+    <h2 class="h2 fx"><span class="nb">手元の資料を</span><wbr><span class="nb">お渡しいただければ、</span><wbr><span class="nb">業務で使える</span><wbr><span class="nb">商品データに</span><wbr><span class="nb">整えてお戻しします。</span></h2>
+    <p class="h2-lead fx">倉庫にある商品の場合は、作業員が直接お伺いして、作業を代行することも可能です。</p>
+    <div class="sec__body">
+      <ol class="steps3">
+        <li class="fx"><div class="steps3__ic"><svg viewBox="0 0 52 52"><path d="M10 8h20l8 8v28H10z" fill="#fff" stroke="#007caa" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 8v8h8" fill="none" stroke="#007caa" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 24h16M16 30h16M16 36h10" stroke="#0babe0" stroke-width="2.4" stroke-linecap="round"/><path d="M34 40h14M42 34l6 6-6 6" fill="none" stroke="#ed6d1d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="steps3__t">資料の受け渡し</p></li>
+        <li class="fx" data-d="1"><div class="steps3__ic"><svg viewBox="0 0 52 52"><rect x="7" y="8" width="30" height="36" rx="3" fill="#fff" stroke="#007caa" stroke-width="2.6"/><path d="M13 17h18M13 23h18M13 29h10" stroke="#0babe0" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="33" r="8" fill="#fff" stroke="#007caa" stroke-width="2.6"/><path d="M41 39l6 6" stroke="#007caa" stroke-width="3" stroke-linecap="round"/><path d="M31.5 33l2.5 2.5 4.5-5" fill="none" stroke="#ed6d1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="steps3__t">読み取り・確認・整備</p></li>
+        <li class="fx" data-d="2"><div class="steps3__ic"><svg viewBox="0 0 52 52"><rect x="8" y="9" width="36" height="34" rx="3" fill="#fff" stroke="#007caa" stroke-width="2.6"/><path d="M8 18h36M20 9v34M32 9v34M8 26h36M8 34h36" stroke="#0babe0" stroke-width="2"/><rect x="8" y="9" width="36" height="9" fill="#007caa"/></svg></div><p class="steps3__t">CSV・Excelで納品</p></li>
+      </ol>
+      <div class="vals">
+        <article class="val fx">
+          <div><span class="tag">価値①</span><h3 class="val__t"><span class="nb">紙・FAXまで</span><wbr><span class="nb">データ化</span></h3></div>
+          <div>
+            <p class="val__b">紙のカタログやFAX、PDF、商品ラベルなどの画像から、商品名・型番・価格など必要な項目を抽出します。AIによる読み取り・検証に加え、確認が必要な箇所は人が修正し、データとして納品します。</p>
+            <ul class="chk">
+              <li>紙・FAXは、スキャンや撮影した画像から対応</li>
+              <li>大量の紙資料は、スキャン代行の対応も相談可能</li>
+              <li>商品現物の場合は、ラベルや型番などを撮影した画像をもとに対応範囲を確認しますので、まずはご相談ください</li>
+            </ul>
+          </div>
+        </article>
+        <article class="val fx">
+          <div><span class="tag">価値②</span><h3 class="val__t"><span class="nb">仕入先ごとに</span><wbr><span class="nb">異なる形式を</span><wbr><span class="nb">共通のルールで</span><wbr><span class="nb">一括変換</span></h3></div>
+          <div>
+            <p class="val__b">メーカーごとに異なる項目名や並び順、全角・半角などの表記を、利用する形式に合わせて統一。CSV・Excelで受け取り、その後の登録・更新に活用できます。</p>
+            <ul class="chk">
+              <li>商品名・型番・価格など、必要な項目を整理</li>
+              <li>表記やデータ形式を統一</li>
+              <li>社内で利用する項目・並び順に合わせて納品</li>
+            </ul>
+          </div>
+        </article>
+        <article class="val fx">
+          <div><span class="tag">価値③</span><h3 class="val__t"><span class="nb">初回の一括整理から、</span><wbr><span class="nb">毎月の更新まで</span><wbr><span class="nb">依頼可能</span></h3></div>
+          <div>
+            <p class="val__b">蓄積した商品情報をまとめて整理した後も、新商品や価格変更分のデータ化を継続して依頼できます。</p>
+          </div>
+        </article>
+      </div>
+      <div class="dg fx" role="img" aria-label="仕入先企業の元データ（CSV・XLS・紙のカタログ・FAX）を、貴社のビズリポの商品データベースに自動変換し、自社・得意先企業の配信先システムへ自動変換する流れ">
+        <div class="dg__col">
+          <p class="dg__hd">仕入先企業</p>
+          <div class="dg__box">
+            <div class="docs">
+              <div class="doc"><span>A社<br>製品データ</span><span class="doc__f">CSV</span></div>
+              <div class="doc"><span>B社<br>製品データ</span><span class="doc__f">CSV</span></div>
+              <div class="doc"><span>C社<br>製品データ</span><span class="doc__f">XLS</span></div>
+            </div>
+            <div class="docs docs--paper">
+              <div class="doc"><svg viewBox="0 0 34 30"><path d="M3 5c5-2 9-2 14 1 5-3 9-3 14-1v22c-5-2-9-2-14 1-5-3-9-3-14-1z" fill="#fff" stroke="#4b5862" stroke-width="2" stroke-linejoin="round"/><path d="M17 6v22M7 11h6M7 16h6M21 11h6M21 16h6" stroke="#9aa7b0" stroke-width="1.8" stroke-linecap="round"/></svg><span>紙の<br>カタログ</span></div>
+              <div class="doc"><svg viewBox="0 0 34 30"><rect x="3" y="11" width="28" height="16" rx="3" fill="#fff" stroke="#4b5862" stroke-width="2"/><path d="M9 11V3h16v8" fill="#fff" stroke="#4b5862" stroke-width="2" stroke-linejoin="round"/><path d="M12 7h10M8 19h9" stroke="#9aa7b0" stroke-width="1.8" stroke-linecap="round"/><circle cx="25" cy="19" r="2" fill="#ed6d1d"/></svg><span>FAX</span></div>
+            </div>
+            <p class="dg__cap"><b>【 元データ 】</b>多種多様なフォーマットや<br>項目、値定義の商品データ</p>
+          </div>
+        </div>
+        <div class="dg__arw"><svg viewBox="0 0 72 26"><path d="M0 9h56V1l16 12-16 12v-8H0z" fill="#767676"/></svg><span>自動変換</span></div>
+        <div class="dg__col dg__col--mid">
+          <p class="dg__hd">貴社（商社・卸企業）</p>
+          <div class="dg__box">
+            <img class="dg__logo" src="img/logo.svg" alt="ビズリポ" width="179" height="40">
+            <div class="db"><span>商品<small>データベース</small></span></div>
+                      </div>
+        </div>
+        <div class="dg__arw"><svg viewBox="0 0 72 26"><path d="M0 9h56V1l16 12-16 12v-8H0z" fill="#767676"/></svg><span>自動変換</span></div>
+        <div class="dg__col">
+          <p class="dg__hd">自社・得意先企業</p>
+          <div class="dg__box">
+            <div class="outs">
+              <div class="doc"><svg viewBox="0 0 34 30"><path d="M4 5h4l4 15h15l3-11H10" fill="none" stroke="#007caa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="25" r="2.4" fill="#007caa"/><circle cx="25" cy="25" r="2.4" fill="#007caa"/></svg><span>自社EC</span></div>
+              <div class="doc"><svg viewBox="0 0 34 30"><rect x="7" y="3" width="20" height="7" rx="1.5" fill="none" stroke="#007caa" stroke-width="2.4"/><rect x="7" y="13" width="20" height="7" rx="1.5" fill="none" stroke="#007caa" stroke-width="2.4"/><path d="M17 20v4M9 27h16" stroke="#007caa" stroke-width="2.4" stroke-linecap="round"/></svg><span>基幹<br>システム</span></div>
+              <span></span>
+              <div class="doc"><svg viewBox="0 0 34 30"><path d="M4 5h4l4 15h15l3-11H10" fill="none" stroke="#007caa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="25" r="2.4" fill="#007caa"/><circle cx="25" cy="25" r="2.4" fill="#007caa"/></svg><span>ショップ</span></div>
+              <div class="doc"><svg viewBox="0 0 34 30"><path d="M4 5h4l4 15h15l3-11H10" fill="none" stroke="#007caa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="25" r="2.4" fill="#007caa"/><circle cx="25" cy="25" r="2.4" fill="#007caa"/></svg><span>ショップ</span></div>
+              <p class="outs__lb">他社ECマスタ<small>例：楽天、<br>Amazonなど</small></p>
+              <div class="doc"><svg viewBox="0 0 34 30"><path d="M8 6h3M8 14h3M8 22h3M15 6h12M15 14h12M15 22h12" stroke="#007caa" stroke-width="3" stroke-linecap="round"/></svg><span>購買<br>システム<br>カタログ</span></div>
+              <p class="outs__lb outs__lb--w">パンチアウト連携</p>
+            </div>
+            <p class="dg__cap"><b>【 配信先システム 】</b>多種多様な接続方法や<br>取込み仕様の商品データ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec sec--c" id="output">
+  <div class="wrap">
+    <h2 class="h2 fx"><span class="nb">データ化した後の、</span><wbr><span class="nb">登録・配信用データづくりも</span><wbr><span class="nb">効率化できます。</span></h2>
+    <p class="h2-lead fx">整えた商品データは、ビズリポとの組み合わせにより、利用先ごとの形式に変換して出力できます。基幹システム用のデータ作成や、販売先ごとの価格設定、複数EC向けの加工などにも対応します。</p>
+    <div class="sec__body fx">
+      <table class="otbl">
+        <thead><tr><th scope="col">利用先</th><th scope="col">効率化できる作業</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">基幹システム</th><td>取込仕様に合わせた項目・形式への変換</td></tr>
+          <tr><th scope="row">卸先・販売先</th><td>仕切率などの条件に応じた販売価格の計算・出力</td></tr>
+          <tr><th scope="row"><span class="nb">自社EC・</span><wbr><span class="nb">ECモール</span></th><td>掲載先に合わせた商品名・カテゴリーなどの加工</td></tr>
+        </tbody>
+      </table>
+      <p class="note">CSV・Excelでの納品から出力の自動化まで、ご希望に応じて対応範囲をご提案します。</p>
+    </div>
+  </div>
+</section>
+<section class="sec" id="case">
+  <div class="wrap">
+    <h2 class="h2 fx"><span class="nb">大量の商品情報を</span><wbr><span class="nb">扱う企業の、</span><wbr><span class="nb">登録・更新業務を</span><wbr><span class="nb">支援しています。</span></h2>
+    <div class="sec__body">
+      <article class="case fx">
+        <div class="case__top">
+          <div>
+            <img class="case__logo" src="img/rhd_logo.png" alt="RIKAKEN HD" width="1122" height="170">
+            <p class="case__co">リカケンホールディングス株式会社<span class="nb">〈公開事例〉</span></p>
+            <h3 class="case__t"><span class="nb">商品掲載・更新の</span><wbr><span class="nb">作業時間を</span><wbr><span class="nb"><em>99％削減</em>。</span><br><span class="nb">月1,696時間から</span><wbr><span class="nb"><em>月15時間</em>へ。</span></h3>
+          </div>
+          <div class="case__ph"><img src="img/example01_n.jpg" alt="リカケンホールディングス株式会社の社屋" width="484" height="340" loading="lazy"></div>
+        </div>
+        <div class="case__ba">
+          <div>
+            <span class="case__lb">導入前</span>
+            <ul class="dot-l">
+              <li>仕入先の商品データに不備が多く、目視確認や変換エラーの調査に工数がかかっていた</li>
+              <li>商品掲載・更新には、担当者が作業に専念しても1～2週間を要していた</li>
+            </ul>
+          </div>
+          <div>
+            <span class="case__lb">導入後</span>
+            <ul class="dot-l">
+              <li>仕入先のCSV・Excelを商品マスタに自動変換して登録</li>
+              <li>新商品・価格改定のデータを週次で自動出力</li>
+              <li>データ受領からECの商品掲載・更新までの作業時間を、月1,696時間から月15時間へ削減</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="sec sec--g" id="price">
+  <div class="wrap">
+    <h2 class="h2 fx"><span class="nb">必要な資料・作業量に</span><wbr><span class="nb">合わせて、</span><wbr><span class="nb">データ化の費用を</span><wbr><span class="nb">ご案内します。</span></h2>
+    <p class="h2-lead fx">まとめてデータ化したい場合、毎月発生する新商品・価格変更場合のいずれも対応可能です。紙・FAXの情報、必要な作業、納品形式を確認した上でお見積もりします。</p>
+    <div class="sec__body">
+      <div class="price fx">
+        <h3 class="price__t"><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化・</span><wbr><span class="nb">ファイル納品</span></h3>
+        <ul class="price__tags"><li>一括依頼</li><li>継続依頼</li></ul>
+        <div class="price__btn"><a class="pill pill--l pill--o" href="https://bizzrepo.com/#form"><span><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化について</span><wbr><span class="nb">相談する</span></span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="end" id="contact">
+  <div class="wrap">
+    <h2 class="end__t fx"><span class="nb">紙・FAXの商品情報、</span><wbr><span class="nb">どこまで任せられるか</span><wbr><span class="nb">相談しませんか？</span></h2>
+    <p class="end__p fx">手元の資料と現在の作業内容をもとに、データ化できる範囲・納品形式・費用をご案内します。</p>
+    <div class="end__btn fx"><a class="pill pill--l pill--o" href="https://bizzrepo.com/#form"><span><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化・費用を</span><wbr><span class="nb">相談する</span></span></a></div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap ft__in"><img class="ft__logo" src="img/logo.svg" alt="ビズリポ" width="179" height="40" loading="lazy"></div></footer>
+<div class="sticky" id="sticky"><a class="pill pill--o" href="https://bizzrepo.com/#form"><span><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化について</span><wbr><span class="nb">相談する</span></span></a></div>
+<script>
+if("scrollRestoration" in history && !location.hash){history.scrollRestoration="manual";window.scrollTo(0,0)}
+(function(){
+  var els=[].slice.call(document.querySelectorAll(".fx"));
+  els.forEach(function(e){var d=+e.getAttribute("data-d")||0;e.style.transitionDelay=(d*0.1)+"s"});
+  var fv=[].slice.call(document.querySelectorAll(".fv .fx"));
+  requestAnimationFrame(function(){fv.forEach(function(e){e.classList.add("hh-in")})});
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("hh-in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("hh-in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  els.forEach(function(e){if(fv.indexOf(e)<0)io.observe(e)});
+})();
+(function(){
+  var hd=document.getElementById("hd");
+  function on(){hd.classList.toggle("is-on",scrollY>8)}
+  on();addEventListener("scroll",on,{passive:true});
+  var links=[].slice.call(document.querySelectorAll(".hd__nav a"));
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+en.target.id?"true":"false")})}})},{rootMargin:"-45% 0px -50% 0px"});
+  ["issue","value","output","case","price","contact"].forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+})();
+(function(){
+  var st=document.getElementById("sticky"),cta=document.querySelector(".fv__cta"),end=document.getElementById("contact");
+  if(!st||!("IntersectionObserver" in window))return;
+  var seen={cta:true,end:false};
+  function upd(){st.classList.toggle("is-on",!seen.cta&&!seen.end)}
+  new IntersectionObserver(function(es){es.forEach(function(en){seen[en.target===cta?"cta":"end"]=en.isIntersecting});upd()}).observe(cta);
+  new IntersectionObserver(function(es){es.forEach(function(en){seen.end=en.isIntersecting});upd()}).observe(end);
+})();
+(function(){
+  var P=[].slice.call(document.querySelectorAll(".fv__lead,.h2-lead,.iss__b,.val__b,.chk li,.dot-l li,.note,.end__p,.case__co,.otbl td"));
+  function ws(el){var rg=document.createRange();rg.selectNodeContents(el);return [].filter.call(rg.getClientRects(),function(r){return r.width>1&&r.height>1}).map(function(r){return r.width})}
+  function len(el){var t="";el.childNodes.forEach(function(n){if(n.nodeType===3)t+=n.nodeValue});return t.trim().length}
+  function ok(el){var w=ws(el);if(w.length<2)return true;return w[w.length-1]>=Math.max.apply(null,w)*(len(el)>40?.12:.22)}
+  var C=[-.2,.2,-.4,.4,-.6,.6,-.8];
+  function fix(){P.forEach(function(el){el.style.letterSpacing="";if(ok(el))return;for(var i=0;i<C.length;i++){el.style.letterSpacing=C[i]+"px";if(ok(el))return}el.style.letterSpacing=""})}
+  fix();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix);
+  addEventListener("load",fix);
+  var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fix,150)});
+})();
+</script>
+</body>
+</html>

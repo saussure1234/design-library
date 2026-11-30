@@ -1337,6 +1337,29 @@ def check_script(lines, sp):
     #   （suzuki-ark v1 で8件がそのまま「LPに無い」と出た）
     raw = re.split(r"\n#+\s*(?:制作メモ|【要確認】)", raw)[0]
     src = [x.strip() for x in raw.split("\n")]
+    # ★Googleドキュメントの構成案（netrex-analog v1 2026-12-01）は、行頭の役割ラベル（見出し案・説明文案…）が
+    #   本文と区切り無しでつながる（「説明文案FAXで届く…」）。ラベルを外さないと、先頭22字が一致せず全部「LPに無い」になる。
+    #   同じ書式の原稿には、作り方の指示（「掲載要素」「料金の見せ方」の下の行・「見せ方…」・［画像:…］・canonical等の設定の※行・URL）
+    #   も混ざるので、その書式の原稿のときだけ対象から外す。※で始まるLPの注記（※個人差があります 等）は外さない
+    ROLE = r"^(?:見出し案|説明文案|タイトル案|補足文案|締めの一文案|最後のCTA案)"
+    if any(re.match(ROLE, x) for x in src):
+        # ★Googleドキュメントの行内改行（Shift+Enter）は \x0b で残る。「見出し案\x0b本文」「課題①：題\x0b本文」「・項目\x0b・項目」を行に分ける
+        src = [y.strip() for x in src for y in x.split("\x0b")]
+        keep, skip = [], False
+        for s in src:
+            if s in ("掲載要素", "料金の見せ方", "見せ方"):
+                skip = True
+                continue
+            if skip:
+                if not s or s.startswith("◆") or re.match(ROLE, s):
+                    skip = False
+                else:
+                    continue
+            if (s.startswith(("[画像", "見せ方")) or re.match(r"^https?://\S+$", s)
+                    or (s.startswith("※") and re.search(r"設定|canonical|タグ", s))):
+                continue
+            keep.append(re.sub(ROLE, "", s))
+        src = keep
     body = "".join(lines)
     nb = re.sub(r"[\s　]", "", body)
     # →＝「流れ：A → B → C」の手順の区切り。「。」でも切って文ごとに見る（suzuki-ark の演奏編成「A＋B／…／A＋B。同じ曲でも…」を
