@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Indonesia Seller Ecosystem</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: customer -> where they meet -> the company drawn as an org chart (management on top, five functions below, tools under each function). Stacks on phones. */
+:root{
+  --bg:#F5F7F9; --surface:#FFFFFF; --ink:#15202B; --muted:#5E6A76; --line:#C9D1DA; --soft:#E3E8EE;
+  --cust:#FFEDE6; --cust-ink:#B0452A;
+  --plat:#ECEFF3; --plat-ink:#47525F;
+  --front:#E3F2EE; --front-ink:#0E7563;
+  --behind:#EAEDFA; --behind-ink:#3A49AC;
+  --mgmt:#15202B; --mgmt-ink:#FFFFFF; --mgmt-sub:#B9C3CE;
+  --mark:#FFB547; --mark-ink:#4A3000;
+  --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1318; --surface:#18202A; --ink:#E6EBF1; --muted:#9AA6B2; --line:#3A4552; --soft:#25303B;
+    --cust:#2B1913; --cust-ink:#FF9D80;
+    --plat:#1A212A; --plat-ink:#B3BDC9;
+    --front:#0F2620; --front-ink:#5ED2BB;
+    --behind:#171B35; --behind-ink:#9CA9FF;
+    --mgmt:#E6EBF1; --mgmt-ink:#0E1318; --mgmt-sub:#4A5663;
+    --mark:#FFB547; --mark-ink:#2A1A00;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1318; --surface:#18202A; --ink:#E6EBF1; --muted:#9AA6B2; --line:#3A4552; --soft:#25303B;
+  --cust:#2B1913; --cust-ink:#FF9D80;
+  --plat:#1A212A; --plat-ink:#B3BDC9;
+  --front:#0F2620; --front-ink:#5ED2BB;
+  --behind:#171B35; --behind-ink:#9CA9FF;
+  --mgmt:#E6EBF1; --mgmt-ink:#0E1318; --mgmt-sub:#4A5663;
+  --mark:#FFB547; --mark-ink:#2A1A00;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45}
+.wrap{max-width:1400px;margin:0 auto;padding-block:32px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0;text-wrap:balance}
+.lede{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:76ch}
+.target{display:inline-flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;background:var(--surface);border:1px solid var(--soft);border-radius:999px;padding:4px 12px}
+.target b{font-weight:600}
+
+.scroll{overflow-x:auto;padding-bottom:4px}
+.eco{display:flex;align-items:stretch;min-width:1240px}
+
+.zone{border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.ztitle{display:flex;flex-direction:column;gap:1px}
+.ztitle b{font-family:var(--display);font-size:17px;font-weight:700}
+.ztitle span{font-size:12px;color:var(--muted)}
+
+.cust{flex:0 0 150px;background:var(--cust)} .cust .ztitle b{color:var(--cust-ink)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{background:var(--surface);border-radius:8px;padding:6px 10px;font-weight:500;display:flex;gap:8px;align-items:baseline}
+.steps li i{font-style:normal;font-family:var(--display);font-weight:600;font-size:12px;color:var(--cust-ink);width:12px}
+
+.plat{flex:0 0 170px;background:var(--plat)} .plat .ztitle b{color:var(--plat-ink)}
+
+.tile{background:var(--surface);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.tile b{font-weight:600;font-size:13.5px}
+.tile small{color:var(--muted);font-size:12px}
+.tile.us{outline:2px solid var(--mark);outline-offset:-2px}
+.tile.lic{background:transparent;border:1.5px dashed var(--line)}
+.tag{align-self:flex-start;margin-top:3px;background:var(--mark);color:var(--mark-ink);font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:1px 6px}
+
+.arrow{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 6px;color:var(--muted);font-size:12px;text-align:center;line-height:1.3}
+.shaft{width:100%;height:2px;background:currentColor;position:relative;opacity:.7}
+.shaft::after{content:"";position:absolute;right:0;top:50%;width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+
+.company{flex:1;border:2px solid var(--line);padding:14px;gap:14px}
+.mgmt{align-self:center;background:var(--mgmt);color:var(--mgmt-ink);border-radius:12px;padding:12px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;position:relative;min-width:360px}
+.mgmt b{font-family:var(--display);font-size:16px;font-weight:700}
+.mgmt .strat{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.mgmt .strat span{border:1px solid var(--mgmt-sub);border-radius:999px;padding:1px 9px;font-size:12px}
+.mgmt small{font-size:12px;color:var(--mgmt-sub)}
+.mgmt::after{content:"";position:absolute;left:50%;bottom:-16px;height:16px;border-left:2px solid var(--line)}
+
+.org{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative;padding-top:16px}
+.org::before{content:"";position:absolute;top:0;left:10%;right:10%;border-top:2px solid var(--line)}
+.func{border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;min-width:0}
+.func::before{content:"";position:absolute;top:-16px;left:50%;height:16px;border-left:2px solid var(--line)}
+.func.front{background:var(--front)} .func.front .ztitle b{color:var(--front-ink)}
+.func.behind{background:var(--behind)} .func.behind .ztitle b{color:var(--behind-ink)}
+.sub{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.faces span{border-top:3px solid;padding-top:4px}
+.faces .f{grid-column:1 / 3;color:var(--front-ink)}
+.faces .b{grid-column:3 / 6;color:var(--behind-ink)}
+
+figure{margin:0;display:flex;flex-direction:column;gap:12px}
+figcaption{color:var(--muted);font-size:13px;max-width:84ch}
+
+/* Connected flow: one order, top to bottom */
+.flowsec{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--soft);padding-top:28px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.2;margin:0;text-wrap:balance}
+.flowhead{display:grid;grid-template-columns:36px minmax(0,270px) minmax(0,240px) minmax(0,1fr);gap:14px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 2px}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hop{display:grid;grid-template-columns:36px minmax(0,270px) minmax(0,240px) minmax(0,1fr);gap:14px;align-items:center;position:relative;padding-bottom:18px}
+.hop:not(:last-child)::after{content:"";position:absolute;left:calc(36px + 14px + 24px);top:calc(100% - 18px);height:18px;border-left:2px solid var(--line)}
+.hop .n{font-family:var(--display);font-weight:700;font-size:15px;color:var(--muted);text-align:right}
+.node{border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.node.front{background:var(--front)} .node.behind{background:var(--behind)} .node.mg{background:var(--mgmt);color:var(--mgmt-ink)}
+.node .fn{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.node.front .fn{color:var(--front-ink)} .node.behind .fn{color:var(--behind-ink)} .node.mg .fn{color:var(--mgmt-sub)}
+.node b{font-weight:600;font-size:14.5px}
+.node.us{outline:2px solid var(--mark);outline-offset:-2px}
+.pass{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13px;min-width:0}
+.pass::before{content:"↓";font-weight:700;color:var(--muted)}
+.pass.end::before{content:"="}
+.gain{font-size:13.5px;min-width:0}
+.gain s{color:var(--muted);text-decoration:none;display:block;font-size:12.5px}
+.gain s::before{content:"Without it: "}
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.branch{background:var(--surface);border:1px solid var(--soft);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.branch .pair{font-weight:600}
+.branch .pair i{font-style:normal;color:var(--muted);padding:0 4px}
+.branch span{font-size:13px;color:var(--muted)}
+.sub2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+@media (max-width:960px){
+  .flowhead{display:none}
+  .hop{grid-template-columns:28px minmax(0,1fr);row-gap:6px}
+  .hop .pass,.hop .gain{grid-column:2}
+  .hop:not(:last-child)::after{left:14px;top:auto;bottom:0}
+  .branches{grid-template-columns:1fr}
+  .scroll{overflow:visible}
+  .eco{flex-direction:column;min-width:0}
+  .cust,.plat{flex:none}
+  .steps{flex-direction:row;flex-wrap:wrap}
+  .arrow{flex:none;flex-direction:row;height:52px;padding:0}
+  .shaft{width:2px;height:100%}
+  .shaft::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%) rotate(135deg)}
+  .arrow span{order:2;text-align:left}
+  .mgmt{min-width:0;align-self:stretch}
+  .org{grid-template-columns:1fr;padding-top:0}
+  .org::before,.func::before,.mgmt::after{display:none}
+  .faces{display:none}
+  .func .ztitle span::after{content:attr(data-side)}
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <h1>How an Indonesian small business is built, and the tools under each part</h1>
+    <p class="lede">The owner sets the strategy. Five functions hang under it, and each function uses its own tools. Marketing and sales face the customer. Operations, finance and HR run behind the scenes.</p>
+    <div class="target"><b>Target</b> Small and mid-size businesses that sell online, in a shop, or both</div>
+  </header>
+
+  <figure>
+    <div class="scroll">
+      <div class="eco" role="img" aria-label="Customer, then where they meet, then the company. The company is an org chart: management on top, then marketing, sales, operations, finance and HR, each with example tools.">
+
+        <section class="zone cust">
+          <div class="ztitle"><b>Customer</b><span>What they do</span></div>
+          <ol class="steps">
+            <li><i>1</i>Find</li>
+            <li><i>2</i>Ask</li>
+            <li><i>3</i>Buy</li>
+            <li><i>4</i>Pay</li>
+            <li><i>5</i>Receive</li>
+            <li><i>6</i>Come back</li>
+          </ol>
+        </section>
+
+        <div class="arrow"><span>asks, buys, pays</span><div class="shaft"></div></div>
+
+        <section class="zone plat">
+          <div class="ztitle"><b>Where they meet</b><span>Online apps and the shop</span></div>
+          <div class="tile"><b>Marketplaces</b><small>Shopee, Tokopedia, TikTok Shop</small></div>
+          <div class="tile"><b>Social media</b><small>Instagram, TikTok, Facebook</small></div>
+          <div class="tile"><b>Chat apps</b><small>WhatsApp</small></div>
+          <div class="tile"><b>Physical shop</b><small>The shop counter</small></div>
+        </section>
+
+        <div class="arrow"><span>messages, orders, payments</span><div class="shaft"></div></div>
+
+        <section class="zone company">
+          <div class="ztitle"><b>The company</b><span>A small or mid-size business</span></div>
+
+          <div class="mgmt">
+            <b>Owner and management</b>
+            <div class="strat"><span>Corporate strategy</span><span>Business strategy</span></div>
+            <small>Tool: owner reports (majoo, Moka, iSeller)</small>
+          </div>
+
+          <div class="org">
+            <div class="func front">
+              <div class="ztitle"><b>Marketing</b><span data-side=" · faces the customer">Marketing strategy</span></div>
+              <div class="tile"><b>Ads</b><small>Meta, TikTok, Google</small></div>
+              <div class="tile"><b>Repeat messages</b><small>Wablas, SleekFlow, Fonnte</small></div>
+              <div class="tile"><b>Points and members</b><small>Stamps, majoo, Olsera</small></div>
+            </div>
+
+            <div class="func front">
+              <div class="ztitle"><b>Sales</b><span data-side=" · faces the customer">Sales and channel strategy</span></div>
+              <div class="sub">Online</div>
+              <div class="tile us"><b>Chat inbox</b><small>Qontak, Desty Chat, Barantum</small><span class="tag">SATU INBOX</span></div>
+              <div class="tile"><b>Order link</b><small>Scalev, OrderOnline, Mayar</small></div>
+              <div class="sub">In the shop</div>
+              <div class="tile"><b>Shop checkout</b><small>Moka, majoo, Qasir</small></div>
+            </div>
+
+            <div class="func behind">
+              <div class="ztitle"><b>Operations</b><span data-side=" · behind the scenes">Operations strategy</span></div>
+              <div class="tile"><b>Orders and stock</b><small>Jubelio, Ginee, BigSeller</small></div>
+              <div class="tile"><b>Warehouse</b><small>Jubelio, BigSeller, majoo</small></div>
+              <div class="tile"><b>Purchasing</b><small>majoo, Accurate, Ralali</small></div>
+              <div class="tile"><b>Shipping</b><small>Biteship, KiriminAja, Shipper</small></div>
+            </div>
+
+            <div class="func behind">
+              <div class="ztitle"><b>Finance</b><span data-side=" · behind the scenes">Finance strategy</span></div>
+              <div class="tile"><b>Payment</b><small>Midtrans, Xendit, DOKU</small></div>
+              <div class="tile"><b>Payment check</b><small>Moota, Mutasibank</small></div>
+              <div class="tile"><b>Accounting and tax</b><small>Jurnal, Accurate, Kledo</small></div>
+              <div class="tile lic"><b>Loans</b><small>Modalku, BukuWarung · needs a license</small></div>
+            </div>
+
+            <div class="func behind">
+              <div class="ztitle"><b>HR</b><span data-side=" · behind the scenes">HR strategy</span></div>
+              <div class="tile"><b>Payroll</b><small>Talenta, Gadjian, LinovHR</small></div>
+              <div class="tile"><b>Attendance and shifts</b><small>Kerjoo, Hadirr, majoo</small></div>
+            </div>
+          </div>
+
+          <div class="faces"><span class="f">Faces the customer</span><span class="b">Behind the scenes</span></div>
+        </section>
+      </div>
+    </div>
+    <figcaption>Company names under each tool are examples from our research (November 2026), not full lists.</figcaption>
+  </figure>
+
+  <section class="flowsec">
+    <div>
+      <h2>Connected tools: one order passes through every function</h2>
+      <p class="lede">When the tools share one order record, each step hands its data to the next, so nobody types the same order twice. The record starts in the chat, where most Indonesian sellers take orders.</p>
+    </div>
+
+    <div class="flowhead"><span></span><span>Function and tool</span><span>Hands to the next step</span><span>What the connection gives</span></div>
+    <ol class="flow">
+      <li class="hop"><span class="n">1</span>
+        <div class="node front"><span class="fn">Marketing</span><b>Ads</b></div>
+        <div class="pass">which ad the buyer came from</div>
+        <div class="gain">Sales per ad, not only clicks<s>the ad and the sale never meet</s></div></li>
+      <li class="hop"><span class="n">2</span>
+        <div class="node front us"><span class="fn">Sales · Satu Inbox</span><b>Chat inbox</b></div>
+        <div class="pass">buyer, items, address</div>
+        <div class="gain">The order is drafted from the chat<s>staff copy each chat into a sheet</s></div></li>
+      <li class="hop"><span class="n">3</span>
+        <div class="node front"><span class="fn">Sales</span><b>Order link</b></div>
+        <div class="pass">order and total</div>
+        <div class="gain">The buyer confirms the order and the amount is fixed<s>prices typed by hand, with mistakes</s></div></li>
+      <li class="hop"><span class="n">4</span>
+        <div class="node behind"><span class="fn">Finance</span><b>Payment check</b></div>
+        <div class="pass">paid or not paid</div>
+        <div class="gain">Each transfer is matched to its order, and reused or wrong transfer photos are caught<s>staff check bank apps one by one</s></div></li>
+      <li class="hop"><span class="n">5</span>
+        <div class="node behind"><span class="fn">Operations</span><b>Orders and stock</b></div>
+        <div class="pass">stock reserved, pick list</div>
+        <div class="gain">Stock drops on every channel at once<s>the same item sells twice on Shopee and WhatsApp</s></div></li>
+      <li class="hop"><span class="n">6</span>
+        <div class="node behind"><span class="fn">Operations</span><b>Shipping</b></div>
+        <div class="pass">tracking number</div>
+        <div class="gain">The tracking number goes back into the same chat<s>buyers ask "where is my parcel?"</s></div></li>
+      <li class="hop"><span class="n">7</span>
+        <div class="node behind"><span class="fn">Finance</span><b>Accounting and tax</b></div>
+        <div class="pass">sale, fees, tax</div>
+        <div class="gain">Every sale is booked automatically<s>the books are typed again at month end</s></div></li>
+      <li class="hop"><span class="n">8</span>
+        <div class="node mg"><span class="fn">Owner and management</span><b>Owner reports</b></div>
+        <div class="pass end">one daily report</div>
+        <div class="gain">Sales, unanswered chats, unpaid orders and low stock in one place<s>the owner asks each person separately</s></div></li>
+    </ol>
+
+    <div class="sub2">Also connected</div>
+    <div class="branches">
+      <div class="branch"><span class="pair">Orders and stock<i>+</i>Purchasing</span><span>Low stock creates a purchase order for the supplier.</span></div>
+      <div class="branch"><span class="pair">Chat inbox<i>+</i>Repeat messages</span><span>Past buyers from the chat get the next promo.</span></div>
+      <div class="branch"><span class="pair">Chat inbox<i>+</i>Payroll</span><span>Commission per staff member, from the sales each one closed in the chat.</span></div>
+    </div>
+  </section>
+</div>
+
+</body>
+</html>
