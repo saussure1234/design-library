@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>インドネシア 中小企業の全体図</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<style>
+/* Layout: ① 会社の形（客 → 経営 → 5部門 → 道具） ② 注文1件がつながった道具を流れる順 ③ 道具ごとの主な会社。図に会社名は入れない。 */
+:root{
+  --bg:#F5F7F9; --surface:#FFFFFF; --ink:#16202A; --muted:#5E6A76; --line:#C7D0D9; --soft:#E2E7ED;
+  --cust:#FFEDE6; --cust-ink:#B0452A;
+  --front:#E2F2ED; --front-ink:#0D7462;
+  --back:#E9ECFA; --back-ink:#3947AA;
+  --top:#16202A; --top-ink:#FFFFFF; --top-sub:#AEB9C5;
+  --mark:#FFB547; --mark-ink:#4A3000;
+  --head:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1318; --surface:#18202A; --ink:#E6EBF1; --muted:#9AA6B2; --line:#3A4552; --soft:#25303B;
+    --cust:#2B1913; --cust-ink:#FF9D80;
+    --front:#0F2620; --front-ink:#5ED2BB;
+    --back:#171B35; --back-ink:#9CA9FF;
+    --top:#E6EBF1; --top-ink:#0E1318; --top-sub:#4A5663;
+    --mark:#FFB547; --mark-ink:#2A1A00;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1318; --surface:#18202A; --ink:#E6EBF1; --muted:#9AA6B2; --line:#3A4552; --soft:#25303B;
+  --cust:#2B1913; --cust-ink:#FF9D80;
+  --front:#0F2620; --front-ink:#5ED2BB;
+  --back:#171B35; --back-ink:#9CA9FF;
+  --top:#E6EBF1; --top-ink:#0E1318; --top-sub:#4A5663;
+  --mark:#FFB547; --mark-ink:#2A1A00;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.6}
+.wrap{max-width:1280px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:44px}
+h1,h2{font-family:var(--head);font-weight:900;margin:0;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(22px,2.8vw,30px)}
+h2{font-size:clamp(18px,2.2vw,23px);display:flex;gap:10px;align-items:baseline}
+h2 .no{font-family:var(--head);color:var(--muted);font-size:.85em}
+.lede{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:62ch}
+section{display:flex;flex-direction:column;gap:16px}
+
+/* ① 会社の形 */
+.scroll{overflow-x:auto;padding-bottom:4px}
+.shape{display:flex;align-items:stretch;min-width:1080px}
+.cust{flex:0 0 190px;background:var(--cust);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cust b.t{font-family:var(--head);font-size:18px;color:var(--cust-ink)}
+.touch{display:flex;flex-direction:column;gap:6px}
+.touch div{background:var(--surface);border-radius:8px;padding:7px 10px;display:flex;flex-direction:column}
+.touch div b{font-weight:700;font-size:13.5px}
+.touch div small{color:var(--muted);font-size:12px;line-height:1.45}
+
+.arrow{flex:0 0 90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 8px;color:var(--muted);font-size:12px;text-align:center;line-height:1.4}
+.shaft{width:100%;height:2px;background:currentColor;position:relative;opacity:.7}
+.shaft::after{content:"";position:absolute;right:0;top:50%;width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
+
+.company{flex:1;border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:0;min-width:0}
+.company > .t{font-family:var(--head);font-size:18px;margin-bottom:10px}
+.company > .t small{font-family:var(--body);font-weight:400;font-size:12px;color:var(--muted);margin-left:8px}
+.top{align-self:center;background:var(--top);color:var(--top-ink);border-radius:12px;padding:12px 22px;text-align:center;display:flex;flex-direction:column;gap:2px;position:relative}
+.top b{font-family:var(--head);font-size:17px}
+.top span{font-size:12.5px;color:var(--top-sub)}
+.top::after{content:"";position:absolute;left:50%;bottom:-18px;height:18px;border-left:2px solid var(--line)}
+.org{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative;margin-top:18px;padding-top:18px}
+.org::before{content:"";position:absolute;top:0;left:10%;right:10%;border-top:2px solid var(--line)}
+.dept{border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;min-width:0}
+.dept::before{content:"";position:absolute;top:-18px;left:50%;height:18px;border-left:2px solid var(--line)}
+.dept.f{background:var(--front)} .dept.b{background:var(--back)}
+.dept .name{font-family:var(--head);font-size:17px;font-weight:900}
+.dept.f .name{color:var(--front-ink)} .dept.b .name{color:var(--back-ink)}
+.dept .role{font-size:12.5px;color:var(--muted);margin-top:-6px}
+.tool{background:var(--surface);border-radius:8px;padding:7px 10px;font-weight:500;font-size:13.5px}
+.tool.us{outline:2px solid var(--mark);outline-offset:-2px;display:flex;flex-direction:column;gap:2px}
+.tool.lic{background:transparent;border:1.5px dashed var(--line);color:var(--muted)}
+.tag{align-self:flex-start;background:var(--mark);color:var(--mark-ink);font-size:11px;font-weight:700;border-radius:4px;padding:0 6px}
+.sides{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px;font-size:12px;font-weight:700}
+.sides span{border-top:3px solid;padding-top:3px}
+.sides .f{grid-column:1 / 3;color:var(--front-ink)} .sides .b{grid-column:3 / 6;color:var(--back-ink)}
+
+/* ② つながると */
+.chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 40px}
+.step{position:relative;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.step.f{background:var(--front)} .step.b{background:var(--back)} .step.m{background:var(--top);color:var(--top-ink)}
+.step .hd{display:flex;gap:8px;align-items:baseline}
+.step .n{font-family:var(--head);font-weight:900;font-size:15px;opacity:.6}
+.step .d{font-size:11.5px;font-weight:700}
+.step.f .d{color:var(--front-ink)} .step.b .d{color:var(--back-ink)} .step.m .d{color:var(--top-sub)}
+.step b{font-size:15px}
+.step .give{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:5px;margin-top:2px}
+.step.m .give{color:var(--top-sub);border-color:var(--top-sub)}
+.step.us{outline:2px solid var(--mark);outline-offset:-2px}
+.step:not(:nth-child(4n)):not(:last-child)::after{content:"";position:absolute;right:-26px;top:50%;width:11px;height:11px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:translateY(-50%) rotate(45deg);opacity:.7}
+.step:nth-child(4)::after{content:"↓ 5へ";position:absolute;right:0;bottom:-21px;font-size:12px;color:var(--muted)}
+.gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gain{background:var(--surface);border:1px solid var(--soft);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.gain b{font-family:var(--head);font-size:16px}
+.gain span{font-size:13px;color:var(--muted)}
+.also{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+.also b{color:var(--ink);font-weight:500}
+
+/* ③ 主な会社 */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700}
+td.dp{font-weight:700;white-space:nowrap}
+td.dp.f{color:var(--front-ink)} td.dp.b{color:var(--back-ink)}
+.note{font-size:12.5px;color:var(--muted)}
+
+@media (max-width:960px){
+  .scroll{overflow:visible}
+  .shape{flex-direction:column;min-width:0}
+  .cust{flex:none}
+  .arrow{flex:none;flex-direction:row;height:52px;padding:0}
+  .shaft{width:2px;height:100%}
+  .shaft::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%) rotate(135deg)}
+  .arrow span{order:2;text-align:left}
+  .org{grid-template-columns:1fr;margin-top:12px;padding-top:0}
+  .org::before,.dept::before,.top::after,.sides{display:none}
+  .top{align-self:stretch}
+  .chain{grid-template-columns:1fr;gap:26px}
+  .step:not(:last-child)::after{content:"";right:auto;left:22px;top:auto;bottom:-19px;transform:rotate(135deg);width:9px;height:9px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);font-size:0}
+  .gains{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <h1>インドネシアの中小企業：どの部門が、どの道具を使い、つなぐと何が起きるか</h1>
+    <p class="lede">対象は、ネットや店舗で物を売る中小企業です。① 会社の形、② 道具をつないだときの流れ、③ 道具ごとの主な会社、の順に見てください。</p>
+  </header>
+
+  <section>
+    <h2><span class="no">①</span>会社の形：社長の下に5つの部門、部門ごとに道具</h2>
+    <div class="scroll">
+      <div class="shape" role="img" aria-label="お客さんは接点を通じてマーケと販売に届く。会社は社長の下にマーケ・販売・業務・お金・人事の5部門があり、それぞれに道具がある。">
+        <div class="cust">
+          <b class="t">お客さん</b>
+          <div class="touch">
+            <div><b>ネット</b><small>Shopee・Tokopedia・TikTok Shop・Instagram・WhatsApp</small></div>
+            <div><b>店舗</b><small>店のレジ</small></div>
+          </div>
+        </div>
+
+        <div class="arrow"><span>見つける・聞く・買う・払う</span><div class="shaft"></div></div>
+
+        <div class="company">
+          <div class="t">会社<small>中小企業</small></div>
+          <div class="top"><b>経営（社長）</b><span>経営戦略・事業戦略を決める ／ 道具：経営レポート</span></div>
+          <div class="org">
+            <div class="dept f"><span class="name">マーケ</span><span class="role">客を集める</span>
+              <div class="tool">広告</div><div class="tool">再購入の案内（一斉配信）</div><div class="tool">ポイント・会員</div></div>
+            <div class="dept f"><span class="name">販売</span><span class="role">注文を受ける</span>
+              <div class="tool us">チャット受信箱<span class="tag">Satu Inbox</span></div><div class="tool">注文リンク</div><div class="tool">店頭のレジ</div></div>
+            <div class="dept b"><span class="name">業務</span><span class="role">商品を届ける</span>
+              <div class="tool">在庫・注文の管理</div><div class="tool">倉庫・発送</div><div class="tool">仕入れ</div></div>
+            <div class="dept b"><span class="name">お金</span><span class="role">受け取って記録する</span>
+              <div class="tool">決済・入金の確認</div><div class="tool">会計・税</div><div class="tool lic">融資（免許が要る）</div></div>
+            <div class="dept b"><span class="name">人事</span><span class="role">人を雇い、給料を払う</span>
+              <div class="tool">給与</div><div class="tool">勤怠・シフト</div></div>
+          </div>
+          <div class="sides"><span class="f">お客さんと接する</span><span class="b">裏方</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">②</span>道具をつなぐと：注文1件が、打ち直しなしで全部門を流れる</h2>
+    <p class="lede">各道具は、次の道具に必要な情報を渡します。インドネシアの店は注文の多くをチャットで受けるので、流れの起点はチャットです。</p>
+    <ol class="chain">
+      <li class="step f"><div class="hd"><span class="n">1</span><span class="d">マーケ</span></div><b>広告</b><span class="give">渡す：どの広告から来た客か</span></li>
+      <li class="step f us"><div class="hd"><span class="n">2</span><span class="d">販売</span></div><b>チャット受信箱</b><span class="give">渡す：客・商品・住所</span></li>
+      <li class="step f"><div class="hd"><span class="n">3</span><span class="d">販売</span></div><b>注文リンク</b><span class="give">渡す：注文の中身と金額</span></li>
+      <li class="step b"><div class="hd"><span class="n">4</span><span class="d">お金</span></div><b>入金の確認</b><span class="give">渡す：入金済みかどうか</span></li>
+      <li class="step b"><div class="hd"><span class="n">5</span><span class="d">業務</span></div><b>在庫・注文の管理</b><span class="give">渡す：在庫の取り置き・出荷の指示</span></li>
+      <li class="step b"><div class="hd"><span class="n">6</span><span class="d">業務</span></div><b>倉庫・発送</b><span class="give">渡す：追跡番号（客のチャットにも返す）</span></li>
+      <li class="step b"><div class="hd"><span class="n">7</span><span class="d">お金</span></div><b>会計・税</b><span class="give">渡す：売上・手数料・税</span></li>
+      <li class="step m"><div class="hd"><span class="n">8</span><span class="d">経営</span></div><b>経営レポート</b><span class="give">毎朝1枚にまとまる</span></li>
+    </ol>
+
+    <div class="gains">
+      <div class="gain"><b>打ち直しが無くなる</b><span>チャットで受けた注文が、そのまま在庫・発送・会計まで流れる。人がシートに書き写さない。</span></div>
+      <div class="gain"><b>取りこぼしとミスが減る</b><span>入金の確認漏れや、Shopee と WhatsApp で同じ商品が二重に売れることを防ぐ。</span></div>
+      <div class="gain"><b>社長が全体を見られる</b><span>売上・返事していないチャット・未入金・在庫切れが、毎朝1枚で分かる。</span></div>
+    </div>
+    <div class="also"><span>ほかのつながり：</span><span><b>在庫 → 仕入れ</b>　減ったら発注を作る</span><span><b>チャット → 再購入の案内</b>　過去の客に次の案内を送る</span><span><b>チャット → 給与</b>　スタッフごとの売上から歩合を出す</span></div>
+  </section>
+
+  <section>
+    <h2><span class="no">③</span>道具ごとの主な会社（インドネシア）</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>部門</th><th>道具</th><th>主な会社</th></tr></thead>
+        <tbody>
+          <tr><td class="dp f">マーケ</td><td>広告</td><td>Meta・TikTok・Google</td></tr>
+          <tr><td class="dp f"></td><td>再購入の案内</td><td>Wablas・SleekFlow・Fonnte</td></tr>
+          <tr><td class="dp f"></td><td>ポイント・会員</td><td>Stamps・majoo・Olsera</td></tr>
+          <tr><td class="dp f">販売</td><td>チャット受信箱</td><td>Mekari Qontak・Desty Chat・Barantum（当社は Satu Inbox）</td></tr>
+          <tr><td class="dp f"></td><td>注文リンク</td><td>Scalev・OrderOnline・Mayar</td></tr>
+          <tr><td class="dp f"></td><td>店頭のレジ</td><td>Moka・majoo・Qasir</td></tr>
+          <tr><td class="dp b">業務</td><td>在庫・注文の管理</td><td>Jubelio・Ginee・BigSeller</td></tr>
+          <tr><td class="dp b"></td><td>倉庫・発送</td><td>Jubelio・Biteship・KiriminAja</td></tr>
+          <tr><td class="dp b"></td><td>仕入れ</td><td>majoo・Accurate・Ralali</td></tr>
+          <tr><td class="dp b">お金</td><td>決済・入金の確認</td><td>Midtrans・Xendit・DOKU・Moota</td></tr>
+          <tr><td class="dp b"></td><td>会計・税</td><td>Mekari Jurnal・Accurate・Kledo</td></tr>
+          <tr><td class="dp b"></td><td>融資</td><td>Modalku・BukuWarung</td></tr>
+          <tr><td class="dp b">人事</td><td>給与</td><td>Mekari Talenta・Gadjian・LinovHR</td></tr>
+          <tr><td class="dp b"></td><td>勤怠・シフト</td><td>Kerjoo・Hadirr・majoo</td></tr>
+          <tr><td class="dp">経営</td><td>経営レポート</td><td>majoo・Moka・iSeller</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">会社名は2026年11月の調査で見つかった例で、全社の一覧ではありません。</p>
+  </section>
+</div>
+
+</body>
+</html>
