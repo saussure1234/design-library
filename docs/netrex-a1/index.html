@@ -67,16 +67,23 @@ h1,h2,h3{margin:0}
 .cv{background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(0,50,80,.16);padding:28px 28px 24px}
 .cv__row{display:grid;grid-template-columns:118px 40px minmax(0,1fr);align-items:center}
 .cv__src{display:grid;gap:10px}
-.cv__src li{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--ink2);line-height:1.4}
-.cv__src svg{width:34px;height:34px;flex:none}
+.cv{--cvx:132px}
+.cv__src li{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--ink2);line-height:1.4}
+.cv__ic{width:36px;height:36px;flex:none;border-radius:10px;background:var(--c-l);display:grid;place-items:center}
+.cv__ic svg{width:24px;height:24px}
+.cv__chip{position:absolute;left:10px;top:50%;width:16px;height:20px;margin-top:-10px;border-radius:2px;background:#fff;border:1.5px solid #9fc9da;box-shadow:0 2px 6px rgba(0,60,90,.16);opacity:0;z-index:-1;pointer-events:none}
+.cv__chip::before{content:"";position:absolute;left:2.5px;right:2.5px;top:3px;height:2.5px;border-radius:1px;background:var(--o);box-shadow:0 5px 0 #c9dbe3,0 10px 0 #c9dbe3}
 .cv__arw{width:28px;height:28px;justify-self:center}
+.cv__tw{position:relative}
 .cv__tbl{border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:12px}
 .cv__tbl div{display:grid;grid-template-columns:1.4fr 1fr .8fr}
 .cv__tbl div span{padding:9px 10px;border-right:1px solid var(--line)}
 .cv__tbl div span:last-child{border-right:0}
 .cv__tbl .th{background:var(--c-d);color:#fff;font-weight:700}
 .cv__tbl .tr{border-top:1px solid var(--line)}
-.cv__tbl .tr span::before{content:"";display:block;height:7px;margin:5px 0;border-radius:4px;background:#d7e8ef}
+.cv__tbl .tr span::before{content:"";display:block;height:7px;margin:5px 0;border-radius:4px;background:#a8daee;transform-origin:0 50%}
+.cv__ok{position:absolute;right:-10px;top:-10px;width:26px;height:26px;border-radius:50%;background:var(--o-s);display:grid;place-items:center;box-shadow:0 3px 8px rgba(194,80,10,.3)}
+.cv__ok svg{width:16px;height:16px}
 .cv__tbl .tr:nth-child(odd){background:var(--c-ll)}
 .cv__steps{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:700;flex-wrap:wrap}
 .cv__steps .st{padding:6px 14px;border-radius:6px;background:var(--c-l);color:var(--t-s)}
@@ -89,7 +96,9 @@ h1,h2,h3{margin:0}
 .h2-lead{max-width:780px;margin:20px auto 0;text-align:center;font-size:16px;color:var(--ink)}
 .sec__body{margin-top:56px}
 .iss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:980px;margin-left:auto;margin-right:auto}
-.iss__card{background:#fff;border-radius:12px;padding:36px 36px 34px;box-shadow:0 4px 16px rgba(0,40,60,.06)}
+.iss__card{background:#fff;border-radius:12px;padding:28px 36px 34px;box-shadow:0 4px 16px rgba(0,40,60,.06)}
+.iss__art{height:164px;margin:0 -8px 24px;border-radius:10px;background:var(--c-ll);display:grid;place-items:center}
+.iss__art .art{width:auto;height:150px}
 .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--t-s);background:var(--c-l);border-radius:4px;padding:2px 10px;line-height:1.7}
 .iss__t{margin-top:14px;font-size:21px;font-weight:700;line-height:1.55}
 .iss__b{margin-top:14px;font-size:15px;color:var(--ink2)}
@@ -97,13 +106,14 @@ h1,h2,h3{margin:0}
 .iss__close span.u{background:linear-gradient(transparent 62%,#bfeaf8 62%)}
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;max-width:980px;margin:0 auto;counter-reset:s}
 .steps3 li{position:relative;text-align:center}
-.steps3 li+li::before{content:"";position:absolute;left:-34px;top:44px;width:20px;height:20px;border-top:3px solid var(--c);border-right:3px solid var(--c);transform:rotate(45deg)}
-.steps3__ic{width:96px;height:96px;margin:0 auto;border-radius:50%;background:var(--c-l);display:grid;place-items:center}
-.steps3__ic svg{width:52px;height:52px}
+.steps3 li+li::before{content:"";position:absolute;left:-34px;top:62px;width:20px;height:20px;border-top:3px solid var(--c);border-right:3px solid var(--c);transform:rotate(45deg)}
+.steps3__ic{width:184px;height:136px;margin:0 auto;border-radius:16px;background:var(--c-ll);display:grid;place-items:center}
+.steps3__ic .art{width:172px}
 .steps3__t{margin-top:16px;font-size:18px;font-weight:700;line-height:1.5}
 .vals{margin-top:72px;display:grid;gap:24px}
 .val{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding:40px 44px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .val__t{margin-top:12px;font-size:22px;font-weight:700;line-height:1.55}
+.val__art{margin-top:22px;width:228px;border-radius:10px;background:var(--c-ll);padding:6px 12px}
 .val__b{font-size:16px}
 .chk{margin-top:18px;display:grid;gap:8px}
 .chk li{position:relative;padding-left:28px;font-size:15px;line-height:1.75;color:var(--ink2)}
@@ -115,7 +125,8 @@ h1,h2,h3{margin:0}
 .dg__box{flex:1;margin-top:14px;border:2px dashed #b9b9b9;padding:26px 18px 22px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:20px}
 .dg__col--mid .dg__box{border:0;background:var(--c-l);justify-content:center;gap:44px}
 .dg__arw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding-top:56px}
-.dg__arw svg{width:72px;height:26px}
+.dg__arw svg{width:72px;height:26px;overflow:visible}
+.dt{opacity:0}
 .dg__arw span{display:block;background:var(--c-d);color:#fff;font-size:13px;font-weight:700;padding:5px 12px 5px 10px;clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%);padding-right:18px;white-space:nowrap}
 .docs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .doc{position:relative;width:76px;height:96px;border:3px solid #4b5862;border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:8px 3px 16px;font-size:11px;font-weight:700;line-height:1.3;text-align:center;clip-path:polygon(0 0,100% 0,100% 86%,84% 100%,0 100%)}
@@ -132,6 +143,7 @@ h1,h2,h3{margin:0}
 .db{position:relative;width:150px;height:144px;margin-top:26px;background:#007caa;border-radius:0 0 75px 75px/0 0 26px 26px}
 .db::before{content:"";position:absolute;left:0;top:-26px;width:150px;height:52px;border-radius:50%;background:#0b98cf}
 .db::after{content:"";position:absolute;left:0;top:-8px;width:150px;height:52px;border-radius:50%;border-bottom:5px solid #e6f7fc;clip-path:inset(50% 0 0 0)}
+.db__in{position:absolute;left:50%;top:-12px;width:64px;height:22px;margin-left:-32px;border-radius:50%;background:#38b3e2;border:2px solid #fff;opacity:0}
 .db span{position:absolute;left:0;right:0;top:46px;text-align:center;color:#fff;font-weight:700;font-size:18px;line-height:1.35}
 .db span small{display:block;font-size:13px;font-weight:500}
 .outs{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:12px 10px;align-items:center}
@@ -162,6 +174,7 @@ h1,h2,h3{margin:0}
 .dot-l li::before{content:"";position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:50%;background:#b0b0b0}
 .case__ba>div+div .dot-l li::before{background:var(--c)}
 .price{max-width:780px;margin:0 auto;background:#fff;border-radius:14px;border-top:6px solid var(--c);box-shadow:0 8px 28px rgba(0,40,60,.08);padding:44px 48px 48px;text-align:center}
+.price__art{width:176px;margin:-12px auto 10px}
 .price__t{font-size:24px;font-weight:700;line-height:1.5}
 .price__tags{margin-top:20px;display:flex;justify-content:center;gap:12px}
 .price__tags li{font-size:15px;font-weight:700;color:var(--c-d);border:1.5px solid var(--c);border-radius:999px;padding:4px 22px}
@@ -176,6 +189,74 @@ h1,h2,h3{margin:0}
 .sticky{display:none}
 .fx{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .fx.hh-in{opacity:1;transform:none}
+.art{display:block;width:100%;height:auto;overflow:visible}
+.art .mv,.art .in,.art .out,.art .rw,.art .pg,.art .ck{transform-box:fill-box}
+.run .art--hand .mv{animation:aHand 9s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aHand{0.0%{transform:translateY(0);opacity:1}5.56%{transform:translateY(-22px);opacity:1}10.0%{transform:translateY(-22px);opacity:1}17.78%{transform:translateY(48px);opacity:1}18.89%{transform:translateY(48px);opacity:0}20.0%{transform:translateY(-30px);opacity:0}27.78%{transform:translateY(0);opacity:1}100.0%{transform:translateY(0);opacity:1}}
+.run .art--scan .in{animation:aScanIn 9s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aScanIn{0.0%{transform:translateY(0);opacity:1}11.11%{transform:translateY(40px);opacity:1}12.22%{transform:translateY(40px);opacity:0}21.11%{transform:translateY(-12px);opacity:0}28.89%{transform:translateY(0);opacity:1}100.0%{transform:translateY(0);opacity:1}}
+.run .art--scan .out{animation:aScanOut 9s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aScanOut{0.0%{transform:translateY(0);opacity:1}3.33%{transform:translateY(0);opacity:0}4.44%{transform:translateY(-34px);opacity:0}8.89%{transform:translateY(-34px);opacity:1}22.22%{transform:translateY(0);opacity:1}100.0%{transform:translateY(0);opacity:1}}
+.run .art--csv .r0{animation:aCsv0 9s cubic-bezier(.4,0,.2,1) infinite;transform-origin:0 50%;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aCsv0{0.0%{transform:scaleX(1);opacity:1}3.33%{transform:scaleX(1);opacity:0}3.89%{transform:scaleX(0);opacity:1}5.56%{transform:scaleX(0);opacity:1}9.78%{transform:scaleX(1);opacity:1}100.0%{transform:scaleX(1);opacity:1}}
+.run .art--csv .r1{animation:aCsv1 9s cubic-bezier(.4,0,.2,1) infinite;transform-origin:0 50%;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aCsv1{0.0%{transform:scaleX(1);opacity:1}3.33%{transform:scaleX(1);opacity:0}3.89%{transform:scaleX(0);opacity:1}10.22%{transform:scaleX(0);opacity:1}14.44%{transform:scaleX(1);opacity:1}100.0%{transform:scaleX(1);opacity:1}}
+.run .art--csv .r2{animation:aCsv2 9s cubic-bezier(.4,0,.2,1) infinite;transform-origin:0 50%;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aCsv2{0.0%{transform:scaleX(1);opacity:1}3.33%{transform:scaleX(1);opacity:0}3.89%{transform:scaleX(0);opacity:1}14.89%{transform:scaleX(0);opacity:1}19.11%{transform:scaleX(1);opacity:1}100.0%{transform:scaleX(1);opacity:1}}
+.run .art--csv .r3{animation:aCsv3 9s cubic-bezier(.4,0,.2,1) infinite;transform-origin:0 50%;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aCsv3{0.0%{transform:scaleX(1);opacity:1}3.33%{transform:scaleX(1);opacity:0}3.89%{transform:scaleX(0);opacity:1}19.56%{transform:scaleX(0);opacity:1}23.78%{transform:scaleX(1);opacity:1}100.0%{transform:scaleX(1);opacity:1}}
+.run .art--fax .mv{animation:aFax 8s linear infinite;animation-delay:calc(var(--i,0) * 4s)}
+@keyframes aFax{0.0%{transform:translateY(0);opacity:1}3.75%{transform:translateY(0);opacity:0}4.38%{transform:translateY(60px);opacity:0}5.62%{transform:translateY(60px);opacity:1}32.5%{transform:translateY(0);opacity:1}100.0%{transform:translateY(0);opacity:1}}
+.run .art--price-up .mv{animation:aRot 8s cubic-bezier(.4,0,.2,1) infinite;transform-box:view-box;transform-origin:188px 116px;animation-delay:calc(var(--i,0) * 4s)}
+@keyframes aRot{0.0%{transform:rotate(0)}20.0%{transform:rotate(360deg)}100.0%{transform:rotate(360deg)}}
+.run .art--extract .mv{animation:aPick 9s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aPick{0.0%{transform:translateY(0)}5.56%{transform:translateY(0)}8.89%{transform:translateY(18px)}14.44%{transform:translateY(18px)}17.78%{transform:translateY(36px)}23.33%{transform:translateY(36px)}27.78%{transform:translateY(0)}100.0%{transform:translateY(0)}}
+.run .art--unify .r0{animation:aUni0 9s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aUni0{0.0%{transform:translateX(0)}4.44%{transform:translateX(-7px)}11.11%{transform:translateX(-7px)}15.56%{transform:translateX(0)}100.0%{transform:translateX(0)}}
+.run .art--unify .r1{animation:aUni1 9s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aUni1{0.0%{transform:translateX(0)}4.44%{transform:translateX(9px)}13.11%{transform:translateX(9px)}17.56%{transform:translateX(0)}100.0%{transform:translateX(0)}}
+.run .art--unify .r2{animation:aUni2 9s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aUni2{0.0%{transform:translateX(0)}4.44%{transform:translateX(-5px)}15.11%{transform:translateX(-5px)}19.56%{transform:translateX(0)}100.0%{transform:translateX(0)}}
+.run .art--unify .r3{animation:aUni3 9s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aUni3{0.0%{transform:translateX(0)}4.44%{transform:translateX(11px)}17.11%{transform:translateX(11px)}21.56%{transform:translateX(0)}100.0%{transform:translateX(0)}}
+.run .art--monthly .pg{animation:aFlip 9s cubic-bezier(.4,0,.2,1) infinite;transform-origin:50% 0;animation-delay:calc(var(--i,0) * 3s)}
+@keyframes aFlip{0.0%{transform:scaleY(1);opacity:1}3.33%{transform:scaleY(1);opacity:1}12.22%{transform:scaleY(0);opacity:1}12.78%{transform:scaleY(0);opacity:0}13.33%{transform:scaleY(1);opacity:0}28.89%{transform:scaleY(1);opacity:0}33.33%{transform:scaleY(1);opacity:1}100.0%{transform:scaleY(1);opacity:1}}
+.run .art--estimate .ck{animation:aCk 7s ease-out infinite;}
+@keyframes aCk{0.0%{stroke-dashoffset:0;opacity:1}4.29%{stroke-dashoffset:0;opacity:0}5.71%{stroke-dashoffset:30;opacity:1}17.14%{stroke-dashoffset:30;opacity:1}27.14%{stroke-dashoffset:0;opacity:1}100.0%{stroke-dashoffset:0;opacity:1}}
+.cv.run .cv__chip{animation:cvChip 10s cubic-bezier(.45,0,.3,1) infinite}
+.cv.run .cv__chip--0{animation-delay:0.4s}
+.cv.run .cv__chip--1{animation-delay:1.3s}
+.cv.run .cv__chip--2{animation-delay:2.2s}
+.cv.run .cv__chip--3{animation-delay:3.1s}
+@keyframes cvChip{0.0%{transform:translateX(0);opacity:0}1.2%{transform:translateX(6px);opacity:1}6.8%{transform:translateX(var(--cvx));opacity:1}8.2%{transform:translateX(var(--cvx));opacity:0}100.0%{transform:translateX(0);opacity:0}}
+.cv.run .cv__r0 span::before{animation:cvR0 10s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--c,0) * .06s)}
+@keyframes cvR0{0.0%{transform:scaleX(0);background-color:#cfd9de;opacity:1}9.5%{transform:scaleX(0);background-color:#cfd9de;opacity:1}14.0%{transform:scaleX(var(--w));background-color:#cfd9de;opacity:1}44.0%{transform:scaleX(var(--w));background-color:#cfd9de;opacity:1}48.0%{transform:scaleX(1);background-color:#a8daee;opacity:1}93.0%{transform:scaleX(1);background-color:#a8daee;opacity:1}97.0%{transform:scaleX(1);background-color:#a8daee;opacity:0}97.5%{transform:scaleX(0);background-color:#cfd9de;opacity:1}100.0%{transform:scaleX(0);background-color:#cfd9de;opacity:1}}
+.cv.run .cv__r1 span::before{animation:cvR1 10s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--c,0) * .06s)}
+@keyframes cvR1{0.0%{transform:scaleX(0);background-color:#cfd9de;opacity:1}18.5%{transform:scaleX(0);background-color:#cfd9de;opacity:1}23.0%{transform:scaleX(var(--w));background-color:#cfd9de;opacity:1}45.2%{transform:scaleX(var(--w));background-color:#cfd9de;opacity:1}49.2%{transform:scaleX(1);background-color:#a8daee;opacity:1}93.0%{transform:scaleX(1);background-color:#a8daee;opacity:1}97.0%{transform:scaleX(1);background-color:#a8daee;opacity:0}97.5%{transform:scaleX(0);background-color:#cfd9de;opacity:1}100.0%{transform:scaleX(0);background-color:#cfd9de;opacity:1}}
+.cv.run .cv__r2 span::before{animation:cvR2 10s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--c,0) * .06s)}
+@keyframes cvR2{0.0%{transform:scaleX(0);background-color:#cfd9de;opacity:1}27.5%{transform:scaleX(0);background-color:#cfd9de;opacity:1}32.0%{transform:scaleX(var(--w));background-color:#cfd9de;opacity:1}46.4%{transform:scaleX(var(--w));background-color:#cfd9de;opacity:1}50.4%{transform:scaleX(1);background-color:#a8daee;opacity:1}93.0%{transform:scaleX(1);background-color:#a8daee;opacity:1}97.0%{transform:scaleX(1);background-color:#a8daee;opacity:0}97.5%{transform:scaleX(0);background-color:#cfd9de;opacity:1}100.0%{transform:scaleX(0);background-color:#cfd9de;opacity:1}}
+.cv.run .cv__r3 span::before{animation:cvR3 10s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--c,0) * .06s)}
+@keyframes cvR3{0.0%{transform:scaleX(0);background-color:#cfd9de;opacity:1}36.5%{transform:scaleX(0);background-color:#cfd9de;opacity:1}41.0%{transform:scaleX(var(--w));background-color:#cfd9de;opacity:1}47.6%{transform:scaleX(var(--w));background-color:#cfd9de;opacity:1}51.6%{transform:scaleX(1);background-color:#a8daee;opacity:1}93.0%{transform:scaleX(1);background-color:#a8daee;opacity:1}97.0%{transform:scaleX(1);background-color:#a8daee;opacity:0}97.5%{transform:scaleX(0);background-color:#cfd9de;opacity:1}100.0%{transform:scaleX(0);background-color:#cfd9de;opacity:1}}
+.cv.run .st--0{animation:cvS0 10s linear infinite}
+@keyframes cvS0{0.0%{background-color:#e6f7fc;color:#006a92}2.9%{background-color:#e6f7fc;color:#006a92}3.0%{background-color:#007caa;color:#fff}42.9%{background-color:#007caa;color:#fff}43.0%{background-color:#e6f7fc;color:#006a92}100.0%{background-color:#e6f7fc;color:#006a92}}
+.cv.run .st--1{animation:cvS1 10s linear infinite}
+@keyframes cvS1{0.0%{background-color:#e6f7fc;color:#006a92}42.9%{background-color:#e6f7fc;color:#006a92}43.0%{background-color:#007caa;color:#fff}65.9%{background-color:#007caa;color:#fff}66.0%{background-color:#e6f7fc;color:#006a92}100.0%{background-color:#e6f7fc;color:#006a92}}
+.cv.run .st--2{animation:cvS2 10s linear infinite}
+@keyframes cvS2{0.0%{background-color:#e6f7fc;color:#006a92}65.9%{background-color:#e6f7fc;color:#006a92}66.0%{background-color:#007caa;color:#fff}95.9%{background-color:#007caa;color:#fff}96.0%{background-color:#e6f7fc;color:#006a92}100.0%{background-color:#e6f7fc;color:#006a92}}
+.cv.run .cv__ok{animation:cvOk 10s cubic-bezier(.3,0,.2,1) infinite}
+@keyframes cvOk{0.0%{transform:scale(0);opacity:0}67.0%{transform:scale(0);opacity:0}69.5%{transform:scale(1.2);opacity:1}71.5%{transform:scale(1);opacity:1}93.0%{transform:scale(1);opacity:1}96.0%{transform:scale(.6);opacity:0}100.0%{transform:scale(0);opacity:0}}
+.dg.run .dt{animation:dgDot 6.4s cubic-bezier(.45,0,.4,1) infinite}
+.dg.run .dg__arw--in .dt0{animation-delay:0.00s}
+.dg.run .dg__arw--out .dt0{animation-delay:2.15s}
+.dg.run .dg__arw--in .dt1{animation-delay:0.24s}
+.dg.run .dg__arw--out .dt1{animation-delay:2.39s}
+.dg.run .dg__arw--in .dt2{animation-delay:0.48s}
+.dg.run .dg__arw--out .dt2{animation-delay:2.63s}
+@keyframes dgDot{0.0%{transform:translateX(0);opacity:0}1.88%{transform:translateX(4px);opacity:1}14.84%{transform:translateX(52px);opacity:1}16.88%{transform:translateX(58px);opacity:0}100.0%{transform:translateX(0);opacity:0}}
+.dg.run .db__in{animation:dgIn 6.4s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes dgIn{0.0%{transform:translateY(-34px);opacity:0}19.53%{transform:translateY(-34px);opacity:0}21.87%{transform:translateY(-30px);opacity:1}30.47%{transform:translateY(0);opacity:1}33.59%{transform:translateY(4px);opacity:0}100.0%{transform:translateY(-34px);opacity:0}}
+.hold,.hold *,.hold *::before{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.run,.run *,.run *::before{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.fx{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media (max-width:1100px){
   .h1__a{font-size:42px}
@@ -201,7 +282,11 @@ h1,h2,h3{margin:0}
   .cv{padding:18px 16px 16px}
   .cv__row{grid-template-columns:96px 28px minmax(0,1fr)}
   .cv__src li{font-size:12px;gap:6px}
-  .cv__src svg{width:26px;height:26px}
+  .cv{--cvx:100px}
+  .cv__ic{width:28px;height:28px;border-radius:8px}
+  .cv__ic svg{width:19px;height:19px}
+  .cv__chip{left:6px;width:13px;height:16px;margin-top:-8px}
+  .cv__chip::before{top:2.5px;height:2px;box-shadow:0 4px 0 #c9dbe3,0 8px 0 #c9dbe3}
   .cv__arw{width:20px;height:20px}
   .cv__tbl{font-size:11px}
   .cv__tbl div span{padding:6px 6px}
@@ -213,17 +298,19 @@ h1,h2,h3{margin:0}
   .h2-lead{margin-top:16px;font-size:15px;text-align:left}
   .sec__body{margin-top:36px}
   .iss{grid-template-columns:minmax(0,1fr);gap:16px}
-  .iss__card{padding:26px 22px}
+  .iss__card{padding:20px 22px 26px}
+  .iss__art{height:140px;margin:0 -6px 20px}
+  .iss__art .art{height:128px}
   .iss__t{font-size:18px}
   .iss__close{margin-top:32px;font-size:17px;text-align:left}
   .steps3{grid-template-columns:minmax(0,1fr);gap:40px;max-width:360px}
   .steps3 li+li::before{left:50%;top:-30px;margin-left:-10px;transform:rotate(135deg)}
-  .steps3__ic{width:80px;height:80px}
-  .steps3__ic svg{width:44px;height:44px}
+  .steps3__ic{width:184px;height:132px}
   .steps3__t{margin-top:10px;font-size:17px}
   .vals{margin-top:48px;gap:16px}
   .val{grid-template-columns:minmax(0,1fr);gap:14px;padding:26px 22px}
   .val__t{font-size:19px;margin-top:10px}
+  .val__art{width:210px;margin-top:16px}
   .val__b{font-size:15px}
   .chk li{font-size:14px}
   .dg{margin-top:48px;grid-template-columns:minmax(0,1fr);max-width:420px;margin-left:auto;margin-right:auto}
@@ -278,23 +365,26 @@ h1,h2,h3{margin:0}
     </div>
     <figure class="fv__photo"><img src="img/fv_paper.jpg" alt="オフィスに積み上がった紙の書類とファイル" width="1800" height="1200" fetchpriority="high"></figure>
     <div class="fv__vis fx" data-d="2">
-      <div class="cv" aria-hidden="true">
+      <div class="cv" aria-hidden="true" data-anim>
         <div class="cv__row">
           <ul class="cv__src">
-            <li><svg viewBox="0 0 34 34"><path d="M7 3h15l6 6v22H7z" fill="#fff" stroke="#4b5862" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 3v6h6" fill="none" stroke="#4b5862" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 15h13M11 20h13M11 25h8" stroke="#9aa7b0" stroke-width="2" stroke-linecap="round"/></svg>紙</li>
-            <li><svg viewBox="0 0 34 34"><rect x="4" y="13" width="26" height="16" rx="3" fill="#fff" stroke="#4b5862" stroke-width="2.2"/><path d="M10 13V4h14v9" fill="#fff" stroke="#4b5862" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 8h8" stroke="#9aa7b0" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="21" r="2" fill="#0babe0"/><path d="M9 21h9" stroke="#9aa7b0" stroke-width="2" stroke-linecap="round"/></svg>FAX</li>
-            <li><svg viewBox="0 0 34 34"><rect x="3" y="8" width="28" height="20" rx="3" fill="#fff" stroke="#4b5862" stroke-width="2.2"/><path d="M11 8l2-3h8l2 3" fill="none" stroke="#4b5862" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="18" r="5.5" fill="none" stroke="#0babe0" stroke-width="2.2"/></svg>商品情報の写真</li>
+            <li><span class="cv__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M6 2.5h8.5l4 4v15H6z" fill="#fff" stroke="#007caa"/><path d="M14.5 2.5v4h4z" fill="#ed6d1d" stroke="#007caa"/><path d="M9 11h6.5M9 14.5h6.5M9 18h4" stroke="#007caa"/></svg></span>紙<i class="cv__chip cv__chip--0"></i><i class="cv__chip cv__chip--3"></i></li>
+            <li><span class="cv__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M7 10V3.5h10V10" fill="#fff" stroke="#007caa"/><rect x="3" y="10" width="18" height="10.5" rx="2" fill="#fff" stroke="#007caa"/><path d="M9.5 6.5h5M6.5 15.2h6" stroke="#007caa"/><circle cx="17" cy="15.2" r="1.8" fill="#ed6d1d"/></svg></span>FAX<i class="cv__chip cv__chip--1"></i></li>
+            <li><span class="cv__ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#fff" stroke="#007caa"/><circle cx="12" cy="13" r="3.8" fill="#a6def3" stroke="#007caa"/><circle cx="18" cy="9.4" r="1.1" fill="#ed6d1d"/></svg></span>商品情報の写真<i class="cv__chip cv__chip--2"></i></li>
           </ul>
           <svg class="cv__arw" viewBox="0 0 28 28"><path d="M4 14h18M15 6l8 8-8 8" fill="none" stroke="#0babe0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div class="cv__tbl">
-            <div class="th"><span>商品名</span><span>型番</span><span>価格</span></div>
-            <div class="tr"><span></span><span></span><span></span></div>
-            <div class="tr"><span></span><span></span><span></span></div>
-            <div class="tr"><span></span><span></span><span></span></div>
-            <div class="tr"><span></span><span></span><span></span></div>
+          <div class="cv__tw">
+            <div class="cv__tbl">
+              <div class="th"><span>商品名</span><span>型番</span><span>価格</span></div>
+              <div class="tr cv__r0"><span style="--w:.62"></span><span style="--w:.85;--c:1"></span><span style="--w:.5;--c:2"></span></div>
+              <div class="tr cv__r1"><span style="--w:.8"></span><span style="--w:.55;--c:1"></span><span style="--w:.72;--c:2"></span></div>
+              <div class="tr cv__r2"><span style="--w:.5"></span><span style="--w:.7;--c:1"></span><span style="--w:.88;--c:2"></span></div>
+              <div class="tr cv__r3"><span style="--w:.74"></span><span style="--w:.6;--c:1"></span><span style="--w:.58;--c:2"></span></div>
+            </div>
+            <span class="cv__ok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
-        <p class="cv__steps"><span class="st">読み取り</span><span class="st">データ整備</span><svg viewBox="0 0 22 14"><path d="M1 7h17M13 2l6 5-6 5" fill="none" stroke="#0babe0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="st st--out">ファイル納品</span></p>
+        <p class="cv__steps"><span class="st st--0">読み取り</span><span class="st st--1">データ整備</span><svg viewBox="0 0 22 14"><path d="M1 7h17M13 2l6 5-6 5" fill="none" stroke="#0babe0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="st st--out st--2">ファイル納品</span></p>
       </div>
     </div>
     <div class="fv__cta fx" data-d="3">
@@ -306,13 +396,15 @@ h1,h2,h3{margin:0}
   <div class="wrap">
     <h2 class="h2 fx"><span class="nb">商品登録や</span><wbr><span class="nb">価格更新に、</span><wbr><span class="nb">毎日追われて</span><wbr><span class="nb">いませんか？</span></h2>
     <div class="sec__body">
-      <div class="iss">
-        <article class="iss__card fx">
+      <div class="iss" data-anim>
+        <article class="iss__card fx" style="--i:0">
+          <div class="iss__art"><svg class="art art--fax" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><radialGradient id="fl-fax" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-fax)"/><defs><clipPath id="cp-fax"><rect x="0" y="0" width="240" height="92.5"/></clipPath></defs><g clip-path="url(#cp-fax)"><g class="mv"><rect x="81" y="37" width="58" height="62" rx="3" fill="#D8E6EE"/><rect x="78" y="34" width="58" height="62" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="84" y="41" width="30" height="6" rx="2" fill="#ed6d1d"/><rect x="84" y="54" width="46" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="84" y="62" width="46" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="84" y="70" width="32" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="84" y="78" width="46" height="3.4" rx="1.7" fill="#D3E2EA"/></g></g><g><polygon points="30,96 42,88 164,88 152,96" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="152,96 164,88 164,136 152,144" fill="#BCD3DE"/><rect x="30" y="96" width="122" height="48" rx="3" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><line x1="74" y1="92.5" x2="146" y2="92.5" stroke="#28363f" stroke-width="3" stroke-linecap="round"/><path d="M34 90c0-6 4-9 9-9h12c5 0 9 3 9 9" fill="none" stroke="#3e505c" stroke-width="7" stroke-linecap="round"/><rect x="31" y="86" width="11" height="8" rx="3" fill="#3e505c"/><rect x="56" y="86" width="11" height="8" rx="3" fill="#3e505c"/><rect x="40" y="106" width="42" height="16" rx="2" fill="#3e505c"/><rect x="45" y="112" width="22" height="3" rx="1.5" fill="#7fe0ff"/><rect x="94" y="106" width="11" height="8" rx="2" fill="#a6def3"/><rect x="110" y="106" width="11" height="8" rx="2" fill="#a6def3"/><rect x="126" y="106" width="11" height="8" rx="2" fill="#a6def3"/><rect x="94" y="118" width="11" height="8" rx="2" fill="#a6def3"/><rect x="110" y="118" width="11" height="8" rx="2" fill="#a6def3"/><rect x="126" y="118" width="11" height="8" rx="2" fill="#a6def3"/><rect x="40" y="130" width="102" height="4" rx="2" fill="#D3E2EA"/><g><polygon points="166,140 176,133 226,133 216,140" fill="#cdeefa"/><polygon points="216,140 226,133 226,140 216,147" fill="#74c6e6"/><rect x="166" y="140" width="50" height="7" rx="2" fill="#a6def3"/></g><g><polygon points="170,131 180,124 230,124 220,131" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="220,131 230,124 230,131 220,138" fill="#BCD3DE"/><rect x="170" y="131" width="50" height="7" rx="2" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><g><polygon points="164,122 174,115 224,115 214,122" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="214,122 224,115 224,122 214,129" fill="#BCD3DE"/><rect x="164" y="122" width="50" height="7" rx="2" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><g><polygon points="169,113 179,106 229,106 219,113" fill="#cdeefa"/><polygon points="219,113 229,106 229,113 219,120" fill="#74c6e6"/><rect x="169" y="113" width="50" height="7" rx="2" fill="#a6def3"/></g><g><polygon points="165,104 175,97 225,97 215,104" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="215,104 225,97 225,104 215,111" fill="#BCD3DE"/><rect x="165" y="104" width="50" height="7" rx="2" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><g><polygon points="171,95 181,88 231,88 221,95" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="221,95 231,88 231,95 221,102" fill="#BCD3DE"/><rect x="171" y="95" width="50" height="7" rx="2" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><g><polygon points="167,86 177,79 227,79 217,86" fill="#cdeefa"/><polygon points="217,86 227,79 227,86 217,93" fill="#74c6e6"/><rect x="167" y="86" width="50" height="7" rx="2" fill="#a6def3"/></g></svg></div>
           <span class="tag">課題①</span>
           <h3 class="iss__t"><span class="nb">紙・FAXで届く</span><wbr><span class="nb">書類が多く、</span><wbr><span class="nb">事務作業が</span><wbr><span class="nb">減らない</span></h3>
           <p class="iss__b">メーカーから届く商品情報など、紙・FAXで届く情報が多く、Excelや基幹システムへ手入力と、転記後の確認に時間がかかっている。</p>
         </article>
-        <article class="iss__card fx" data-d="1">
+        <article class="iss__card fx" data-d="1" style="--i:1">
+          <div class="iss__art"><svg class="art art--price-up" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><radialGradient id="fl-price-up" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-price-up)"/><rect x="29" y="37" width="78" height="84" rx="3" fill="#D8E6EE"/><rect x="26" y="34" width="78" height="84" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="33" y="42" width="64" height="9" rx="2" fill="#9aa7b0"/><rect x="33" y="60" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="76" y="60" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="33" y="72" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="76" y="72" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="33" y="84" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="76" y="84" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="33" y="96" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="76" y="96" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="51" y="51" width="78" height="84" rx="3" fill="#D8E6EE"/><rect x="48" y="48" width="78" height="84" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="55" y="56" width="64" height="9" rx="2" fill="#a6def3"/><rect x="55" y="74" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="98" y="74" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="55" y="86" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="98" y="86" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="55" y="98" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="98" y="98" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="55" y="110" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="98" y="110" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="73" y="65" width="78" height="84" rx="3" fill="#D8E6EE"/><rect x="70" y="62" width="78" height="84" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="77" y="70" width="64" height="9" rx="2" fill="#0a8fc4"/><rect x="77" y="88" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="120" y="88" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="77" y="100" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="120" y="100" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="77" y="112" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="120" y="112" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="77" y="124" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="120" y="124" width="21" height="3.4" rx="1.7" fill="#b6ccd8"/><g><path d="M172 30h40a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4h-40l-13-19z" fill="#ed6d1d"/><circle cx="168" cy="49" r="3.2" fill="#fff"/><path d="M185 38l8 10 8-10M193 48v13M186 51h14M186 56h14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="188" cy="116" r="31" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><g class="mv"><path d="M168.3 108.8A21 21 0 0 1 206.2 105.5" fill="none" stroke="#0a8fc4" stroke-width="6" stroke-linecap="round"/><path d="M207.9 96.4L206.9 106.8L197.5 102.4" fill="none" stroke="#0a8fc4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M207.7 123.2A21 21 0 0 1 169.8 126.5" fill="none" stroke="#0a8fc4" stroke-width="6" stroke-linecap="round"/><path d="M168.1 135.6L169.1 125.2L178.5 129.6" fill="none" stroke="#0a8fc4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
           <span class="tag">課題②</span>
           <h3 class="iss__t"><span class="nb">メーカーからの</span><wbr><span class="nb">価格変更が頻繁で、</span><wbr><span class="nb">更新作業が膨大</span></h3>
           <p class="iss__b">仕入先ごとに資料の形式が異なり、その都度、必要な情報を探して加工。更新のたびに同じ作業が繰り返し発生している。</p>
@@ -327,14 +419,14 @@ h1,h2,h3{margin:0}
     <h2 class="h2 fx"><span class="nb">手元の資料を</span><wbr><span class="nb">お渡しいただければ、</span><wbr><span class="nb">業務で使える</span><wbr><span class="nb">商品データに</span><wbr><span class="nb">整えてお戻しします。</span></h2>
     <p class="h2-lead fx">倉庫にある商品の場合は、作業員が直接お伺いして、作業を代行することも可能です。</p>
     <div class="sec__body">
-      <ol class="steps3">
-        <li class="fx"><div class="steps3__ic"><svg viewBox="0 0 52 52"><path d="M10 8h20l8 8v28H10z" fill="#fff" stroke="#007caa" stroke-width="2.6" stroke-linejoin="round"/><path d="M30 8v8h8" fill="none" stroke="#007caa" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 24h16M16 30h16M16 36h10" stroke="#0babe0" stroke-width="2.4" stroke-linecap="round"/><path d="M34 40h14M42 34l6 6-6 6" fill="none" stroke="#ed6d1d" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="steps3__t">資料の受け渡し</p></li>
-        <li class="fx" data-d="1"><div class="steps3__ic"><svg viewBox="0 0 52 52"><rect x="7" y="8" width="30" height="36" rx="3" fill="#fff" stroke="#007caa" stroke-width="2.6"/><path d="M13 17h18M13 23h18M13 29h10" stroke="#0babe0" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="33" r="8" fill="#fff" stroke="#007caa" stroke-width="2.6"/><path d="M41 39l6 6" stroke="#007caa" stroke-width="3" stroke-linecap="round"/><path d="M31.5 33l2.5 2.5 4.5-5" fill="none" stroke="#ed6d1d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p class="steps3__t">読み取り・確認・整備</p></li>
-        <li class="fx" data-d="2"><div class="steps3__ic"><svg viewBox="0 0 52 52"><rect x="8" y="9" width="36" height="34" rx="3" fill="#fff" stroke="#007caa" stroke-width="2.6"/><path d="M8 18h36M20 9v34M32 9v34M8 26h36M8 34h36" stroke="#0babe0" stroke-width="2"/><rect x="8" y="9" width="36" height="9" fill="#007caa"/></svg></div><p class="steps3__t">CSV・Excelで納品</p></li>
+      <ol class="steps3" data-anim>
+        <li class="fx" style="--i:0"><div class="steps3__ic"><svg class="art art--hand" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><radialGradient id="fl-hand" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-hand)"/><g><polygon points="30,134 42,126 110,126 98,134" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="98,134 110,126 110,135 98,143" fill="#BCD3DE"/><rect x="30" y="134" width="68" height="9" rx="2" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><g><polygon points="35,124 47,116 115,116 103,124" fill="#cdeefa"/><polygon points="103,124 115,116 115,125 103,133" fill="#74c6e6"/><rect x="35" y="124" width="68" height="9" rx="2" fill="#a6def3"/></g><g><polygon points="28,114 40,106 108,106 96,114" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="96,114 108,106 108,115 96,123" fill="#BCD3DE"/><rect x="28" y="114" width="68" height="9" rx="2" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><g><polygon points="33,104 45,96 113,96 101,104" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="101,104 113,96 113,105 101,113" fill="#BCD3DE"/><rect x="33" y="104" width="68" height="9" rx="2" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><rect x="42" y="99" width="40" height="2.6" rx="1.3" fill="#D3E2EA"/><polygon points="136,84 224,84 228,60 140,60" fill="#cdeefa"/><polygon points="116,98 136,84 224,84 204,98" fill="#5fb6d9"/><g class="mv"><rect x="143" y="47" width="50" height="62" rx="3" fill="#D8E6EE"/><rect x="140" y="44" width="50" height="62" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="146" y="51" width="38" height="7" rx="2" fill="#ed6d1d"/><rect x="146" y="64" width="38" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="146" y="72" width="38" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="146" y="80" width="26" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="146" y="88" width="38" height="3.4" rx="1.7" fill="#D3E2EA"/></g><polygon points="116,98 136,84 122,70 100,84" fill="#cdeefa"/><rect x="116" y="98" width="88" height="52" fill="#a6def3"/><polygon points="204,98 224,84 224,136 204,150" fill="#74c6e6"/><polygon points="204,98 224,84 236,94 216,108" fill="#cdeefa"/><rect x="146" y="98" width="28" height="18" fill="#cdeefa" opacity=".7"/></svg></div><p class="steps3__t">資料の受け渡し</p></li>
+        <li class="fx" data-d="1" style="--i:1"><div class="steps3__ic"><svg class="art art--scan" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><radialGradient id="fl-scan" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-scan)"/><polygon points="84,90 166,90 156,50 94,50" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><g class="in"><rect x="103" y="41" width="50" height="54" rx="3" fill="#D8E6EE"/><rect x="100" y="38" width="50" height="54" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="106" y="46" width="38" height="3.4" rx="1.7" fill="#9aa7b0"/><rect x="106" y="54" width="38" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="106" y="62" width="30" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="106" y="70" width="38" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="106" y="78" width="22" height="3.4" rx="1.7" fill="#D3E2EA"/></g><g><polygon points="56,96 66,89 194,89 184,96" fill="#38b3e2"/><polygon points="184,96 194,89 194,137 184,144" fill="#006f99"/><rect x="56" y="96" width="128" height="48" rx="3" fill="#0a8fc4"/></g><rect x="68" y="104" width="104" height="3.5" rx="1.75" fill="#bff0ff"/><rect x="76" y="118" width="88" height="4" rx="2" fill="#006f99"/><circle cx="170" cy="134" r="3" fill="#bff0ff"/><defs><clipPath id="cp-scan"><rect x="0" y="121" width="240" height="49"/></clipPath></defs><g clip-path="url(#cp-scan)"><g class="out"><rect x="87" y="124" width="72" height="32" rx="3" fill="#D8E6EE"/><rect x="84" y="121" width="72" height="32" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="90" y="128" width="18" height="4" rx="2.0" fill="#38b3e2"/><rect x="112" y="128" width="22" height="4" rx="2.0" fill="#38b3e2"/><rect x="90" y="137" width="18" height="4" rx="2.0" fill="#a6def3"/><rect x="112" y="137" width="22" height="4" rx="2.0" fill="#a6def3"/><circle cx="146" cy="134" r="6" fill="#ed6d1d"/><path d="M143.2 134.2l2 2 3.8-4.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div><p class="steps3__t">読み取り・確認・整備</p></li>
+        <li class="fx" data-d="2" style="--i:2"><div class="steps3__ic"><svg class="art art--csv" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><radialGradient id="fl-csv" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-csv)"/><polygon points="58,34 66,28 158,28 150,34" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="150,34 158,28 180,50 172,56" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="172,56 180,50 180,144 172,150" fill="#BCD3DE"/><path d="M58 34H150L172 56V150H58Z" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><path d="M150 34V56H172Z" fill="#ed6d1d"/><rect x="68" y="64" width="94" height="13" rx="2" fill="#0a8fc4"/><rect x="102" y="64" width="1.4" height="13" fill="#fff" opacity=".6"/><rect x="134" y="64" width="1.4" height="13" fill="#fff" opacity=".6"/><rect x="68" y="95" width="94" height="1" fill="#D3E2EA"/><g class="rw r0"><rect x="70" y="87" width="30" height="5" rx="2.5" fill="#7fcbe8"/><rect x="106" y="87" width="26" height="5" rx="2.5" fill="#a6def3"/><rect x="138" y="87" width="20" height="5" rx="2.5" fill="#a6def3"/></g><rect x="68" y="110" width="94" height="1" fill="#D3E2EA"/><g class="rw r1"><rect x="70" y="102" width="30" height="5" rx="2.5" fill="#7fcbe8"/><rect x="106" y="102" width="26" height="5" rx="2.5" fill="#a6def3"/><rect x="138" y="102" width="20" height="5" rx="2.5" fill="#a6def3"/></g><rect x="68" y="125" width="94" height="1" fill="#D3E2EA"/><g class="rw r2"><rect x="70" y="117" width="30" height="5" rx="2.5" fill="#7fcbe8"/><rect x="106" y="117" width="26" height="5" rx="2.5" fill="#a6def3"/><rect x="138" y="117" width="20" height="5" rx="2.5" fill="#a6def3"/></g><rect x="68" y="140" width="94" height="1" fill="#D3E2EA"/><g class="rw r3"><rect x="70" y="132" width="30" height="5" rx="2.5" fill="#7fcbe8"/><rect x="106" y="132" width="26" height="5" rx="2.5" fill="#a6def3"/><rect x="138" y="132" width="20" height="5" rx="2.5" fill="#a6def3"/></g></svg></div><p class="steps3__t">CSV・Excelで納品</p></li>
       </ol>
-      <div class="vals">
-        <article class="val fx">
-          <div><span class="tag">価値①</span><h3 class="val__t"><span class="nb">紙・FAXまで</span><wbr><span class="nb">データ化</span></h3></div>
+      <div class="vals" data-anim>
+        <article class="val fx" style="--i:0">
+          <div><span class="tag">価値①</span><h3 class="val__t"><span class="nb">紙・FAXまで</span><wbr><span class="nb">データ化</span></h3><div class="val__art"><svg class="art art--extract" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><radialGradient id="fl-extract" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-extract)"/><rect x="27" y="31" width="94" height="120" rx="3" fill="#D8E6EE"/><rect x="24" y="28" width="94" height="120" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="32" y="38" width="38" height="30" rx="2" fill="#a6def3"/><rect x="45" y="43" width="12" height="20" rx="3" fill="#fff"/><rect x="48" y="40" width="6" height="4" rx="1" fill="#fff"/><rect x="76" y="42" width="34" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="76" y="50" width="26" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="76" y="58" width="30" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="32" y="86" width="16" height="4" rx="2.0" fill="#9aa7b0"/><rect x="52" y="86" width="56" height="4" rx="2.0" fill="#C4D6E0"/><rect x="32" y="104" width="16" height="4" rx="2.0" fill="#9aa7b0"/><rect x="52" y="104" width="56" height="4" rx="2.0" fill="#C4D6E0"/><rect x="32" y="122" width="16" height="4" rx="2.0" fill="#9aa7b0"/><rect x="52" y="122" width="56" height="4" rx="2.0" fill="#C4D6E0"/><rect class="mv" x="27" y="79" width="86" height="18" rx="3" fill="none" stroke="#ed6d1d" stroke-width="2.8"/><path d="M128 80l10 9-10 9" fill="none" stroke="#0a8fc4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g><polygon points="150,50 158,44 226,44 218,50" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="218,50 226,44 226,130 218,136" fill="#BCD3DE"/><rect x="150" y="50" width="68" height="86" rx="3" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><rect x="150" y="50" width="68" height="13" rx="3" fill="#0a8fc4"/><rect x="157" y="75" width="14" height="4" rx="2.0" fill="#9aa7b0"/><rect x="175" y="74" width="36" height="6" rx="3.0" fill="#38b3e2"/><rect x="157" y="94" width="14" height="4" rx="2.0" fill="#9aa7b0"/><rect x="175" y="93" width="36" height="6" rx="3.0" fill="#38b3e2"/><rect x="157" y="113" width="14" height="4" rx="2.0" fill="#9aa7b0"/><rect x="175" y="112" width="36" height="6" rx="3.0" fill="#38b3e2"/></svg></div></div>
           <div>
             <p class="val__b">紙のカタログやFAX、PDF、商品ラベルなどの画像から、商品名・型番・価格など必要な項目を抽出します。AIによる読み取り・検証に加え、確認が必要な箇所は人が修正し、データとして納品します。</p>
             <ul class="chk">
@@ -344,8 +436,8 @@ h1,h2,h3{margin:0}
             </ul>
           </div>
         </article>
-        <article class="val fx">
-          <div><span class="tag">価値②</span><h3 class="val__t"><span class="nb">仕入先ごとに</span><wbr><span class="nb">異なる形式を</span><wbr><span class="nb">共通のルールで</span><wbr><span class="nb">一括変換</span></h3></div>
+        <article class="val fx" style="--i:1">
+          <div><span class="tag">価値②</span><h3 class="val__t"><span class="nb">仕入先ごとに</span><wbr><span class="nb">異なる形式を</span><wbr><span class="nb">共通のルールで</span><wbr><span class="nb">一括変換</span></h3><div class="val__art"><svg class="art art--unify" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><radialGradient id="fl-unify" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-unify)"/><g transform="rotate(-9 52 90)"><rect x="25" y="53" width="60" height="80" rx="3" fill="#D8E6EE"/><rect x="22" y="50" width="60" height="80" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="28" y="57" width="48" height="8" rx="2" fill="#9aa7b0"/><rect x="28" y="72" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="45" y="72" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="62" y="72" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="28" y="85" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="45" y="85" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="62" y="85" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="28" y="98" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="45" y="98" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="62" y="98" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="28" y="111" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="45" y="111" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="62" y="111" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/></g><g transform="rotate(5 66 84)"><rect x="39" y="47" width="60" height="80" rx="3" fill="#D8E6EE"/><rect x="36" y="44" width="60" height="80" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="42" y="51" width="48" height="8" rx="2" fill="#b9c6ce"/><rect x="42" y="68" width="20" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="66" y="68" width="24" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="42" y="79" width="20" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="66" y="79" width="24" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="42" y="90" width="20" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="66" y="90" width="24" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="42" y="101" width="20" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="66" y="101" width="24" height="3.4" rx="1.7" fill="#D3E2EA"/></g><g transform="rotate(-2 60 98)"><rect x="33" y="61" width="60" height="80" rx="3" fill="#D8E6EE"/><rect x="30" y="58" width="60" height="80" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="36" y="65" width="30" height="8" rx="2" fill="#a6def3"/><rect x="36" y="82" width="48" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="36" y="93" width="48" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="36" y="104" width="48" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="36" y="115" width="48" height="3.4" rx="1.7" fill="#D3E2EA"/></g><path d="M110 98h22M125 90l8 8-8 8" fill="none" stroke="#ed6d1d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g><polygon points="146,38 154,32 226,32 218,38" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="218,38 226,32 226,136 218,142" fill="#BCD3DE"/><rect x="146" y="38" width="72" height="104" rx="3" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><rect x="146" y="38" width="72" height="13" rx="3" fill="#0a8fc4"/><g class="rw r0"><rect x="156" y="60" width="20" height="6" rx="3.0" fill="#38b3e2"/><rect x="182" y="60" width="24" height="6" rx="3.0" fill="#a6def3"/></g><g class="rw r1"><rect x="156" y="78" width="20" height="6" rx="3.0" fill="#38b3e2"/><rect x="182" y="78" width="24" height="6" rx="3.0" fill="#a6def3"/></g><g class="rw r2"><rect x="156" y="96" width="20" height="6" rx="3.0" fill="#38b3e2"/><rect x="182" y="96" width="24" height="6" rx="3.0" fill="#a6def3"/></g><g class="rw r3"><rect x="156" y="114" width="20" height="6" rx="3.0" fill="#38b3e2"/><rect x="182" y="114" width="24" height="6" rx="3.0" fill="#a6def3"/></g></svg></div></div>
           <div>
             <p class="val__b">メーカーごとに異なる項目名や並び順、全角・半角などの表記を、利用する形式に合わせて統一。CSV・Excelで受け取り、その後の登録・更新に活用できます。</p>
             <ul class="chk">
@@ -355,14 +447,14 @@ h1,h2,h3{margin:0}
             </ul>
           </div>
         </article>
-        <article class="val fx">
-          <div><span class="tag">価値③</span><h3 class="val__t"><span class="nb">初回の一括整理から、</span><wbr><span class="nb">毎月の更新まで</span><wbr><span class="nb">依頼可能</span></h3></div>
+        <article class="val fx" style="--i:2">
+          <div><span class="tag">価値③</span><h3 class="val__t"><span class="nb">初回の一括整理から、</span><wbr><span class="nb">毎月の更新まで</span><wbr><span class="nb">依頼可能</span></h3><div class="val__art"><svg class="art art--monthly" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><radialGradient id="fl-monthly" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-monthly)"/><g><polygon points="24,140 36,132 102,132 90,140" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="90,140 102,132 102,139 90,147" fill="#BCD3DE"/><rect x="24" y="140" width="66" height="7" rx="2" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><g><polygon points="27,131 39,123 105,123 93,131" fill="#cdeefa"/><polygon points="93,131 105,123 105,130 93,138" fill="#74c6e6"/><rect x="27" y="131" width="66" height="7" rx="2" fill="#a6def3"/></g><g><polygon points="22,122 34,114 100,114 88,122" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="88,122 100,114 100,121 88,129" fill="#BCD3DE"/><rect x="22" y="122" width="66" height="7" rx="2" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><g><polygon points="26,113 38,105 104,105 92,113" fill="#cdeefa"/><polygon points="92,113 104,105 104,112 92,120" fill="#74c6e6"/><rect x="26" y="113" width="66" height="7" rx="2" fill="#a6def3"/></g><g><polygon points="23,104 35,96 101,96 89,104" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="89,104 101,96 101,103 89,111" fill="#BCD3DE"/><rect x="23" y="104" width="66" height="7" rx="2" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><g><polygon points="27,95 39,87 105,87 93,95" fill="#cdeefa"/><polygon points="93,95 105,87 105,94 93,102" fill="#74c6e6"/><rect x="27" y="95" width="66" height="7" rx="2" fill="#a6def3"/></g><g><polygon points="24,86 36,78 102,78 90,86" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="90,86 102,78 102,85 90,93" fill="#BCD3DE"/><rect x="24" y="86" width="66" height="7" rx="2" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><g><polygon points="126,56 136,49 224,49 214,56" fill="#EEF6FA" stroke="#C5D9E3" stroke-width="1.2"/><polygon points="214,56 224,49 224,135 214,142" fill="#BCD3DE"/><rect x="126" y="56" width="88" height="86" rx="3" fill="#FFFFFF" stroke="#C5D9E3" stroke-width="1.2"/></g><rect x="130" y="60" width="80" height="78" rx="2" fill="#fff"/><rect x="134" y="64" width="72" height="13" rx="2" fill="#0a8fc4"/><rect x="136" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="170" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="187" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="136" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="170" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="187" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="136" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="116" width="13" height="11" rx="2" fill="#ed6d1d"/><rect x="170" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="187" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><g class="pg"><rect x="130" y="60" width="80" height="78" rx="2" fill="#fff"/><rect x="134" y="64" width="72" height="13" rx="2" fill="#0a8fc4"/><rect x="136" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="170" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="187" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="136" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="170" y="100" width="13" height="11" rx="2" fill="#ed6d1d"/><rect x="187" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="136" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="170" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="187" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/></g><rect x="146" y="50" width="5" height="14" rx="2.5" fill="#3e505c"/><rect x="168" y="50" width="5" height="14" rx="2.5" fill="#3e505c"/><rect x="190" y="50" width="5" height="14" rx="2.5" fill="#3e505c"/></svg></div></div>
           <div>
             <p class="val__b">蓄積した商品情報をまとめて整理した後も、新商品や価格変更分のデータ化を継続して依頼できます。</p>
           </div>
         </article>
       </div>
-      <div class="dg fx" role="img" aria-label="仕入先企業の元データ（CSV・XLS・紙のカタログ・FAX）を、貴社のビズリポの商品データベースに自動変換し、自社・得意先企業の配信先システムへ自動変換する流れ">
+      <div class="dg fx" data-anim role="img" aria-label="仕入先企業の元データ（CSV・XLS・紙のカタログ・FAX）を、貴社のビズリポの商品データベースに自動変換し、自社・得意先企業の配信先システムへ自動変換する流れ">
         <div class="dg__col">
           <p class="dg__hd">仕入先企業</p>
           <div class="dg__box">
@@ -372,32 +464,32 @@ h1,h2,h3{margin:0}
               <div class="doc"><span>C社<br>製品データ</span><span class="doc__f">XLS</span></div>
             </div>
             <div class="docs docs--paper">
-              <div class="doc"><svg viewBox="0 0 34 30"><path d="M3 5c5-2 9-2 14 1 5-3 9-3 14-1v22c-5-2-9-2-14 1-5-3-9-3-14-1z" fill="#fff" stroke="#4b5862" stroke-width="2" stroke-linejoin="round"/><path d="M17 6v22M7 11h6M7 16h6M21 11h6M21 16h6" stroke="#9aa7b0" stroke-width="1.8" stroke-linecap="round"/></svg><span>紙の<br>カタログ</span></div>
-              <div class="doc"><svg viewBox="0 0 34 30"><rect x="3" y="11" width="28" height="16" rx="3" fill="#fff" stroke="#4b5862" stroke-width="2"/><path d="M9 11V3h16v8" fill="#fff" stroke="#4b5862" stroke-width="2" stroke-linejoin="round"/><path d="M12 7h10M8 19h9" stroke="#9aa7b0" stroke-width="1.8" stroke-linecap="round"/><circle cx="25" cy="19" r="2" fill="#ed6d1d"/></svg><span>FAX</span></div>
+              <div class="doc"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2.5 5.5c3.2-1.4 6.2-1.4 9.5.6 3.3-2 6.3-2 9.5-.6v14c-3.2-1.4-6.2-1.4-9.5.6-3.3-2-6.3-2-9.5-.6z" fill="#fff" stroke="#4b5862"/><path d="M12 6.1v14M5.5 9.6h3.5M5.5 12.8h3.5M15 9.6h3.5" stroke="#4b5862"/><rect x="14.6" y="12" width="4" height="3.8" rx=".6" fill="#ed6d1d"/></svg><span>紙の<br>カタログ</span></div>
+              <div class="doc"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M7 10V3.5h10V10" fill="#fff" stroke="#4b5862"/><rect x="3" y="10" width="18" height="10.5" rx="2" fill="#fff" stroke="#4b5862"/><path d="M9.5 6.5h5M6.5 15.2h6" stroke="#4b5862"/><circle cx="17" cy="15.2" r="1.8" fill="#ed6d1d"/></svg><span>FAX</span></div>
             </div>
             <p class="dg__cap"><b>【 元データ 】</b>多種多様なフォーマットや<br>項目、値定義の商品データ</p>
           </div>
         </div>
-        <div class="dg__arw"><svg viewBox="0 0 72 26"><path d="M0 9h56V1l16 12-16 12v-8H0z" fill="#767676"/></svg><span>自動変換</span></div>
+        <div class="dg__arw dg__arw--in"><svg viewBox="0 0 72 26"><path d="M0 9h56V1l16 12-16 12v-8H0z" fill="#767676"/><rect class="dt dt0" x="-4" y="8.5" width="9" height="9" rx="2" fill="#ed6d1d" stroke="#fff" stroke-width="1.4"/><rect class="dt dt1" x="-4" y="8.5" width="9" height="9" rx="2" fill="#ed6d1d" stroke="#fff" stroke-width="1.4"/><rect class="dt dt2" x="-4" y="8.5" width="9" height="9" rx="2" fill="#0a8fc4" stroke="#fff" stroke-width="1.4"/></svg><span>自動変換</span></div>
         <div class="dg__col dg__col--mid">
           <p class="dg__hd">貴社（商社・卸企業）</p>
           <div class="dg__box">
             <img class="dg__logo" src="img/logo.svg" alt="ビズリポ" width="179" height="40">
-            <div class="db"><span>商品<small>データベース</small></span></div>
+            <div class="db"><i class="db__in"></i><span>商品<small>データベース</small></span></div>
                       </div>
         </div>
-        <div class="dg__arw"><svg viewBox="0 0 72 26"><path d="M0 9h56V1l16 12-16 12v-8H0z" fill="#767676"/></svg><span>自動変換</span></div>
+        <div class="dg__arw dg__arw--out"><svg viewBox="0 0 72 26"><path d="M0 9h56V1l16 12-16 12v-8H0z" fill="#767676"/><rect class="dt dt0" x="-4" y="8.5" width="9" height="9" rx="2" fill="#38b3e2" stroke="#fff" stroke-width="1.4"/><rect class="dt dt1" x="-4" y="8.5" width="9" height="9" rx="2" fill="#38b3e2" stroke="#fff" stroke-width="1.4"/><rect class="dt dt2" x="-4" y="8.5" width="9" height="9" rx="2" fill="#38b3e2" stroke="#fff" stroke-width="1.4"/></svg><span>自動変換</span></div>
         <div class="dg__col">
           <p class="dg__hd">自社・得意先企業</p>
           <div class="dg__box">
             <div class="outs">
-              <div class="doc"><svg viewBox="0 0 34 30"><path d="M4 5h4l4 15h15l3-11H10" fill="none" stroke="#007caa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="25" r="2.4" fill="#007caa"/><circle cx="25" cy="25" r="2.4" fill="#007caa"/></svg><span>自社EC</span></div>
-              <div class="doc"><svg viewBox="0 0 34 30"><rect x="7" y="3" width="20" height="7" rx="1.5" fill="none" stroke="#007caa" stroke-width="2.4"/><rect x="7" y="13" width="20" height="7" rx="1.5" fill="none" stroke="#007caa" stroke-width="2.4"/><path d="M17 20v4M9 27h16" stroke="#007caa" stroke-width="2.4" stroke-linecap="round"/></svg><span>基幹<br>システム</span></div>
+              <div class="doc"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M6.8 7.5h13.4l-2.1 7H8.4z" fill="#a6def3"/><path d="M2.5 4h3l2.4 10.5h10.2l2.3-7H6.6" stroke="#007caa"/><circle cx="9.6" cy="19" r="1.8" fill="#007caa" stroke="none"/><circle cx="16.8" cy="19" r="1.8" fill="#007caa" stroke="none"/></svg><span>自社EC</span></div>
+              <div class="doc"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><rect x="4.5" y="3" width="15" height="6.2" rx="1.5" fill="#fff" stroke="#007caa"/><rect x="4.5" y="11" width="15" height="6.2" rx="1.5" fill="#fff" stroke="#007caa"/><circle cx="8" cy="6.1" r="1.2" fill="#38b3e2" stroke="none"/><circle cx="8" cy="14.1" r="1.2" fill="#38b3e2" stroke="none"/><path d="M11.5 6.1h5M11.5 14.1h5M12 17.2v3M7.5 21h9" stroke="#007caa"/></svg><span>基幹<br>システム</span></div>
               <span></span>
-              <div class="doc"><svg viewBox="0 0 34 30"><path d="M4 5h4l4 15h15l3-11H10" fill="none" stroke="#007caa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="25" r="2.4" fill="#007caa"/><circle cx="25" cy="25" r="2.4" fill="#007caa"/></svg><span>ショップ</span></div>
-              <div class="doc"><svg viewBox="0 0 34 30"><path d="M4 5h4l4 15h15l3-11H10" fill="none" stroke="#007caa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="25" r="2.4" fill="#007caa"/><circle cx="25" cy="25" r="2.4" fill="#007caa"/></svg><span>ショップ</span></div>
+              <div class="doc"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M6.8 7.5h13.4l-2.1 7H8.4z" fill="#a6def3"/><path d="M2.5 4h3l2.4 10.5h10.2l2.3-7H6.6" stroke="#007caa"/><circle cx="9.6" cy="19" r="1.8" fill="#007caa" stroke="none"/><circle cx="16.8" cy="19" r="1.8" fill="#007caa" stroke="none"/></svg><span>ショップ</span></div>
+              <div class="doc"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M6.8 7.5h13.4l-2.1 7H8.4z" fill="#a6def3"/><path d="M2.5 4h3l2.4 10.5h10.2l2.3-7H6.6" stroke="#007caa"/><circle cx="9.6" cy="19" r="1.8" fill="#007caa" stroke="none"/><circle cx="16.8" cy="19" r="1.8" fill="#007caa" stroke="none"/></svg><span>ショップ</span></div>
               <p class="outs__lb">他社ECマスタ<small>例：楽天、<br>Amazonなど</small></p>
-              <div class="doc"><svg viewBox="0 0 34 30"><path d="M8 6h3M8 14h3M8 22h3M15 6h12M15 14h12M15 22h12" stroke="#007caa" stroke-width="3" stroke-linecap="round"/></svg><span>購買<br>システム<br>カタログ</span></div>
+              <div class="doc"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><rect x="4" y="2.5" width="16" height="19" rx="2" fill="#fff" stroke="#007caa"/><rect x="7" y="6" width="3.2" height="3.2" rx=".7" fill="#38b3e2" stroke="none"/><rect x="7" y="10.6" width="3.2" height="3.2" rx=".7" fill="#38b3e2" stroke="none"/><rect x="7" y="15.2" width="3.2" height="3.2" rx=".7" fill="#38b3e2" stroke="none"/><path d="M12.5 7.6h4.5M12.5 12.2h4.5M12.5 16.8h4.5" stroke="#007caa"/></svg><span>購買<br>システム<br>カタログ</span></div>
               <p class="outs__lb outs__lb--w">パンチアウト連携</p>
             </div>
             <p class="dg__cap"><b>【 配信先システム 】</b>多種多様な接続方法や<br>取込み仕様の商品データ</p>
@@ -464,6 +556,7 @@ h1,h2,h3{margin:0}
     <p class="h2-lead fx">まとめてデータ化したい場合、毎月発生する新商品・価格変更場合のいずれも対応可能です。紙・FAXの情報、必要な作業、納品形式を確認した上でお見積もりします。</p>
     <div class="sec__body">
       <div class="price fx">
+        <div class="price__art" data-anim><svg class="art art--estimate" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><radialGradient id="fl-estimate" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-estimate)"/><rect x="47" y="27" width="88" height="124" rx="3" fill="#D8E6EE"/><rect x="44" y="24" width="88" height="124" rx="3" fill="#fff" stroke="#C5D9E3" stroke-width="1.4"/><rect x="52" y="34" width="46" height="8" rx="2" fill="#0a8fc4"/><rect x="52" y="54" width="40" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="100" y="54" width="24" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="52" y="66" width="40" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="100" y="66" width="24" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="52" y="78" width="40" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="100" y="78" width="24" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="52" y="90" width="40" height="3.4" rx="1.7" fill="#D3E2EA"/><rect x="100" y="90" width="24" height="3.4" rx="1.7" fill="#b6ccd8"/><rect x="52" y="104" width="72" height="1.6" fill="#9aa7b0"/><rect x="52" y="112" width="30" height="5" rx="2.5" fill="#38b3e2"/><rect x="94" y="112" width="30" height="5" rx="2.5" fill="#38b3e2"/><path class="ck" d="M58 132l7 7 13-14" fill="none" stroke="#ed6d1d" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" pathLength="30" stroke-dasharray="30"/><g><polygon points="142,72 150,66 208,66 200,72" fill="#5b6e7b"/><polygon points="200,72 208,66 208,142 200,148" fill="#28363f"/><rect x="142" y="72" width="58" height="76" rx="4" fill="#3e505c"/></g><rect x="149" y="80" width="44" height="15" rx="2" fill="#bff0ff"/><rect x="149" y="101" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="164" y="101" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="179" y="101" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="149" y="115" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="164" y="115" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="179" y="115" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="149" y="129" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="164" y="129" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="179" y="129" width="12" height="10" rx="2" fill="#38b3e2"/></svg></div>
         <h3 class="price__t"><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化・</span><wbr><span class="nb">ファイル納品</span></h3>
         <ul class="price__tags"><li>一括依頼</li><li>継続依頼</li></ul>
         <div class="price__btn"><a class="pill pill--l pill--o" href="https://bizzrepo.com/#form"><span><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化について</span><wbr><span class="nb">相談する</span></span></a></div>
@@ -520,6 +613,13 @@ if("scrollRestoration" in history && !location.hash){history.scrollRestoration="
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix);
   addEventListener("load",fix);
   var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fix,150)});
+})();
+(function(){
+  var A=[].slice.call(document.querySelectorAll("[data-anim]"));
+  if(!A.length||!("IntersectionObserver" in window))return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){var t=en.target;if(en.isIntersecting){t.classList.add("run");t.classList.remove("hold")}else if(t.classList.contains("run")){t.classList.add("hold")}})},{threshold:.2});
+  A.forEach(function(a){io.observe(a)});
 })();
 </script>
 </body>
