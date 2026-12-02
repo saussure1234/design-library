@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Tumbuhkan — Tumbuhkan tokomu.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16161D;
+  --accent:#16161D;            /* 差し色：色が決まったらこの1行だけ差し替える */
+  --canvas:#ECECEE;
+  --tile:#FFFFFF;
+  --well:#F5F5F7;
+  --line:#E2E2E7;
+  --mute:#5F5F69;
+  --mute-2:#9B9BA4;
+  --wrap:1240px;
+  --gap:10px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Inter Tight",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--canvas);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 10px}
+@media(min-width:900px){.wrap{padding:0 32px}:root{--gap:12px}}
+
+/* ロゴ（仮）：ここ1か所で差し替え */
+.logo{font-weight:750;letter-spacing:-.04em;font-size:20px;line-height:1;color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 22px;border-radius:14px;font-weight:650;font-size:16px;letter-spacing:-.01em;white-space:nowrap;transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-1px)}
+.btn-ink{background:var(--accent);color:#fff}
+.btn-w{background:#fff;color:var(--ink)}
+.btn-sm{height:38px;padding:0 14px;font-size:14px;border-radius:11px}
+
+/* header — tile */
+.hd{position:sticky;top:0;z-index:30;padding-top:10px}
+.hd-in{height:56px;display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:0 9px 0 18px;box-shadow:0 0 0 1px rgba(22,22,29,.04),0 6px 20px -10px rgba(22,22,29,.16)}
+.nav{display:flex;align-items:center;gap:24px;margin-left:auto;font-size:14.5px;font-weight:550;color:var(--mute)}
+.nav a:hover{color:var(--ink)}
+.by{font-size:12px;color:var(--mute-2);font-weight:500;margin-left:-6px}
+@media(max-width:899px){.nav a.pc,.by{display:none}.hd-in{gap:14px}}
+
+/* grid */
+.bento{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);padding-top:var(--gap)}
+.t{background:var(--tile);border-radius:24px;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(22,22,29,.035)}
+
+/* headline tile */
+.t-head{padding:24px 22px 24px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:8px}
+.eyebrow i{width:18px;height:2px;background:var(--ink)}
+h1{font-size:clamp(50px,13.8vw,104px);font-weight:730;letter-spacing:-.055em;line-height:.9;margin-top:16px}
+h1 span{display:block}
+.sub{font-size:16px;color:var(--mute);line-height:1.5;margin-top:16px;max-width:30em;text-wrap:pretty}
+
+/* cta tile */
+.t-cta{background:var(--accent);color:#fff;padding:12px;display:flex;flex-direction:column;gap:4px}
+.t-cta .btn-w{height:56px;width:100%;justify-content:space-between;padding:0 18px}
+.t-cta .btn-w .ar{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center}
+.t-cta .lnk{height:46px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;color:rgba(255,255,255,.86)}
+
+/* product tiles */
+.t-p{padding:10px 10px 22px;display:flex;flex-direction:column}
+.viz{position:relative;background:var(--well);border-radius:16px;height:170px;overflow:hidden}
+.viz svg{position:absolute;inset:0;width:100%;height:100%}
+.viz .live{position:absolute;top:12px;right:12px;width:7px;height:7px;border-radius:50%;background:#D4D4DA;transition:background .3s,box-shadow .3s}
+.t-p.on .viz .live{background:var(--accent);box-shadow:0 0 0 4px rgba(22,22,29,.08)}
+.p-tx{padding:20px 12px 0}
+.lock{font-size:27px;line-height:1;letter-spacing:-.04em;font-weight:750;white-space:nowrap}
+.lock em{font-style:normal;font-weight:300;letter-spacing:-.025em}
+.tag{display:block;font-size:13.5px;font-weight:600;color:var(--mute-2);margin-top:9px}
+.feat{margin-top:16px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.feat li{font-size:15.5px;font-weight:550;letter-spacing:-.01em;padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.feat li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--line);flex:none}
+.price{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-weight:700;font-size:15.5px}
+.price .go{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;transition:transform .2s var(--ease)}
+.price .go:hover{transform:translateX(2px)}
+
+svg text{font-family:"Inter Tight",ui-sans-serif,system-ui,sans-serif}
+
+/* closing tile */
+.t-close{padding:44px 22px 22px}
+.t-close h2{font-size:clamp(34px,10.3vw,96px);font-weight:730;letter-spacing:-.055em;line-height:.92}
+.t-close h2 span{display:block}
+.t-close h2 span+span{color:var(--mute-2)}
+.t-close p{font-size:17px;color:var(--mute);margin-top:20px}
+.t-close .btn{margin-top:26px;width:100%;height:56px}
+.ft{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:26px 12px 34px;font-size:13px;color:var(--mute-2)}
+.ft .logo{font-size:16px}
+.ft .cp{margin-left:auto}
+
+@media(min-width:900px){
+  .bento{grid-template-columns:repeat(12,minmax(0,1fr));padding-top:var(--gap)}
+  .t{border-radius:28px}
+  .t-head{grid-column:1/span 7;grid-row:1;padding:52px 48px 44px;display:flex;flex-direction:column;justify-content:flex-end;min-height:470px}
+  h1{margin-top:auto;padding-top:60px}
+  .sub{font-size:19px;margin-top:22px}
+  .t-cta{grid-column:1/span 7;grid-row:2;flex-direction:row;align-items:center;padding:14px;gap:10px}
+  .t-cta .btn-w{width:auto;flex:1;height:64px;font-size:18px;padding:0 14px 0 24px}
+  .t-cta .btn-w .ar{width:38px;height:38px;border-radius:11px}
+  .t-cta .lnk{padding:0 24px;height:64px;font-size:16px}
+  .t-chat{grid-column:8/span 5;grid-row:1/span 2}
+  .t-chat .viz{height:auto;flex:1;min-height:300px}
+  .t-order{grid-column:1/span 5;grid-row:3}
+  .t-untung{grid-column:6/span 4;grid-row:3}
+  .t-tim{grid-column:10/span 3;grid-row:3}
+  .t-p{padding:12px 12px 28px}
+  .viz{height:214px}
+  .p-tx{padding:24px 16px 0}
+  .lock{font-size:30px}
+  .t-close{grid-column:1/-1;padding:84px 56px 56px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+  .t-close p{font-size:19px}
+  .t-close .btn{width:auto;margin-top:0;height:64px;padding:0 30px;font-size:18px}
+  .ft{padding:30px 0 40px}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hd">
+  <div class="hd-in">
+    <a href="#" class="logo">Tumbuhkan</a><span class="by">by Samurai Style</span>
+    <nav class="nav"><a href="#produk" class="pc">Produk</a><a href="#harga" class="pc">Harga</a><a href="#">Masuk</a></nav>
+    <a class="btn btn-ink btn-sm" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
+  </div>
+</header>
+
+<main class="bento">
+  <section class="t t-head">
+    <p class="eyebrow"><i></i>Untuk toko online di Indonesia</p>
+    <h1><span>Tumbuhkan</span><span>tokomu.</span></h1>
+    <p class="sub">Chat, pesanan, pembayaran, pengiriman, stok sampai pembukuan, semuanya dalam satu tempat untuk satu tim.</p>
+  </section>
+
+  <!-- CHAT -->
+  <article class="t t-p t-chat" id="produk" data-viz="chat">
+    <div class="viz"><span class="live"></span>
+      <svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g fill="none" stroke="#D9D9DF" stroke-width="1.2">
+          <path class="w" d="M118 28 C 166 28, 160 100, 206 100"/>
+          <path class="w" d="M118 64 C 166 64, 160 100, 206 100"/>
+          <path class="w" d="M118 100 C 160 100, 170 100, 206 100"/>
+          <path class="w" d="M118 136 C 166 136, 160 100, 206 100"/>
+          <path class="w" d="M118 172 C 166 172, 160 100, 206 100"/>
+        </g>
+        <g font-size="11" font-weight="600" fill="#16161D" text-anchor="middle">
+          <g class="pl" transform="translate(16 15)"><rect width="102" height="26" rx="13" fill="#fff" stroke="#E0E0E6"/><text x="51" y="17">WhatsApp</text></g>
+          <g class="pl" transform="translate(16 51)"><rect width="102" height="26" rx="13" fill="#fff" stroke="#E0E0E6"/><text x="51" y="17">Instagram</text></g>
+          <g class="pl" transform="translate(16 87)"><rect width="102" height="26" rx="13" fill="#fff" stroke="#E0E0E6"/><text x="51" y="17">TikTok Shop</text></g>
+          <g class="pl" transform="translate(16 123)"><rect width="102" height="26" rx="13" fill="#fff" stroke="#E0E0E6"/><text x="51" y="17">Shopee</text></g>
+          <g class="pl" transform="translate(16 159)"><rect width="102" height="26" rx="13" fill="#fff" stroke="#E0E0E6"/><text x="51" y="17">Tokopedia</text></g>
+        </g>
+        <g transform="translate(206 34)">
+          <rect class="box" width="140" height="132" rx="16" fill="#fff" stroke="#E0E0E6"/>
+          <text x="14" y="23" font-size="11" font-weight="700" fill="#16161D">Inbox chat</text>
+          <line x1="0" y1="34" x2="140" y2="34" stroke="#EEEEF1"/>
+          <svg x="0" y="35" width="140" height="58" overflow="hidden">
+            <g class="rws">
+              <g><circle cx="21" cy="14" r="8" fill="#DADAE0"/><rect x="35" y="8" width="62" height="5" rx="2.5" fill="#16161D" opacity=".8"/><rect x="35" y="17" width="44" height="4" rx="2" fill="#E3E3E8"/><circle cx="125" cy="14" r="3" fill="#16161D"/></g>
+              <g transform="translate(0 28)"><circle cx="21" cy="14" r="8" fill="#E6E6EA"/><rect x="35" y="8" width="54" height="5" rx="2.5" fill="#C9C9D0"/><rect x="35" y="17" width="38" height="4" rx="2" fill="#EBEBEE"/></g>
+              <g transform="translate(0 56)"><circle cx="21" cy="14" r="8" fill="#E6E6EA"/><rect x="35" y="8" width="58" height="5" rx="2.5" fill="#C9C9D0"/><rect x="35" y="17" width="34" height="4" rx="2" fill="#EBEBEE"/></g>
+            </g>
+          </svg>
+          <g class="ai" transform="translate(40 98)">
+            <rect width="88" height="22" rx="11" fill="#16161D"/>
+            <text x="12" y="15" fill="#fff" font-size="9.5" font-weight="750">AI</text>
+            <rect x="30" y="9" width="46" height="4" rx="2" fill="#fff" opacity=".45"/>
+          </g>
+        </g>
+        <g class="dots" fill="#16161D"><circle r="4" opacity="0"/><circle r="4" opacity="0"/><circle r="4" opacity="0"/><circle r="4" opacity="0"/><circle r="4" opacity="0"/></g>
+      </svg>
+    </div>
+    <div class="p-tx">
+      <h2 class="lock">Tumbuhkan <em>Chat</em></h2>
+      <span class="tag">Inbox chat</span>
+      <ul class="feat"><li>Satu inbox untuk lima channel</li><li>Balasan AI dari katalog</li><li>Broadcast WhatsApp</li></ul>
+      <a class="price" id="harga" href="https://tumbuhkan.com/chat"><span>Rp 139.000 / bulan</span><span class="go"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+  </article>
+
+  <section class="t t-cta">
+    <a class="btn btn-w" href="https://tumbuhkan.com/chat">Coba Tumbuhkan Chat gratis 7 hari <span class="ar"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="lnk" href="#order">Lihat semua produk <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 3v9.5M4 8.5l4 4 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </section>
+
+  <!-- ORDER -->
+  <article class="t t-p t-order" id="order" data-viz="order">
+    <div class="viz"><span class="live"></span>
+      <svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <line x1="60" y1="122" x2="300" y2="122" stroke="#DCDCE1" stroke-width="2" stroke-linecap="round"/>
+        <line class="prog" x1="60" y1="122" x2="300" y2="122" stroke="#16161D" stroke-width="2" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0"/>
+        <g transform="translate(60 122)"><circle r="11" fill="#fff" stroke="#D4D4DA" stroke-width="1.5"/><g class="nd"><circle r="11" fill="#16161D"/><path d="M-4.5 .2l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <g transform="translate(180 122)"><circle r="11" fill="#fff" stroke="#D4D4DA" stroke-width="1.5"/><g class="nd"><circle r="11" fill="#16161D"/><path d="M-4.5 .2l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <g transform="translate(300 122)"><circle r="11" fill="#fff" stroke="#D4D4DA" stroke-width="1.5"/><g class="nd"><circle r="11" fill="#16161D"/><path d="M-4.5 .2l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <g font-size="10.5" font-weight="600" fill="#6A6A74" text-anchor="middle">
+          <text x="60" y="155">Pesanan</text><text x="180" y="155">Pembayaran</text><text x="300" y="155">Pengiriman</text>
+        </g>
+        <g transform="translate(180 62)"><g class="pay">
+          <rect x="-34" y="-13" width="68" height="26" rx="13" fill="#fff" stroke="#E0E0E6"/>
+          <text x="-20" y="4.5" font-size="10.5" font-weight="700" fill="#16161D">Rp</text>
+          <rect x="-1" y="-2" width="24" height="4" rx="2" fill="#CFCFD6"/>
+        </g></g>
+        <g class="parcel" transform="translate(300 84)">
+          <g class="pc-in">
+            <rect x="-19" y="-16" width="38" height="32" rx="6" fill="#fff" stroke="#16161D" stroke-width="1.6"/>
+            <path d="M-19 -6 H19" stroke="#16161D" stroke-width="1.6"/>
+            <path d="M-5 -16 V-6 M5 -16 V-6" stroke="#16161D" stroke-width="1.6"/>
+            <rect x="-12" y="4" width="12" height="4" rx="2" fill="#D4D4DA"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="p-tx">
+      <h2 class="lock">Tumbuhkan <em>Order</em></h2>
+      <span class="tag">Pesanan sampai paket</span>
+      <ul class="feat"><li>Link pembayaran &amp; cek mutasi</li><li>Kirim paket &amp; COD</li><li>Retur dan stok semua channel</li></ul>
+    </div>
+  </article>
+
+  <!-- UNTUNG -->
+  <article class="t t-p t-untung" data-viz="untung">
+    <div class="viz"><span class="live"></span>
+      <svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <line x1="28" y1="166" x2="214" y2="166" stroke="#D4D4DA" stroke-width="1.2"/>
+        <g class="bars">
+          <rect x="34"  y="132" width="18" height="34" rx="4" fill="#DCDCE2"/>
+          <rect x="60"  y="120" width="18" height="46" rx="4" fill="#DCDCE2"/>
+          <rect x="86"  y="126" width="18" height="40" rx="4" fill="#DCDCE2"/>
+          <rect x="112" y="104" width="18" height="62" rx="4" fill="#DCDCE2"/>
+          <rect x="138" y="108" width="18" height="58" rx="4" fill="#DCDCE2"/>
+          <rect x="164" y="86"  width="18" height="80" rx="4" fill="#DCDCE2"/>
+          <rect x="190" y="62"  width="18" height="104" rx="4" fill="#16161D"/>
+        </g>
+        <polyline class="trend" points="43,124 69,112 95,118 121,96 147,100 173,78 199,52" fill="none" stroke="#16161D" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0"/>
+        <circle class="tip" cx="199" cy="52" r="4.5" fill="#fff" stroke="#16161D" stroke-width="1.8"/>
+        <g class="nota" transform="translate(240 30)">
+          <path d="M0 8 Q0 0 8 0 H86 Q94 0 94 8 V140 l-7.8 -6 -7.8 6 -7.8 -6 -7.8 6 -7.8 -6 -7.8 6 -7.8 -6 -7.8 6 -7.8 -6 -7.8 6 -7.8 -6 -7.8 6 Z" fill="#fff" stroke="#E0E0E6"/>
+          <text x="12" y="24" font-size="10.5" font-weight="750" fill="#16161D">Rp</text>
+          <rect class="nl" x="12" y="38" width="62" height="4" rx="2" fill="#E2E2E7"/>
+          <rect class="nl" x="12" y="50" width="48" height="4" rx="2" fill="#E2E2E7"/>
+          <rect class="nl" x="12" y="62" width="56" height="4" rx="2" fill="#E2E2E7"/>
+          <rect class="nl" x="12" y="74" width="40" height="4" rx="2" fill="#E2E2E7"/>
+          <line x1="12" y1="92" x2="82" y2="92" stroke="#E2E2E7" stroke-dasharray="3 3"/>
+          <rect class="nl" x="12" y="104" width="70" height="6" rx="3" fill="#16161D"/>
+        </g>
+      </svg>
+    </div>
+    <div class="p-tx">
+      <h2 class="lock">Tumbuhkan <em>Untung</em></h2>
+      <span class="tag">Pembukuan &amp; pajak</span>
+      <ul class="feat"><li>Jurnal otomatis dari penjualan</li><li>Biaya &amp; nota</li><li>Pajak bulanan</li></ul>
+    </div>
+  </article>
+
+  <!-- TIM -->
+  <article class="t t-p t-tim" data-viz="tim">
+    <div class="viz"><span class="live"></span>
+      <svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <rect class="today" x="137" y="38" width="32" height="124" rx="10" fill="none" stroke="#16161D" stroke-width="1.5"/>
+        <g class="cells"></g>
+        <g class="hp" transform="translate(252 34)">
+          <rect width="76" height="136" rx="14" fill="#fff" stroke="#16161D" stroke-width="1.6"/>
+          <rect x="28" y="9" width="20" height="4" rx="2" fill="#D4D4DA"/>
+          <g class="ok" transform="translate(38 62)">
+            <circle r="20" fill="#16161D"/>
+            <path d="M-8 .5l5.4 5.4L8.5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <rect x="16" y="98" width="44" height="5" rx="2.5" fill="#D4D4DA"/>
+          <rect x="22" y="110" width="32" height="4" rx="2" fill="#E6E6EA"/>
+        </g>
+      </svg>
+    </div>
+    <div class="p-tx">
+      <h2 class="lock">Tumbuhkan <em>Tim</em></h2>
+      <span class="tag">Absensi &amp; gaji</span>
+      <ul class="feat"><li>Absen dari HP bersama</li><li>Shift &amp; lembur</li><li>Slip gaji</li></ul>
+    </div>
+  </article>
+
+  <section class="t t-close">
+    <div>
+      <h2><span>Mulai dari chat.</span><span>Tumbuh dari sana.</span></h2>
+      <p>Tumbuhkan Chat bisa dicoba gratis 7 hari.</p>
+    </div>
+    <a class="btn btn-ink" href="https://tumbuhkan.com/chat">Coba gratis 7 hari <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </section>
+</main>
+
+<footer class="ft"><span class="logo">Tumbuhkan</span><span>by Samurai Style</span><span class="cp">© 2026 Samurai Style</span></footer>
+</div>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const E = 'cubic-bezier(.2,.8,.2,1)', EIO = 'cubic-bezier(.65,0,.35,1)';
+
+  /* Tim: build shift grid (rest state = complete) */
+  const PAT = [[1,1,0,1,1,0,0],[0,1,1,1,0,1,0],[1,0,1,1,1,1,1],[0,1,0,1,1,0,1]];
+  const cg = document.querySelector('.t-tim .cells');
+  PAT.forEach((row, r) => row.forEach((v, c) => {
+    const x = 24 + c * 30, y = 44 + r * 30;
+    const el = document.createElementNS(NS, 'rect');
+    el.setAttribute('x', x); el.setAttribute('y', y); el.setAttribute('width', 22); el.setAttribute('height', 22); el.setAttribute('rx', 6);
+    el.setAttribute('fill', v ? (c === 4 ? '#16161D' : '#C9C9D1') : '#E7E7EB');
+    el.dataset.c = c; el.dataset.v = v;
+    cg.append(el);
+  }));
+  // today column frame sits on column 4
+  document.querySelector('.t-tim .today').setAttribute('x', 24 + 4 * 30 - 5);
+
+  const box = el => { el.style.transformBox = 'fill-box'; el.style.transformOrigin = 'center'; return el; };
+  const all = [];
+  const A = (el, kf, o) => { const a = el.animate(kf, Object.assign({ fill: 'both' }, o)); all.push(a); return a; };
+
+  const P = {
+    chat(t){
+      const ws = [...t.querySelectorAll('.w')], dots = [...t.querySelectorAll('.dots circle')], pls = [...t.querySelectorAll('.pl rect')];
+      const rws = t.querySelector('.rws'), ai = box(t.querySelector('.ai')), bx = t.querySelector('.box');
+      A(ai, [{ transform: 'translate(40px,98px) scale(0)', opacity: 0 }, { transform: 'translate(40px,98px) scale(0)', opacity: 0 }], { duration: 10 });
+      const order = [3, 0, 2, 4, 1];
+      order.forEach((k, i) => {
+        const p = ws[k], L = p.getTotalLength(), d = i * 320;
+        const kf = []; for (let s = 0; s <= 14; s++) { const q = p.getPointAtLength(L * s / 14); kf.push({ transform: `translate(${q.x}px,${q.y}px)`, opacity: s === 0 || s === 14 ? 0 : 1 }); }
+        A(dots[i], kf, { duration: 620, delay: d, easing: 'cubic-bezier(.5,0,.3,1)' });
+        A(pls[k], [{ stroke: '#16161D', strokeWidth: 1.6 }, { stroke: '#E0E0E6', strokeWidth: 1 }], { duration: 700, delay: d, easing: 'ease-out' });
+        A(rws, [{ transform: 'translateY(-28px)' }, { transform: 'translateY(0)' }], { duration: 380, delay: d + 560, easing: E, fill: 'none' });
+        A(bx, [{ stroke: '#16161D' }, { stroke: '#E0E0E6' }], { duration: 500, delay: d + 560, easing: 'ease-out', fill: 'none' });
+      });
+      A(ai, [{ transform: 'translate(40px,98px) scale(.2)', opacity: 0 }, { transform: 'translate(40px,98px) scale(1)', opacity: 1 }], { duration: 520, delay: 2300, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+      return 3600;
+    },
+    order(t){
+      const nds = [...t.querySelectorAll('.nd')].map(box), prog = t.querySelector('.prog'), par = t.querySelector('.parcel'), pin = box(t.querySelector('.pc-in')), pay = box(t.querySelector('.pay'));
+      const X = [60, 180, 300];
+      A(prog, [{ strokeDashoffset: 1 }, { strokeDashoffset: 1 }, { strokeDashoffset: .5 }, { strokeDashoffset: .5 }, { strokeDashoffset: 0 }], { duration: 2600, offset: undefined, easing: 'linear' });
+      A(par, [
+        { transform: `translate(${X[0]}px,84px)`, offset: 0 },
+        { transform: `translate(${X[0]}px,84px)`, offset: .18 },
+        { transform: `translate(${X[1]}px,84px)`, offset: .46 },
+        { transform: `translate(${X[1]}px,84px)`, offset: .62 },
+        { transform: `translate(${X[2]}px,84px)`, offset: .9 },
+        { transform: `translate(${X[2]}px,84px)`, offset: 1 }], { duration: 2600, easing: EIO });
+      A(pin, [{ transform: 'translateY(0)' }, { transform: 'translateY(-7px)' }, { transform: 'translateY(0)' }], { duration: 520, delay: 520, iterations: 1, easing: 'ease-in-out' });
+      A(pin, [{ transform: 'translateY(0)' }, { transform: 'translateY(-7px)' }, { transform: 'translateY(0)' }], { duration: 520, delay: 1650, easing: 'ease-in-out' });
+      nds.forEach((n, i) => A(n, [{ transform: 'scale(.55)', opacity: .0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 420, delay: [260, 1200, 2340][i], easing: 'cubic-bezier(.3,1.6,.5,1)' }));
+      A(pay, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 420, delay: 1050, easing: E });
+      return 3500;
+    },
+    untung(t){
+      const bars = [...t.querySelectorAll('.bars rect')], tr = t.querySelector('.trend'), tip = box(t.querySelector('.tip')), nota = t.querySelector('.nota'), nl = [...t.querySelectorAll('.nl')];
+      bars.forEach((b, i) => { b.style.transformBox = 'fill-box'; b.style.transformOrigin = '50% 100%'; A(b, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 560, delay: i * 110, easing: E }); });
+      A(tr, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, delay: 700, easing: EIO });
+      A(tip, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 380, delay: 1550, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+      A(nota, [{ transform: 'translate(240px,70px)', opacity: 0 }, { transform: 'translate(240px,30px)', opacity: 1 }], { duration: 700, delay: 900, easing: E });
+      nl.forEach((l, i) => { l.style.transformBox = 'fill-box'; l.style.transformOrigin = 'left center'; A(l, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 380, delay: 1300 + i * 120, easing: E }); });
+      return 3300;
+    },
+    tim(t){
+      const cells = [...t.querySelectorAll('.cells rect')], today = t.querySelector('.today'), ok = box(t.querySelector('.ok'));
+      cells.forEach(c => { if (c.dataset.v === '1') { box(c); A(c, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 380, delay: (+c.dataset.c) * 120 + Math.random() * 90, easing: 'cubic-bezier(.3,1.5,.5,1)' }); } });
+      A(today, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 1150 });
+      A(ok, [{ transform: 'translate(38px,62px) scale(0)' }, { transform: 'translate(38px,62px) scale(1)' }], { duration: 480, delay: 1500, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+      return 3100;
+    }
+  };
+
+  if (reduce) return;
+  const tiles = [...document.querySelectorAll('[data-viz]')];
+  const ratio = new Map(tiles.map(t => [t, 0]));
+  const io = new IntersectionObserver(es => es.forEach(e => ratio.set(e.target, e.intersectionRatio)), { threshold: [0, .2, .4, .6, .8, 1] });
+  tiles.forEach(t => io.observe(t.querySelector('.viz')) || 0);
+  // observe the visual itself, map back to tile
+  io.disconnect();
+  const io2 = new IntersectionObserver(es => es.forEach(e => ratio.set(e.target.closest('[data-viz]'), e.intersectionRatio)), { threshold: [0, .25, .5, .75, 1] });
+  tiles.forEach(t => io2.observe(t.querySelector('.viz')));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let cur = -1;
+  (async function run(){
+    for (;;) {
+      if (document.hidden) { await wait(400); continue; }
+      let next = -1;
+      for (let k = 1; k <= tiles.length; k++) { const i = (cur + k) % tiles.length; if (ratio.get(tiles[i]) >= .6) { next = i; break; } }
+      if (next < 0) { await wait(300); continue; }
+      cur = next;
+      const t = tiles[cur];
+      all.length = 0;
+      t.classList.add('on');
+      const dur = P[t.dataset.viz](t);
+      await wait(dur + 900);
+      all.forEach(a => a.cancel());
+      t.classList.remove('on');
+      await wait(250);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

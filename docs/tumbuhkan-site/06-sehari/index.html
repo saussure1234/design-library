@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tumbuhkan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16161D;
+  --accent:#16161D;          /* 差し色はここ1か所 */
+  --paper:#FFFFFF;
+  --soft:#4D4D57;
+  --mute:#8E8E98;
+  --line:#E2E2E6;
+  --tint:#F4F4F5;
+  --pad:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1344px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.logo{font-family:'Inter Tight',sans-serif;font-weight:750;font-size:20px;letter-spacing:-.025em;line-height:1}
+.pl{font-weight:750;letter-spacing:-.02em}
+.pl i{font-style:normal;font-weight:300}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;white-space:nowrap}
+.btn-s{height:38px;padding:0 14px;font-size:14px;border-radius:10px}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:52px;font-weight:600;font-size:16px}
+.ghost::after{content:"→";transition:transform .25s}
+.ghost:hover::after{transform:translateX(3px)}
+
+/* header */
+.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hd-in{height:60px;display:flex;align-items:center;gap:10px}
+.hd .home{margin-right:auto}
+.hd nav{display:none}
+.burger{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center}
+.burger i{display:block;width:14px;height:1.5px;background:var(--ink);box-shadow:0 4.5px 0 var(--ink),0 -4.5px 0 var(--ink)}
+.menu{display:none;border-top:1px solid var(--line);padding:6px var(--pad) 14px}
+.menu a{display:block;padding:12px 0;font-weight:500;border-bottom:1px solid var(--line)}
+.menu.open{display:block}
+
+/* FV */
+.fv{padding-top:22px;padding-bottom:48px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--soft)}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:var(--ink)}
+h1{font-size:clamp(46px,13.4vw,112px);font-weight:700;line-height:.98;letter-spacing:-.045em;margin-top:16px}
+.sub{font-size:17px;line-height:1.55;color:var(--soft);margin-top:22px;max-width:30em}
+.ctas{display:flex;flex-direction:column;gap:4px;margin-top:22px}
+.ctas .btn{width:100%}
+
+/* the day */
+.day{margin-top:26px;background:var(--tint);border-radius:22px;padding:20px 18px 18px;position:relative}
+.day-top{display:flex;flex-direction:column;gap:10px}
+.clock{font-size:80px;font-weight:200;letter-spacing:-.05em;line-height:.9;margin-left:-4px}
+.clock .c{display:inline-block;width:.18em;text-align:center;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.cap{min-height:52px;position:relative}
+.cap .pl{font-size:19px;display:block}
+.cap .f{display:block;font-size:15px;color:var(--soft);margin-top:5px}
+.cap.swap{animation:capin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes capin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.ruler{position:relative;height:74px;margin-top:16px}
+.thumb{display:none}
+.ruler .sl{display:none}
+.track{position:absolute;left:0;right:0;top:30px;height:1.5px;background:#C6C6CD}
+.fill{position:absolute;left:0;top:29.25px;height:3px;background:var(--accent);width:0;border-radius:2px}
+.tk{position:absolute;top:30px;width:1px;height:6px;background:#B9B9C1;transform:translateX(-.5px)}
+.tk.h{height:12px;background:#8E8E98}
+.hr{position:absolute;top:48px;font-size:11px;font-weight:500;color:var(--mute);transform:translateX(-50%)}
+.hr.s{color:var(--ink);font-weight:700}
+.st{position:absolute;top:31px;width:11px;height:11px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);transform:translate(-50%,-50%);transition:background .3s}
+.st.on{background:var(--ink)}
+.mk{position:absolute;top:8px;left:0;width:0;height:44px}
+.mk::before{content:"";position:absolute;left:-1px;top:0;width:2px;height:44px;background:var(--accent);border-radius:2px}
+.mk::after{content:"";position:absolute;left:-7px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #fff,0 0 0 5px var(--accent)}
+
+/* the walk */
+.walk{padding-top:56px;padding-bottom:24px}
+.walk h2{font-size:clamp(32px,8.6vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1.02;max-width:13em}
+.moments{margin-top:36px;position:relative}
+.mo{position:relative;padding-left:34px;padding-bottom:52px}
+.mo::before{content:"";position:absolute;left:6px;top:14px;bottom:-14px;width:1.5px;background:var(--line)}
+.mo:last-child::before{display:none}
+.mo::after{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
+.mo.big::after{background:var(--ink)}
+.mo .t{font-size:44px;font-weight:200;letter-spacing:-.045em;line-height:.9}
+.mo .pl{display:block;font-size:22px;margin-top:16px}
+.mo .ln{font-size:17px;line-height:1.5;color:var(--soft);margin-top:10px;max-width:32em}
+.mo .hl{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:10px}
+.scene{margin-top:20px;background:var(--tint);border-radius:18px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.feats{margin-top:16px}
+.feats li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:16px;font-weight:500}
+.feats li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none}
+.feats li.dim{color:var(--mute)}
+.feats li.dim::before{background:#C6C6CD}
+.price{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.price b{font-weight:600}
+.price a{font-weight:600;border-bottom:1.5px solid var(--ink)}
+
+/* closing */
+.closing{padding-top:24px;padding-bottom:64px}
+.cl{border-radius:22px;background:var(--tint);padding:36px 20px 24px;overflow:hidden;position:relative}
+.cl h2{font-size:clamp(36px,10vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.cl p{font-size:17px;color:var(--soft);margin-top:16px}
+.cl .btn{margin-top:24px;width:100%}
+.cl-ruler{position:relative;height:40px;margin-top:34px}
+.cl-ruler .track{top:10px}
+.cl-ruler .hr{top:24px}
+.cl-ruler .st{top:11px}
+
+footer{border-top:1px solid var(--line)}
+.ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:24px;padding-bottom:32px;font-size:14px}
+.ft .by{color:var(--mute);font-size:13px;margin-left:10px}
+.ft nav{display:flex;gap:20px;color:var(--soft)}
+.ft small{color:var(--mute);font-size:12px;width:100%}
+
+@media (min-width:900px){
+  :root{--pad:48px}
+  .hd-in{height:72px}
+  .hd nav{display:flex;gap:34px;margin-right:22px;font-size:15px;font-weight:500;color:var(--soft)}
+  .burger,.menu{display:none!important}
+  .logo{font-size:22px}
+  .fv{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-top:36px;padding-bottom:72px}
+  .fv .eyebrow{grid-column:1/-1}
+  .fv h1{grid-column:1/8;margin-top:22px}
+  .fv .rt{grid-column:8/13;align-self:end;padding-bottom:6px}
+  .sub{margin-top:0;font-size:18px}
+  .ctas{flex-direction:row;align-items:center;gap:28px}
+  .ctas .btn{width:auto}
+  .day{grid-column:1/-1;grid-row:3;margin-top:44px;padding:32px 44px 26px;border-radius:28px}
+  .day-top{flex-direction:row;align-items:flex-end;gap:44px}
+  .clock{font-size:150px}
+  .cap{padding-bottom:16px}
+  .cap .pl{font-size:26px}
+  .cap .f{font-size:18px;margin-top:8px}
+  .day{display:grid;grid-template-columns:1fr 360px;column-gap:44px}
+  .day-top{align-self:end;gap:36px}
+  .thumb{display:block;position:relative;aspect-ratio:400/280;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 rgba(22,22,29,.04),0 12px 32px -16px rgba(22,22,29,.18)}
+  .thumb svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .5s ease}
+  .thumb svg.out{opacity:0}
+  .ruler{grid-column:1/-1;height:108px;margin-top:30px}
+  .ruler .sl{display:block;position:absolute;top:0;font-size:13px;font-weight:700;transform:translateX(-50%);white-space:nowrap}
+  .ruler .br{position:absolute;top:22px;height:8px;border:1.5px solid var(--ink);border-bottom:0;border-radius:4px 4px 0 0}
+  .track{top:52px}.fill{top:51.25px}.tk{top:52px}.st{top:53px}.hr{top:72px;font-size:12px}
+  .mk{top:30px}
+  .walk{padding-top:96px}
+  .moments{margin-top:56px}
+  .mo{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-left:0;padding-bottom:88px}
+  .mo::before{left:0;top:14px}
+  .mo::after{left:-5px}
+  .mo .t{font-size:72px}
+  .mo .tx{grid-column:1/6;grid-row:1;padding-left:40px}
+  .mo .scene{grid-column:7/13;margin-top:0;border-radius:22px}
+  .closing{padding-bottom:96px}
+  .cl{padding:72px 64px 40px;border-radius:28px;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+  .cl h2{grid-column:1/9}
+  .cl .side{grid-column:9/13;align-self:end}
+  .cl .btn{width:auto}
+  .cl-ruler{grid-column:1/-1;margin-top:64px}
+  .ft small{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .clock .c{animation:none}
+  .cap.swap{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="home" href="#"><span class="logo">Tumbuhkan</span></a>
+    <nav><a href="#hari">Produk</a><a href="#">Harga</a><a href="#">Masuk</a></nav>
+    <a class="btn btn-s" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.menu').classList.toggle('open')"><i></i></button>
+  </div>
+  <div class="menu"><a href="#hari">Produk</a><a href="#">Harga</a><a href="#">Masuk</a></div>
+</header>
+
+<main>
+<section class="wrap fv">
+  <p class="eyebrow">Untuk toko online di Indonesia</p>
+  <h1>Tumbuhkan tokomu.</h1>
+
+  <div class="day" aria-hidden="true">
+    <div class="day-top">
+      <div class="clock num" id="clock">08<span class="c">:</span>00</div>
+      <div class="cap" id="cap"><span class="pl">Tumbuhkan <i>Chat</i></span><span class="f">Satu inbox untuk lima channel</span></div>
+    </div>
+    <div class="thumb" id="thumb"></div>
+    <div class="ruler" id="ruler"><div class="track"></div><div class="fill" id="fill"></div><div class="mk" id="mk"></div></div>
+  </div>
+
+  <div class="rt">
+    <p class="sub">Chat, pesanan, pembayaran, pengiriman, stok sampai pembukuan, semuanya dalam satu tempat untuk satu tim.</p>
+    <div class="ctas">
+      <a class="btn" href="https://tumbuhkan.com/chat">Coba Tumbuhkan Chat gratis 7 hari</a>
+      <a class="ghost" href="#hari">Lihat semua produk</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap walk" id="hari">
+  <h2>Dari chat pertama sampai paket diterima.</h2>
+  <div class="moments">
+
+    <article class="mo big" id="chat">
+      <div class="tx">
+        <div class="t num">08:00</div>
+        <span class="pl">Tumbuhkan <i>Chat</i></span>
+        <p class="ln">Chat WhatsApp, Instagram, TikTok Shop, Shopee dan Tokopedia masuk ke satu inbox. AI menyiapkan balasan dari katalogmu.</p>
+        <ul class="feats"><li>Satu inbox untuk lima channel</li><li>Balasan AI dari katalog</li><li>Broadcast WhatsApp</li></ul>
+        <div class="price"><b>Rp 139.000 / bulan</b><a href="https://tumbuhkan.com/chat">tumbuhkan.com/chat</a></div>
+      </div>
+      <figure class="scene" aria-hidden="true">
+        <svg viewBox="0 0 400 280" fill="none" stroke="#16161D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <g font-family="Inter Tight" font-size="12.5" font-weight="600" fill="#16161D" stroke="none">
+            <g transform="translate(22 38)"><rect width="104" height="28" rx="14" fill="#fff" stroke="#16161D" stroke-width="1.25"/><text x="14" y="18.5">WhatsApp</text></g>
+            <g transform="translate(22 78)"><rect width="104" height="28" rx="14" fill="#fff" stroke="#16161D" stroke-width="1.25"/><text x="14" y="18.5">Instagram</text></g>
+            <g transform="translate(22 118)"><rect width="104" height="28" rx="14" fill="#fff" stroke="#16161D" stroke-width="1.25"/><text x="14" y="18.5">TikTok Shop</text></g>
+            <g transform="translate(22 158)"><rect width="104" height="28" rx="14" fill="#fff" stroke="#16161D" stroke-width="1.25"/><text x="14" y="18.5">Shopee</text></g>
+            <g transform="translate(22 198)"><rect width="104" height="28" rx="14" fill="#fff" stroke="#16161D" stroke-width="1.25"/><text x="14" y="18.5">Tokopedia</text></g>
+          </g>
+          <path d="M126 52 C170 52 190 74 232 74 M126 92 C170 92 190 108 232 108 M126 132 C170 132 190 142 232 142 M126 172 C170 172 190 176 232 176 M126 212 C170 212 190 210 232 210" stroke="#9A9AA3"/>
+          <rect x="232" y="22" width="148" height="236" rx="22" fill="#fff"/>
+          <path d="M290 34 H322" stroke-width="3"/>
+          <g stroke="none">
+            <circle cx="256" cy="74" r="9" fill="#16161D"/><rect x="272" y="66" width="70" height="6" rx="3" fill="#16161D"/><rect x="272" y="78" width="48" height="5" rx="2.5" fill="#C9C9CF"/>
+            <circle cx="256" cy="108" r="9" fill="#DCDCE1"/><rect x="272" y="100" width="58" height="6" rx="3" fill="#9A9AA3"/><rect x="272" y="112" width="74" height="5" rx="2.5" fill="#DCDCE1"/>
+            <circle cx="256" cy="142" r="9" fill="#DCDCE1"/><rect x="272" y="134" width="64" height="6" rx="3" fill="#9A9AA3"/><rect x="272" y="146" width="40" height="5" rx="2.5" fill="#DCDCE1"/>
+            <circle cx="256" cy="176" r="9" fill="#DCDCE1"/><rect x="272" y="168" width="52" height="6" rx="3" fill="#9A9AA3"/><rect x="272" y="180" width="66" height="5" rx="2.5" fill="#DCDCE1"/>
+            <circle cx="256" cy="210" r="9" fill="#DCDCE1"/><rect x="272" y="202" width="60" height="6" rx="3" fill="#9A9AA3"/><rect x="272" y="214" width="44" height="5" rx="2.5" fill="#DCDCE1"/>
+          </g>
+          <rect x="244" y="228" width="124" height="20" rx="10" fill="#16161D" stroke="none"/>
+          <text x="256" y="242" font-family="Inter Tight" font-size="11" font-weight="700" fill="#fff" stroke="none">AI</text>
+          <rect x="276" y="236" width="70" height="4" rx="2" fill="#fff" stroke="none" opacity=".55"/>
+        </svg>
+      </figure>
+    </article>
+
+    <article class="mo big" id="order">
+      <div class="tx">
+        <div class="t num">10:00</div>
+        <span class="pl">Tumbuhkan <i>Order</i></span>
+        <p class="ln">Dari chat jadi pesanan, link pembayaran, cek mutasi otomatis, kirim paket dan COD, sampai retur dan stok.</p>
+        <ul class="feats"><li>Link pembayaran &amp; cek mutasi</li><li class="dim">Kirim paket &amp; COD</li><li class="dim">Retur dan stok semua channel</li></ul>
+      </div>
+      <figure class="scene" aria-hidden="true">
+        <svg viewBox="0 0 400 280" fill="none" stroke="#16161D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <!-- chat bubble with payment link -->
+          <path d="M44 58 H170 a14 14 0 0 1 14 14 V150 a14 14 0 0 1 -14 14 H66 L48 179 V164 H44 a14 14 0 0 1 -14 -14 V72 a14 14 0 0 1 14 -14 Z" fill="#fff"/>
+          <g stroke="none"><rect x="46" y="76" width="96" height="6" rx="3" fill="#9A9AA3"/><rect x="46" y="90" width="70" height="6" rx="3" fill="#DCDCE1"/></g>
+          <rect x="46" y="110" width="122" height="36" rx="10" fill="#F4F4F5"/>
+          <path d="M60 128 a5 5 0 0 1 5 -5 h6 M72 128 a5 5 0 0 1 -5 5 h-6" stroke-width="1.6"/>
+          <rect x="84" y="122" width="66" height="6" rx="3" fill="#16161D" stroke="none"/><rect x="84" y="133" width="44" height="4" rx="2" fill="#C9C9CF" stroke="none"/>
+          <!-- bank mutation card -->
+          <rect x="222" y="40" width="156" height="200" rx="16" fill="#fff"/>
+          <path d="M222 74 H378" stroke="#E2E2E6"/>
+          <rect x="238" y="54" width="56" height="7" rx="3.5" fill="#16161D" stroke="none"/>
+          <g stroke="none">
+            <rect x="238" y="90" width="64" height="6" rx="3" fill="#C9C9CF"/><rect x="330" y="90" width="32" height="6" rx="3" fill="#C9C9CF"/>
+            <rect x="238" y="166" width="54" height="6" rx="3" fill="#C9C9CF"/><rect x="334" y="166" width="28" height="6" rx="3" fill="#C9C9CF"/>
+            <rect x="238" y="198" width="70" height="6" rx="3" fill="#C9C9CF"/><rect x="326" y="198" width="36" height="6" rx="3" fill="#C9C9CF"/>
+          </g>
+          <rect x="230" y="114" width="140" height="38" rx="10" fill="#fff" stroke-width="1.6"/>
+          <rect x="242" y="124" width="60" height="6" rx="3" fill="#16161D" stroke="none"/><rect x="242" y="136" width="40" height="4" rx="2" fill="#9A9AA3" stroke="none"/>
+          <rect x="322" y="126" width="36" height="7" rx="3.5" fill="#16161D" stroke="none"/>
+          <!-- match -->
+          <path d="M168 128 C196 128 202 133 230 133" stroke-dasharray="3 4"/>
+          <circle cx="199" cy="130.5" r="12" fill="#16161D" stroke="none"/>
+          <path d="M193.5 130.5 l4 4 l7.5 -8" stroke="#fff" stroke-width="2"/>
+        </svg>
+      </figure>
+    </article>
+
+    <article class="mo" id="kirim">
+      <div class="tx">
+        <div class="t num">13:00</div>
+        <span class="pl">Tumbuhkan <i>Order</i></span>
+        <p class="hl">Kirim paket &amp; COD</p>
+      </div>
+      <figure class="scene" aria-hidden="true">
+        <svg viewBox="0 0 400 280" fill="none" stroke="#16161D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 232 H380"/>
+          <!-- big box -->
+          <rect x="44" y="128" width="132" height="104" fill="#fff"/>
+          <path d="M44 128 l10 -16 h112 l10 16" fill="#E4E4E8"/>
+          <rect x="102" y="112" width="16" height="120" fill="#DCDCE1" stroke="none"/><path d="M102 128 V232 M118 128 V232" />
+          <rect x="128" y="182" width="38" height="36" fill="#fff"/><g stroke="none" fill="#16161D"><rect x="133" y="188" width="1.6" height="16"/><rect x="136.5" y="188" width="3" height="16"/><rect x="141.5" y="188" width="1.6" height="16"/><rect x="145" y="188" width="1.6" height="16"/><rect x="148.5" y="188" width="3.2" height="16"/><rect x="154" y="188" width="1.6" height="16"/><rect x="157.5" y="188" width="2.4" height="16"/></g>
+          <rect x="133" y="208" width="24" height="4" rx="2" fill="#9A9AA3" stroke="none"/>
+          <!-- small box on top -->
+          <rect x="62" y="64" width="84" height="48" fill="#fff"/>
+          <path d="M62 64 l6 -10 h72 l6 10" fill="#E4E4E8"/>
+          <path d="M96 54 V112 M112 54 V112" /><rect x="96.6" y="54.6" width="14.8" height="57" fill="#DCDCE1" stroke="none"/>
+          <!-- COD box -->
+          <rect x="200" y="160" width="96" height="72" fill="#fff"/>
+          <path d="M200 160 l8 -13 h80 l8 13" fill="#E4E4E8"/>
+          <rect x="216" y="176" width="52" height="24" rx="5" fill="#16161D" stroke="none"/>
+          <text x="242" y="192.5" text-anchor="middle" font-family="Inter Tight" font-size="12.5" font-weight="700" letter-spacing=".5" fill="#fff" stroke="none">COD</text>
+          <rect x="216" y="210" width="40" height="5" rx="2.5" fill="#C9C9CF" stroke="none"/>
+          <!-- outbound -->
+          <path d="M310 196 H372" stroke-dasharray="3 5"/><path d="M372 196 l-8 -5 M372 196 l-8 5"/>
+          <path d="M318 172 H360" stroke="#B9B9C1" stroke-dasharray="3 5"/>
+        </svg>
+      </figure>
+    </article>
+
+    <article class="mo" id="stok">
+      <div class="tx">
+        <div class="t num">17:00</div>
+        <span class="pl">Tumbuhkan <i>Order</i></span>
+        <p class="hl">Retur dan stok semua channel</p>
+      </div>
+      <figure class="scene" aria-hidden="true">
+        <svg viewBox="0 0 400 280" fill="none" stroke="#16161D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <!-- shelf -->
+          <path d="M40 30 V250 M260 30 V250" stroke-width="1.6"/>
+          <path d="M40 96 H260 M40 168 H260 M40 240 H260" stroke-width="1.6"/>
+          <g fill="#fff">
+            <rect x="54" y="58" width="44" height="38"/><rect x="104" y="66" width="38" height="30"/><rect x="148" y="58" width="44" height="38"/>
+            <rect x="54" y="134" width="40" height="34"/><rect x="100" y="126" width="48" height="42"/><rect x="154" y="138" width="34" height="30"/><rect x="194" y="130" width="44" height="38"/>
+            <rect x="54" y="204" width="50" height="36"/><rect x="110" y="210" width="36" height="30"/>
+          </g>
+          <g fill="#E4E4E8"><rect x="54" y="58" width="44" height="8"/><rect x="148" y="58" width="44" height="8"/><rect x="100" y="126" width="48" height="8"/><rect x="194" y="130" width="44" height="8"/><rect x="54" y="204" width="50" height="8"/></g>
+          <!-- empty slot to be refilled -->
+          <rect x="200" y="58" width="44" height="38" stroke-dasharray="3 4" stroke="#9A9AA3"/>
+          <!-- returning box -->
+          <rect x="300" y="168" width="56" height="46" fill="#16161D" stroke="none"/>
+          <rect x="300" y="168" width="56" height="9" fill="#3A3A44" stroke="none"/>
+          <path d="M328 160 C328 96 300 76 252 76" stroke-width="1.6"/><path d="M252 76 l8 -5 M252 76 l8 5" stroke-width="1.6"/>
+          <!-- level bars -->
+          <g stroke="none"><rect x="300" y="232" width="56" height="5" rx="2.5" fill="#DCDCE1"/><rect x="300" y="232" width="38" height="5" rx="2.5" fill="#16161D"/></g>
+        </svg>
+      </figure>
+    </article>
+
+    <article class="mo big" id="tim">
+      <div class="tx">
+        <div class="t num">20:00</div>
+        <span class="pl">Tumbuhkan <i>Tim</i></span>
+        <p class="ln">Absensi, shift dan gaji tim, juga untuk HP yang dipakai bersama.</p>
+        <ul class="feats"><li>Absen dari HP bersama</li><li>Shift &amp; lembur</li><li>Slip gaji</li></ul>
+      </div>
+      <figure class="scene" aria-hidden="true">
+        <svg viewBox="0 0 400 280" fill="none" stroke="#16161D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <!-- wall clock showing 20:00 -->
+          <circle cx="98" cy="104" r="62" fill="#fff"/>
+          <g stroke-width="1.6"><path d="M98 48 V56 M98 152 V160 M42 104 H50 M146 104 H154"/></g>
+          <g stroke="#9A9AA3"><path d="M126 55.5 l-2 3.5 M146.5 76 l-3.5 2 M146.5 132 l-3.5 -2 M126 152.5 l-2 -3.5 M70 152.5 l2 -3.5 M49.5 132 l3.5 -2 M49.5 76 l3.5 2 M70 55.5 l2 3.5"/></g>
+          <path d="M98 104 L75 117" stroke-width="3"/><path d="M98 104 V62" stroke-width="2"/>
+          <circle cx="98" cy="104" r="3.5" fill="#16161D"/>
+          <!-- shared phone on stand -->
+          <path d="M214 250 H330 M240 250 l18 -26 h24 l18 26" fill="#E4E4E8"/>
+          <rect x="222" y="30" width="96" height="194" rx="16" fill="#fff"/>
+          <path d="M258 40 H282" stroke-width="2.4"/>
+          <g stroke="none">
+            <circle cx="244" cy="74" r="8" fill="#DCDCE1"/><rect x="258" y="70" width="30" height="5" rx="2.5" fill="#9A9AA3"/><rect x="294" y="68" width="14" height="10" rx="5" fill="#DCDCE1"/>
+            <circle cx="244" cy="106" r="8" fill="#DCDCE1"/><rect x="258" y="102" width="26" height="5" rx="2.5" fill="#9A9AA3"/><rect x="294" y="100" width="14" height="10" rx="5" fill="#DCDCE1"/>
+            <circle cx="244" cy="138" r="8" fill="#16161D"/><rect x="258" y="134" width="32" height="5" rx="2.5" fill="#16161D"/><rect x="294" y="132" width="14" height="10" rx="5" fill="#16161D"/>
+          </g>
+          <rect x="234" y="176" width="72" height="34" rx="10" fill="#16161D" stroke="none"/>
+          <path d="M262 193 h16 M272 187 l6 6 l-6 6" stroke="#fff" stroke-width="1.8"/>
+          <!-- shift bars -->
+          <g stroke="none"><rect x="40" y="200" width="120" height="8" rx="4" fill="#DCDCE1"/><rect x="40" y="200" width="88" height="8" rx="4" fill="#16161D"/>
+          <rect x="40" y="220" width="120" height="8" rx="4" fill="#DCDCE1"/><rect x="58" y="220" width="96" height="8" rx="4" fill="#9A9AA3"/>
+          <rect x="40" y="240" width="120" height="8" rx="4" fill="#DCDCE1"/><rect x="40" y="240" width="64" height="8" rx="4" fill="#9A9AA3"/></g>
+        </svg>
+      </figure>
+    </article>
+
+    <article class="mo big" id="untung">
+      <div class="tx">
+        <div class="t num">21:00</div>
+        <span class="pl">Tumbuhkan <i>Untung</i></span>
+        <p class="ln">Pembukuan langsung dari transaksi harian, sampai laporan untung dan pajak bulanan.</p>
+        <ul class="feats"><li>Jurnal otomatis dari penjualan</li><li>Biaya &amp; nota</li><li>Pajak bulanan</li></ul>
+      </div>
+      <figure class="scene" aria-hidden="true">
+        <svg viewBox="0 0 400 280" fill="none" stroke="#16161D" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+          <!-- open ledger -->
+          <path d="M30 60 Q110 46 190 62 V244 Q110 228 30 242 Z" fill="#fff"/>
+          <path d="M350 60 Q270 46 190 62 V244 Q270 228 350 242 Z" fill="#fff"/>
+          <g stroke="#E2E2E6"><path d="M46 92 H176 M46 116 H176 M46 140 H176 M46 164 H176 M46 188 H176"/><path d="M204 92 H334 M204 116 H334 M204 140 H334 M204 164 H334 M204 188 H334"/></g>
+          <path d="M132 76 V212 M290 76 V212" stroke="#E2E2E6"/>
+          <g stroke="none" fill="#C9C9CF">
+            <rect x="48" y="102" width="56" height="5" rx="2.5"/><rect x="48" y="126" width="70" height="5" rx="2.5"/><rect x="48" y="150" width="44" height="5" rx="2.5"/><rect x="48" y="174" width="62" height="5" rx="2.5"/>
+            <rect x="144" y="102" width="28" height="5" rx="2.5"/><rect x="150" y="126" width="22" height="5" rx="2.5"/><rect x="140" y="150" width="32" height="5" rx="2.5"/><rect x="146" y="174" width="26" height="5" rx="2.5"/>
+            <rect x="206" y="102" width="60" height="5" rx="2.5"/><rect x="206" y="126" width="48" height="5" rx="2.5"/><rect x="206" y="150" width="66" height="5" rx="2.5"/>
+            <rect x="302" y="102" width="28" height="5" rx="2.5"/><rect x="306" y="126" width="24" height="5" rx="2.5"/><rect x="298" y="150" width="32" height="5" rx="2.5"/>
+          </g>
+          <path d="M260 200 H334 M260 204 H334" />
+          <rect x="290" y="212" width="40" height="7" rx="3.5" fill="#16161D" stroke="none"/>
+          <!-- receipt -->
+          <path d="M300 18 H372 V100 l-6 5 l-6 -5 l-6 5 l-6 -5 l-6 5 l-6 -5 l-6 5 l-6 -5 l-6 5 l-6 -5 l-6 5 l-6 -5 Z" fill="#fff" transform="rotate(8 336 60)"/>
+          <g stroke="none" fill="#9A9AA3" transform="rotate(8 336 60)"><rect x="312" y="32" width="36" height="4" rx="2"/><rect x="312" y="44" width="48" height="4" rx="2" fill="#DCDCE1"/><rect x="312" y="54" width="40" height="4" rx="2" fill="#DCDCE1"/><rect x="312" y="74" width="48" height="6" rx="3" fill="#16161D"/></g>
+        </svg>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="wrap closing">
+  <div class="cl">
+    <h2>Mulai dari chat. Tumbuh dari sana.</h2>
+    <div class="side">
+      <p>Tumbuhkan Chat bisa dicoba gratis 7 hari.</p>
+      <a class="btn" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
+    </div>
+    <div class="cl-ruler" id="clr" aria-hidden="true"><div class="track"></div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <div><span class="logo">Tumbuhkan</span><span class="by">by Samurai Style</span></div>
+    <nav><a href="#hari">Produk</a><a href="#">Harga</a><a href="#">Masuk</a></nav>
+    <small>© 2026 Samurai Style</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var START=8*60, END=21*60, SPAN=END-START;
+  var stops=[
+    {t:480, w:'Chat',   f:'Satu inbox untuk lima channel'},
+    {t:600, w:'Order',  f:'Link pembayaran &amp; cek mutasi'},
+    {t:780, w:'Order',  f:'Kirim paket &amp; COD'},
+    {t:1020,w:'Order',  f:'Retur dan stok semua channel'},
+    {t:1200,w:'Tim',    f:'Absen dari HP bersama'},
+    {t:1260,w:'Untung', f:'Jurnal otomatis dari penjualan'}
+  ];
+  var pct=function(t){return (t-START)/SPAN*100};
+  function build(el, withLabels){
+    var h='';
+    for(var m=START;m<=END;m+=30){h+='<i class="tk'+(m%60?'':' h')+'" style="left:'+pct(m)+'%"></i>';}
+    for(var hh=8;hh<=21;hh++){
+      var s=stops.some(function(x){return x.t===hh*60});
+      h+='<span class="hr num'+(s?' s':'')+'" style="left:'+pct(hh*60)+'%">'+(hh<10?'0':'')+hh+'</span>';
+    }
+    stops.forEach(function(x,i){h+='<b class="st" data-i="'+i+'" style="left:'+pct(x.t)+'%"></b>'});
+    if(withLabels){
+      h+='<span class="sl" style="left:'+pct(480)+'%">Chat</span>';
+      h+='<span class="br" style="left:'+pct(600)+'%;width:'+(pct(1020)-pct(600))+'%"></span><span class="sl" style="left:'+pct(810)+'%">Order</span>';
+      h+='<span class="sl" style="left:'+pct(1200)+'%;transform:translateX(-80%)">Tim</span>';
+      h+='<span class="sl" style="left:'+pct(1260)+'%;transform:translateX(-30%)">Untung</span>';
+    }
+    el.insertAdjacentHTML('afterbegin',h);
+  }
+  var ruler=document.getElementById('ruler'); build(ruler,true);
+  var clr=document.getElementById('clr'); build(clr,false);
+  clr.querySelector('.st').classList.add('on');
+
+  var clock=document.getElementById('clock'), cap=document.getElementById('cap'),
+      fill=document.getElementById('fill'), mk=document.getElementById('mk'),
+      dots=ruler.querySelectorAll('.st'), thumb=document.getElementById('thumb'), ids=['chat','order','kirim','stok','tim','untung'];
+  function fmt(t){var h=Math.floor(t/60),m=Math.floor(t%60);return (h<10?'0':'')+h+'<span class="c">:</span>'+(m<10?'0':'')+m}
+  var shown=-1;
+  function setStop(i){
+    if(i===shown)return; shown=i;
+    cap.innerHTML='<span class="pl">Tumbuhkan <i>'+stops[i].w+'</i></span><span class="f">'+stops[i].f+'</span>';
+    cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+    dots.forEach(function(d,k){d.classList.toggle('on',k<=i)});
+    if(thumb.offsetParent){
+      var src=document.querySelector('#'+ids[i]+' .scene svg'); if(!src)return;
+      var n=src.cloneNode(true); n.classList.add('out'); thumb.appendChild(n);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.remove('out')})});
+      var old=thumb.querySelectorAll('svg'); for(var q=0;q<old.length-1;q++){(function(o){o.classList.add('out');setTimeout(function(){o.remove()},600)})(old[q])}
+    }
+  }
+  var lastMin=-1;
+  function draw(t){
+    var p=pct(t)+'%'; fill.style.width=p; mk.style.left=p;
+    var m=Math.floor(t); if(m!==lastMin){lastMin=m; clock.innerHTML=fmt(t);}
+  }
+  draw(START); setStop(0);
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // 予定表：各停留所で止まり、次へ進む
+  var HOLD=1500, PERH=330, ENDHOLD=2200, seq=[], acc=0;
+  stops.forEach(function(s,i){
+    seq.push({a:acc,b:acc+HOLD,from:s.t,to:s.t,i:i}); acc+=HOLD;
+    if(i<stops.length-1){var d=(stops[i+1].t-s.t)/60*PERH; seq.push({a:acc,b:acc+d,from:s.t,to:stops[i+1].t,i:i,move:1}); acc+=d;}
+  });
+  seq.push({a:acc,b:acc+ENDHOLD,from:END,to:END,i:stops.length-1}); acc+=ENDHOLD;
+  var TOTAL=acc, t0=null;
+  var ease=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+  function frame(now){
+    if(t0===null)t0=now;
+    var e=(now-t0)%TOTAL;
+    for(var k=0;k<seq.length;k++){var s=seq[k]; if(e>=s.a&&e<s.b){
+      var x=s.move?ease((e-s.a)/(s.b-s.a)):1, t=s.from+(s.to-s.from)*x;
+      draw(t); if(!s.move) setStop(s.i);
+      if(k===0 && shown!==0) setStop(0);
+      break; }}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
