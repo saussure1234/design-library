@@ -106,7 +106,35 @@ td .tbc{color:var(--muted);font-size:12px}
 .link b{font-family:var(--head);font-size:15px}
 .note{font-size:12.5px;color:var(--muted)}
 
+/* ② つながり */
+.netbox{overflow-x:auto;background:var(--surface);border:1px solid var(--soft);border-radius:14px;padding:8px}
+.net{display:block;width:100%;height:auto;min-width:760px}
+.net .ln{fill:none;stroke:var(--ink);stroke-width:2;opacity:.75;transition:stroke .15s,stroke-width .15s}
+.net .ln.key{stroke-width:3.5;opacity:.9}
+.net .ln.on{stroke:var(--mark);stroke-width:6;opacity:1}
+.net .np{fill:var(--prim)} .net .ns{fill:var(--supp)}
+.net .tp{fill:var(--prim-ink);font-family:var(--head);font-size:15px;font-weight:900}
+.net .ts{fill:var(--supp-ink);font-family:var(--head);font-size:15px;font-weight:900}
+.net .tsub{fill:var(--muted);font-size:12px}
+.net .fl{fill:var(--muted);font-size:16px}
+.net .bd{fill:var(--ink)} .net .bn{fill:var(--bg);font-size:13px;font-weight:700}
+.net .bl{fill:var(--ink);font-size:12.5px;font-weight:700;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.net .bg{cursor:pointer;outline:none}
+.net .bg.on .bd{fill:var(--mark)} .net .bg.on .bn{fill:var(--mark-ink)}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lk{background:var(--surface);border:1px solid var(--soft);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;cursor:pointer;outline:none}
+.lk.on,.lk:focus-visible{border-color:var(--mark);box-shadow:0 0 0 2px var(--mark)}
+.lk .b{grid-row:1 / 5;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.lk.on .b{background:var(--mark);color:var(--mark-ink)}
+.lk .pair{font-size:12px;color:var(--muted);font-weight:700}
+.lk .q{font-family:var(--head);font-size:16px;font-weight:900;line-height:1.35}
+.lk .q em{font-style:normal;font-size:11px;font-weight:700;background:var(--goal);color:var(--goal-ink);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.lk .no,.lk .yes{font-size:13px;line-height:1.5}
+.lk .no{color:var(--muted)} .lk .no::before{content:"つながっていないと　";font-weight:700}
+.lk .yes::before{content:"つながっていると　";font-weight:700;color:var(--prim-ink)}
+
 @media (max-width:900px){
+  .links{grid-template-columns:1fr}
   .vc{grid-template-columns:1fr}
   .chev{grid-template-columns:1fr;gap:6px}
   .cv,.cv:first-child{clip-path:none;border-radius:8px;padding:10px 14px;min-height:0}
@@ -126,7 +154,7 @@ td .tbc{color:var(--muted);font-size:12px}
     <div class="goal">
       <span class="k">目的</span><span class="v"><b>インドネシアの中小企業の仕事を、道具でラクにする</b></span>
       <span class="k">対象</span><span class="v">ネット（Shopee・Instagram・WhatsApp など）や店舗で物を売る中小企業</span>
-      <span class="k">見方</span><span class="v"><ol><li>仕事を、漏れなく重ならないように全部洗い出す</li><li>仕事ごとに「今のやり方 → ラクにする道具 → 経営への効き目」を並べる</li><li>経営の論点（売上・手間・ミス）で束ねる</li></ol></span>
+      <span class="k">見方</span><span class="v"><ol><li>仕事を、漏れなく重ならないように全部洗い出す</li><li>仕事と仕事の間で、毎回なにを確かめているか（つながり）を見る</li><li>仕事ごとに「今のやり方 → ラクにする道具 → 経営への効き目」を並べる</li><li>経営の論点（売上・手間・ミス）で束ねる</li></ol></span>
     </div>
   </header>
 
@@ -155,7 +183,69 @@ td .tbc{color:var(--muted);font-size:12px}
   </section>
 
   <section>
-    <h2><span class="no">②</span>仕事ごとの「今のやり方 → 道具 → 効き目」</h2>
+    <h2><span class="no">②</span>仕事どうしのつながり：間で毎回なにを確かめているか</h2>
+    <p class="lede">仕事と仕事の間では、毎回なにかを確かめています。道具どうしがつながっていれば、その確認が自動になります。線（番号）と下のカードは対応していて、どちらかに触れると両方が光ります。太い線の1〜3が特に大事です。</p>
+    <div class="netbox">
+      <svg class="net" viewBox="0 0 1100 470" role="img" aria-label="仕事どうしのつながり。1 受注と在庫：在庫はあるか。2 受注と代金の回収：金額は合うか。3 代金の回収と出荷：入金済みか。4 出荷と在庫：在庫を減らす。5 出荷と問い合わせ対応：追跡番号をチャットへ。6 代金の回収とお金：売上を記録。7 受注とアフター：買った客の一覧へ。8 問い合わせ対応と人：誰が売ったか。経営管理には全部の数字が集まる。">
+        <!-- lines (under the nodes) -->
+        <path class="ln key hk" data-k="1" d="M450 164 L450 390"/>
+        <path class="ln key hk" data-k="2" d="M490 164 Q540 216 590 164"/>
+        <path class="ln key hk" data-k="3" d="M672 164 Q732 216 792 164"/>
+        <path class="ln hk" data-k="4" d="M850 164 C850 290 510 280 510 390"/>
+        <path class="ln hk" data-k="5" d="M823 100 C823 8 277 8 277 100"/>
+        <path class="ln hk" data-k="6" d="M620 164 L620 390"/>
+        <path class="ln hk" data-k="7" d="M480 100 C480 58 1005 58 1005 100"/>
+        <path class="ln hk" data-k="8" d="M250 164 L170 390"/>
+
+        <!-- お客さんに向けた仕事 -->
+        <rect class="np" x="20" y="100" width="150" height="64" rx="10"/><text class="tp" x="95" y="137" text-anchor="middle">1 集客</text>
+        <rect class="np" x="202" y="100" width="150" height="64" rx="10"/><text class="tp" x="277" y="137" text-anchor="middle">2 問い合わせ対応</text>
+        <rect class="np" x="384" y="100" width="150" height="64" rx="10"/><text class="tp" x="459" y="137" text-anchor="middle">3 受注</text>
+        <rect class="np" x="566" y="100" width="150" height="64" rx="10"/><text class="tp" x="641" y="137" text-anchor="middle">4 代金の回収</text>
+        <rect class="np" x="748" y="100" width="150" height="64" rx="10"/><text class="tp" x="823" y="137" text-anchor="middle">5 出荷・配送</text>
+        <rect class="np" x="930" y="100" width="150" height="64" rx="10"/><text class="tp" x="1005" y="137" text-anchor="middle">6 アフター</text>
+        <text class="fl" x="186" y="138" text-anchor="middle">›</text><text class="fl" x="368" y="138" text-anchor="middle">›</text><text class="fl" x="550" y="138" text-anchor="middle">›</text><text class="fl" x="732" y="138" text-anchor="middle">›</text><text class="fl" x="914" y="138" text-anchor="middle">›</text>
+
+        <!-- 支える仕事 -->
+        <rect class="ns" x="40" y="390" width="180" height="56" rx="10"/><text class="ts" x="130" y="423" text-anchor="middle">人（勤怠・給与）</text>
+        <rect class="ns" x="330" y="390" width="230" height="56" rx="10"/><text class="ts" x="445" y="423" text-anchor="middle">在庫・仕入れ</text>
+        <rect class="ns" x="590" y="390" width="200" height="56" rx="10"/><text class="ts" x="690" y="423" text-anchor="middle">お金（会計・税）</text>
+        <rect class="ns" x="840" y="390" width="240" height="56" rx="10"/><text class="ts" x="960" y="414" text-anchor="middle">経営管理</text><text class="tsub" x="960" y="433" text-anchor="middle">1〜8の数字が毎朝集まる</text>
+
+        <!-- badges and short labels -->
+        <g class="bg hk" data-k="1" tabindex="0"><circle class="bd" cx="450" cy="277" r="13"/><text class="bn" x="450" y="282" text-anchor="middle">1</text><text class="bl" x="468" y="282">在庫はある？</text></g>
+        <g class="bg hk" data-k="2" tabindex="0"><circle class="bd" cx="540" cy="190" r="13"/><text class="bn" x="540" y="195" text-anchor="middle">2</text><text class="bl" x="540" y="226" text-anchor="middle">金額は合う？</text></g>
+        <g class="bg hk" data-k="3" tabindex="0"><circle class="bd" cx="732" cy="190" r="13"/><text class="bn" x="732" y="195" text-anchor="middle">3</text><text class="bl" x="732" y="226" text-anchor="middle">入金済み？</text></g>
+        <g class="bg hk" data-k="4" tabindex="0"><circle class="bd" cx="777" cy="248" r="13"/><text class="bn" x="777" y="253" text-anchor="middle">4</text><text class="bl" x="795" y="253">全モールの在庫を減らす</text></g>
+        <g class="bg hk" data-k="5" tabindex="0"><circle class="bd" cx="550" cy="31" r="13"/><text class="bn" x="550" y="36" text-anchor="middle">5</text><text class="bl" x="570" y="20">追跡番号をチャットへ</text></g>
+        <g class="bg hk" data-k="6" tabindex="0"><circle class="bd" cx="620" cy="330" r="13"/><text class="bn" x="620" y="335" text-anchor="middle">6</text><text class="bl" x="638" y="335">売上を記録</text></g>
+        <g class="bg hk" data-k="7" tabindex="0"><circle class="bd" cx="857" cy="71" r="13"/><text class="bn" x="857" y="76" text-anchor="middle">7</text><text class="bl" x="875" y="76">買った客の一覧へ</text></g>
+        <g class="bg hk" data-k="8" tabindex="0"><circle class="bd" cx="210" cy="277" r="13"/><text class="bn" x="210" y="282" text-anchor="middle">8</text><text class="bl" x="228" y="282">誰が売った？</text></g>
+      </svg>
+    </div>
+
+    <div class="links">
+      <div class="lk hk" data-k="1" tabindex="0"><span class="b">1</span><span class="pair">受注 × 在庫</span><span class="q">注文を受けていいか？（在庫はあるか）<em>特に大事</em></span>
+        <span class="no">店員が各モールの在庫を見てから返事する。売り切れなのに受けてしまい、後でキャンセルする</span><span class="yes">注文の時点で在庫を自動で確かめ、無い物は受けない</span></div>
+      <div class="lk hk" data-k="2" tabindex="0"><span class="b">2</span><span class="pair">受注 × 代金の回収</span><span class="q">金額は合っているか？<em>特に大事</em></span>
+        <span class="no">振込の写真を見て、注文の金額と目で照らし合わせる。足りない振込や写真の使い回しを見落とす</span><span class="yes">入金が来たら注文の金額と自動で照らし合わせ、合わない物だけ知らせる</span></div>
+      <div class="lk hk" data-k="3" tabindex="0"><span class="b">3</span><span class="pair">代金の回収 × 出荷</span><span class="q">送っていいか？（入金済みか）<em>特に大事</em></span>
+        <span class="no">入金を確かめる人と発送する人が別で、未入金のまま送ってしまう</span><span class="yes">入金済みの注文だけが出荷のリストに載る</span></div>
+      <div class="lk hk" data-k="4" tabindex="0"><span class="b">4</span><span class="pair">出荷 × 在庫</span><span class="q">在庫は減ったか？</span>
+        <span class="no">Shopee で売れた分を、WhatsApp 用の在庫から手で引く。同じ物が二重に売れる</span><span class="yes">どこで売れても、全部のモールの在庫が同時に減る</span></div>
+      <div class="lk hk" data-k="5" tabindex="0"><span class="b">5</span><span class="pair">出荷 × 問い合わせ対応</span><span class="q">荷物はどこ？</span>
+        <span class="no">追跡番号を1件ずつ客に送る。送り忘れると問い合わせが来る</span><span class="yes">発送と同時に、その客のチャットに追跡番号が届く</span></div>
+      <div class="lk hk" data-k="6" tabindex="0"><span class="b">6</span><span class="pair">代金の回収 × お金</span><span class="q">売上は記録されたか？</span>
+        <span class="no">月末に売上と手数料をまとめて打ち直す</span><span class="yes">入金を確かめた時点で帳簿に入る</span></div>
+      <div class="lk hk" data-k="7" tabindex="0"><span class="b">7</span><span class="pair">受注 × アフター</span><span class="q">誰が何を買ったか？</span>
+        <span class="no">買った客がチャットの中に埋もれる</span><span class="yes">買った物ごとに客の一覧ができ、次の案内を送れる</span></div>
+      <div class="lk hk" data-k="8" tabindex="0"><span class="b">8</span><span class="pair">問い合わせ対応 × 人</span><span class="q">誰がいくら売ったか？</span>
+        <span class="no">どのスタッフがどの注文を取ったか分からない</span><span class="yes">スタッフごとの売上が出て、歩合の計算に使える</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">③</span>仕事ごとの「今のやり方 → 道具 → 効き目」</h2>
     <div class="tbl">
       <table>
         <thead><tr><th>仕事</th><th>今のやり方と困りごと</th><th>ラクにする道具（例の会社）</th><th>経営への効き目</th></tr></thead>
@@ -209,8 +299,8 @@ td .tbc{color:var(--muted);font-size:12px}
   </section>
 
   <section>
-    <h2><span class="no">③</span>経営の論点で束ねる</h2>
-    <p class="lede">社長が気にすることは、この3つに分けられます。②の「効き目」の色と対応しています。</p>
+    <h2><span class="no">④</span>経営の論点で束ねる</h2>
+    <p class="lede">社長が気にすることは、この3つに分けられます。③の「効き目」の色と対応しています。</p>
     <div class="issues">
       <div class="iss u"><h3>売上を増やす</h3><span class="q">客を逃していないか</span>
         <ul><li>集客：どの広告が効いたか</li><li>問い合わせ対応：返事が遅れていないか</li><li>アフター：前の客がまた買っているか</li><li>在庫：欠品で売り逃していないか</li><li>経営管理：手の打ちどころが見えているか</li></ul></div>
@@ -219,9 +309,22 @@ td .tbc{color:var(--muted);font-size:12px}
       <div class="iss m"><h3>ミスを減らす</h3><span class="q">お金とモノの数は合っているか</span>
         <ul><li>受注：書き間違い・書き漏れ</li><li>代金の回収：確認漏れ・偽の振込写真</li><li>在庫：二重に売れる</li><li>お金：売上と帳簿のずれ</li></ul></div>
     </div>
-    <div class="link"><b>道具をつなぐと</b><span>道具を別々に入れると、仕事と仕事の間で打ち直しが残ります。受注 → 代金の回収 → 出荷 → 在庫 → 会計 を「1件の注文の記録」でつなぐと、入力は最初のチャットの1回で済み、手間とミスが同時に減ります。</span></div>
   </section>
 </div>
+<script>
+(() => {
+  const all = [...document.querySelectorAll('[data-k]')];
+  let pinned = null;
+  const show = k => all.forEach(e => e.classList.toggle('on', e.dataset.k === k));
+  document.querySelectorAll('.hk').forEach(el => {
+    const k = el.dataset.k;
+    el.addEventListener('mouseenter', () => show(k));
+    el.addEventListener('mouseleave', () => show(pinned));
+    el.addEventListener('focus', () => show(k));
+    el.addEventListener('click', () => { pinned = pinned === k ? null : k; show(pinned); });
+  });
+})();
+</script>
 
 </body>
 </html>
