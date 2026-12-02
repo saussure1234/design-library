@@ -816,9 +816,9 @@ function fit(){const vis=fv.querySelector('.fv__vis');if(innerWidth<=900){const 
 fit();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,200)});
 let forced=null,t0=performance.now(),visible=true;
 new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(fv);
-function frame(now){const T=forced!=null?forced:(now-t0)/1000;if(visible&&!document.hidden)render(RM&&forced==null?REST:T%LOOP);if(!RM||forced!=null)requestAnimationFrame(frame)}
+const SP=1.3;function frame(now){const T=forced!=null?forced:(now-t0)/1000/SP;if(visible&&!document.hidden)render(RM&&forced==null?REST:T%LOOP);if(!RM||forced!=null)requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
-window.__fv={set(t){forced=t;if(RM)requestAnimationFrame(frame)},play(){forced=null;t0=performance.now()},loop:LOOP,mode:()=>mode};
+window.__fv={set(t){forced=t;if(RM)requestAnimationFrame(frame)},play(){forced=null;t0=performance.now()},loop:LOOP,speed:SP,mode:()=>mode};
 window.__ready=true;
 })();
 </script>
