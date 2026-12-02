@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>膨大な紙・FAXをExcelに変換｜ビズリポ</title>
+<meta name="description" content="FAXで届く価格改定表から、紙のカタログ、倉庫にある商品の情報まで。倉庫作業・読み取り・データ化を一括で代行し、業務で使えるデータに整えます。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://bizzrepo.com/">
+<meta property="og:title" content="膨大な紙・FAXをExcelに変換｜ビズリポ">
+<meta property="og:description" content="FAXで届く価格改定表から、紙のカタログ、倉庫にある商品の情報まで。倉庫作業・読み取り・データ化を一括で代行し、業務で使えるデータに整えます。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://saussure1234.github.io/design-library/netrex-a2/img/bg_gen.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --c:#0babe0;--c-d:#007caa;--t:#078fc2;--t-s:#006a92;--c-l:#e6f7fc;--c-ll:#f2fbfe;
+  --o:#ed6d1d;--o-s:#c2500a;--ink:#2f3337;--ink2:#4c5257;--mute:#6b7177;--line:#dde3e7;
+  --pl:#dbe3e8;--deep:#00648f;--deep2:#004f72;--pale:#eaf6fb;--paper:#f2f4f6;
+  --hd:76px;--h2:34px;--sh:0 16px 38px rgba(28,38,50,.08),0 1px 3px rgba(28,38,50,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--hd) + 8px)}
+body{margin:0;font-family:"Noto Sans JP",sans-serif;color:var(--ink);font-size:17px;line-height:1.95;font-weight:400;background:#fff;line-break:strict}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3{margin:0}
+.nb{white-space:nowrap}
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 40px}
+.hd{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--hd);background:#fff;border-top:4px solid var(--c);box-shadow:0 1px 0 rgba(0,40,60,.06);transition:box-shadow .3s}
+.hd.is-on{box-shadow:0 2px 14px rgba(0,40,60,.10)}
+.hd__in{height:100%;max-width:1320px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:28px}
+.hd__logo{display:block;width:178px;flex:none}
+.hd__nav{margin-left:auto;display:flex;gap:28px}
+.hd__nav a{font-size:15px;font-weight:500;text-decoration:none;position:relative;padding:6px 0}
+.hd__nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--c);transform:scaleX(0);transition:transform .25s}
+.hd__nav a:hover::after,.hd__nav a[aria-current="true"]::after{transform:scaleX(1)}
+.hd__btns{display:flex;gap:12px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;text-decoration:none;color:#fff;font-weight:700;transition:background .2s,transform .2s}
+.pill span{text-align:center}
+.pill::before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff;flex:none}
+.pill:hover{transform:translateY(-1px)}
+.pill:focus-visible,.hd__nav a:focus-visible,.hd__logo:focus-visible{outline:3px solid var(--c-d);outline-offset:3px}
+.pill--s{height:40px;padding:0 22px;font-size:14px}
+.pill--c{background:var(--c-d)}.pill--c:hover{background:#006a92}
+.pill--o{background:var(--o-s)}.pill--o:hover{background:#a84506}
+.pill--l{min-height:64px;padding:12px 40px;font-size:18px;box-shadow:0 8px 20px rgba(194,80,10,.24)}
+.h1{color:var(--ink);letter-spacing:.01em}
+.h1__a{display:block;font-size:54px;font-weight:900;line-height:1.34}
+.h1__a em{font-style:normal;color:var(--t)}
+.h1__b{display:block;font-size:22px;font-weight:700;line-height:1.6;margin-top:20px}
+.lead{margin-top:20px;font-size:16px;font-weight:400;line-height:2;color:var(--ink2);max-width:33em}
+.cta{margin-top:36px}
+.fv{position:relative;height:100vh;min-height:780px;max-height:1000px;padding-top:var(--hd);overflow:hidden;background:#e7e9eb}
+.bg{position:absolute;inset:0;pointer-events:none;background:url(img/bg_gen.jpg) center/cover no-repeat}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.86) 38%,rgba(255,255,255,.35) 70%,rgba(255,255,255,.2) 100%)}
+.veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 50% 64% at 24% 55%,rgba(246,247,248,.95) 0%,rgba(246,247,248,.87) 48%,rgba(246,247,248,0) 100%)}
+.fv__in{position:relative;z-index:2;height:100%;max-width:1300px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:minmax(0,1fr) 600px;grid-template-rows:auto auto;grid-template-areas:"main vis" "cta vis";column-gap:48px;align-content:center}
+.fv__main{grid-area:main;align-self:end}
+.fv__cta{grid-area:cta;align-self:start}
+.fv__vis{grid-area:vis;align-self:center;width:600px;height:560px;position:relative}
+.cvt{position:absolute;left:0;top:0;width:600px;height:560px;transform-origin:0 0}
+.cvt canvas{position:absolute;display:block}
+.cvt__stack{left:0;top:0;will-change:transform,opacity}
+.cvt__top{position:absolute;will-change:transform,opacity}
+.cvt__top canvas{left:0;top:0}
+.cvt__scan{clip-path:inset(0 0 100% 0)}
+.cvt__hl{position:absolute;background:rgba(11,171,224,.13);box-shadow:inset 3px 0 0 #0babe0;opacity:0}
+.cvt__bar{position:absolute;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(11,171,224,0),#38c4f0 12%,#7fdcff 50%,#38c4f0 88%,rgba(11,171,224,0));box-shadow:0 0 14px 3px rgba(11,171,224,.5),0 0 40px 10px rgba(11,171,224,.16);opacity:0;will-change:transform,opacity}
+.fly{position:absolute;left:0;top:0;font-style:normal;padding:2px 3px;border-radius:3px;background:#fff;box-shadow:0 3px 10px rgba(0,100,140,.18),0 0 0 1px rgba(11,171,224,.4);color:var(--c-d);font-size:10px;font-weight:500;line-height:1.1;white-space:nowrap;opacity:0;transform-origin:0 0;will-change:transform,opacity}
+.card{position:absolute;left:292px;top:146px;width:308px;background:#fff;border-radius:12px;box-shadow:0 22px 48px rgba(20,50,70,.18),0 2px 6px rgba(20,50,70,.08);padding:8px;will-change:opacity}
+.tb{border-radius:7px;overflow:hidden;border:1px solid #e3ecf0}
+.tb .th,.tb .tr{display:grid;grid-template-columns:68px 80px 70px minmax(0,1fr)}
+.tb .th{background:var(--c-d);color:#fff;font-size:11px;font-weight:700;line-height:30px;height:30px}
+.tb .th span{padding:0 4px}
+.tb .tr{height:32px;border-top:1px solid #edf2f4;font-size:10px;font-weight:500;line-height:32px;color:var(--ink)}
+.tb .tr:nth-child(even){background:#f7fbfd}
+.tb .c{display:block;padding:0 4px;white-space:nowrap;overflow:hidden}
+.tb .th span:last-child,.tb .c.r{text-align:right;padding-right:8px}
+.xl{position:absolute;left:0;top:0;width:560px;height:352px;background:#fff;border-radius:10px;box-shadow:0 26px 60px rgba(20,40,60,.22),0 2px 8px rgba(20,40,60,.1);overflow:hidden;opacity:0;transform-origin:0 0;will-change:transform,opacity;font-size:11px;line-height:1;color:#2b2f33}
+.xl__bar{height:30px;background:#f1f3f4;border-bottom:1px solid #dde0e3;display:flex;align-items:center;gap:6px;padding:0 12px;position:relative}
+.xl__dot{width:10px;height:10px;border-radius:50%;background:#d3d7db}
+.xl__name{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:700;color:#3a3f44}
+.xl__name svg{width:15px;height:15px}
+.xl__menu{height:26px;display:flex;align-items:stretch;gap:18px;padding:0 14px;font-size:10.5px;color:#60666c;border-bottom:1px solid #e4e7e9}
+.xl__menu span{display:flex;align-items:center}
+.xl__menu .on{color:var(--c-d);font-weight:700;box-shadow:inset 0 -2px 0 var(--c-d)}
+.xl__fx{height:24px;display:grid;grid-template-columns:54px 26px 1fr;align-items:center;border-bottom:1px solid #e1e4e6;font-size:10.5px}
+.xl__fx span:first-child{border-right:1px solid #e1e4e6;height:100%;display:flex;align-items:center;justify-content:center;color:#4a5056}
+.xl__fx i{font-style:italic;color:#62686e;text-align:center;font-family:Georgia,serif}
+.xl__r{display:grid;grid-template-columns:28px 66px 100px 70px 60px 80px 120px minmax(0,1fr);height:22px}
+.xl__r>span{border-right:1px solid #e6e8ea;border-bottom:1px solid #e6e8ea;padding:0 5px;line-height:21px;white-space:nowrap;overflow:hidden;position:relative}
+.xl__r>span:first-child,.xl__h>span{background:#f4f5f6;color:#5c6268;text-align:center;font-size:10px;padding:0}
+.xl__h>span.on,.xl__r>span.on{background:#dff1f9;color:var(--c-d);font-weight:700}
+.xl__r.xh>span:not(:first-child){background:#eef7fb;font-weight:700;color:#24485a}
+.xl__r>span.n{text-align:right;font-feature-settings:"tnum"}
+.xl__r>span.sel{outline:2px solid var(--c-d);outline-offset:-1px;z-index:1}
+.xl__r>span.sel::after{content:"";position:absolute;right:-3px;bottom:-3px;width:6px;height:6px;background:var(--c-d);border:1px solid #fff}
+.xl__tabs{position:absolute;left:0;right:0;bottom:0;height:26px;background:#f1f3f4;border-top:1px solid #dde0e3;display:flex;align-items:stretch;padding-left:30px;font-size:10.5px;color:#60666c}
+.xl__tabs span{display:flex;align-items:center;padding:0 14px}
+.xl__tabs .on{background:#fff;color:var(--c-d);font-weight:700;box-shadow:inset 0 -2px 0 var(--c-d)}
+.dl{position:absolute;left:316px;top:386px;width:272px;height:62px;background:#fff;border-radius:12px;box-shadow:0 16px 36px rgba(20,40,60,.2),0 1px 4px rgba(20,40,60,.1);display:flex;align-items:center;gap:11px;padding:0 14px;opacity:0;will-change:transform,opacity}
+.dl__ic{width:30px;height:37px;flex:none}
+.dl__ic svg{width:100%;height:100%;display:block}
+.dl__t{flex:1;min-width:0;line-height:1.3}
+.dl__t b{display:block;font-size:12px;color:var(--ink);white-space:nowrap}
+.dl__s{display:block;position:relative;height:16px;margin-top:3px}
+.dl__p{position:absolute;left:0;right:6px;top:6px;height:4px;border-radius:4px;background:#c9dbe4;overflow:hidden}
+.dl__p i{position:absolute;inset:0;background:var(--c);transform-origin:0 50%;transform:scaleX(0)}
+.dl__s em{position:absolute;left:0;top:0;font-style:normal;font-size:11px;font-weight:700;color:var(--t-s);opacity:0}
+.dl__ok{width:26px;height:26px;border-radius:50%;background:var(--o);display:grid;place-items:center;flex:none;opacity:0;transform:scale(.4);box-shadow:0 5px 12px rgba(237,109,29,.32)}
+.dl__ok svg{width:15px;height:15px}
+.sec{position:relative;overflow:hidden;padding:136px 0}
+.h2{font-size:var(--h2);font-weight:700;line-height:1.55;letter-spacing:.02em;text-align:center;color:var(--ink)}
+.h2::before{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--c);margin:0 auto 28px}
+.h2-lead{max-width:760px;margin:24px auto 0;text-align:center;font-size:17px;line-height:2;color:var(--ink2)}
+.sec__body{margin-top:72px}
+.tag{display:inline-block;font-size:14px;font-weight:700;line-height:1;letter-spacing:.06em;color:var(--t-s);background:var(--c-l);border-radius:3px;padding:7px 12px}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.deco i{position:absolute;width:280px;height:396px;padding:84px 34px 70px;border-radius:2px;background:repeating-linear-gradient(180deg,transparent 0 15px,rgba(40,60,80,.065) 15px 16px) content-box,linear-gradient(#fff,#fff) border-box;box-shadow:0 14px 34px rgba(28,38,50,.07),0 1px 2px rgba(28,38,50,.06)}
+.deco i::before{content:"";position:absolute;left:34px;top:40px;width:46%;height:10px;border-radius:1px;background:rgba(40,60,80,.1)}
+.deco i::after{content:"";position:absolute;left:34px;top:60px;width:28%;height:6px;border-radius:1px;background:rgba(40,60,80,.06)}
+.sec--paper{background:var(--paper)}
+.sec--paper .d1{right:-96px;top:-70px;transform:rotate(9deg)}
+.sec--paper .d2{right:-20px;top:70px;transform:rotate(-5deg);width:250px;height:354px}
+.sec--paper .d3{left:-130px;bottom:-150px;transform:rotate(-8deg)}
+.iss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;max-width:1000px;margin:0 auto}
+.iss__card{background:#fff;border:1px solid rgba(30,40,55,.07);border-radius:4px;box-shadow:var(--sh);overflow:hidden}
+.iss__art{height:212px;display:grid;place-items:center;background:linear-gradient(180deg,#f5f9fb,#ebf3f7);border-bottom:1px solid #e3ebf0}
+.iss__art .art{width:auto;height:184px}
+.iss__tx{padding:32px 40px 40px}
+.iss__t{margin-top:16px;font-size:24px;font-weight:700;line-height:1.5;min-height:3em}
+.iss__b{margin-top:16px;font-size:17px;color:var(--ink2);text-align:justify}
+.iss__close{max-width:920px;margin:72px auto 0;text-align:center;font-size:24px;font-weight:700;line-height:1.8}
+.iss__close .u{background:linear-gradient(transparent 64%,#bfeaf8 64%)}
+.sec--grid{padding-bottom:0}
+.sec--grid::before{content:"";position:absolute;left:0;right:0;top:0;height:760px;background-image:linear-gradient(#e6edf1 1px,transparent 1px),linear-gradient(90deg,#e6edf1 1px,transparent 1px);background-size:100% 36px,144px 100%;background-position:center 0;-webkit-mask-image:radial-gradient(ellipse 72% 100% at 50% 0,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 72% 100% at 50% 0,#000 20%,transparent 78%)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px;max-width:1040px;margin:0 auto}
+.steps3 li{position:relative;text-align:center}
+.steps3 li+li::before{content:"";position:absolute;left:-40px;top:96px;width:16px;height:16px;border-top:3px solid var(--c);border-right:3px solid var(--c);transform:rotate(45deg)}
+.steps3__ic{height:212px;display:grid;place-items:center;background:#fff;border:1px solid #e3ebf0;border-radius:4px;box-shadow:var(--sh)}
+.steps3__ic .art{width:248px}
+.steps3__t{margin-top:22px;font-size:20px;font-weight:700;line-height:1.5}
+.vals{margin-top:104px;display:grid;gap:32px}
+.val{display:grid;grid-template-columns:400px minmax(0,1fr);background:#fff;border:1px solid #e3ebf0;border-radius:4px;box-shadow:var(--sh);overflow:hidden}
+.val__art{display:grid;place-items:center;padding:36px 40px;background:linear-gradient(180deg,#f5f9fb,#eaf3f8);border-right:1px solid #e3ebf0}
+.val__art .art{width:300px}
+.val__tx{padding:52px 60px 56px}
+.val__t{margin-top:18px;font-size:28px;font-weight:700;line-height:1.5}
+.val__b{margin-top:20px;font-size:17px;text-align:justify}
+.chk{margin-top:28px;padding-top:24px;border-top:1px solid #e8eef2;display:grid;gap:10px}
+.chk li{position:relative;padding-left:30px;font-size:15px;line-height:1.8;color:var(--ink2)}
+.chk li::before{content:"";position:absolute;left:4px;top:.45em;width:13px;height:7px;border-left:2.5px solid var(--c);border-bottom:2.5px solid var(--c);transform:rotate(-45deg)}
+.band{position:relative;margin-top:136px;padding:104px 0 128px;background:var(--pale)}
+.band::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.75) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.75) 1px,transparent 1px);background-size:100% 36px,144px 100%;background-position:center 0}
+.dg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,.84fr) 92px minmax(0,1fr);align-items:stretch;max-width:1120px;margin:0 auto}
+.dg__col{display:flex;flex-direction:column;background:#fff;border-radius:4px;box-shadow:var(--sh);overflow:hidden}
+.dg__hd{padding:13px 8px;text-align:center;color:#fff;font-size:17px;font-weight:700;line-height:1.6;letter-spacing:.06em;background:#6b737a}
+.dg__col--mid .dg__hd{background:var(--c-d)}
+.dg__box{flex:1;padding:34px 22px 30px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:28px}
+.dg__col--mid .dg__box{justify-content:center;gap:44px;background:linear-gradient(180deg,#f4fbfe,#e2f4fb)}
+.dg__arw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.dg__arw svg{width:64px;height:24px}
+.dg__arw span{display:block;background:var(--c-d);color:#fff;font-size:13px;font-weight:700;line-height:1.6;padding:4px 18px 4px 10px;clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%);white-space:nowrap}
+.docs{display:flex;justify-content:center;gap:14px}
+.pp{position:relative;width:84px;height:110px;padding:12px 6px 10px;background:#fff;border:1px solid var(--pl);border-radius:2px;box-shadow:0 7px 16px rgba(28,38,50,.12),0 1px 2px rgba(28,38,50,.08);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;font-size:12px;font-weight:700;line-height:1.35;color:var(--ink)}
+.pp::after{content:"";position:absolute;left:14px;right:14px;top:50px;height:22px;background:repeating-linear-gradient(180deg,#dde5ea 0 2px,transparent 2px 6px)}
+.docs .pp:nth-child(1){transform:rotate(-3deg)}
+.docs .pp:nth-child(2){transform:rotate(1.5deg)}
+.docs .pp:nth-child(3){transform:rotate(-1deg)}
+.pp__f{display:block;font-family:Roboto,sans-serif;font-size:10px;letter-spacing:.08em;line-height:1.6;color:#fff;background:var(--c-d);border-radius:2px;padding:0 8px}
+.docs--paper{width:100%;padding-top:26px;border-top:1px solid #e3e8ec;gap:20px}
+.ap{position:relative;width:112px;height:144px;padding:12px 10px 12px;background:#fff;border:1px solid var(--pl);border-top:3px solid var(--o);border-radius:2px;box-shadow:0 8px 18px rgba(28,38,50,.13),0 1px 2px rgba(28,38,50,.08);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1.35;text-align:center}
+.ap svg{width:28px;height:28px;flex:none}
+.ap::after{content:"";position:absolute;left:12px;right:12px;bottom:12px;height:40px;border:1px solid #cfd8de;background:repeating-linear-gradient(180deg,transparent 0 9px,#cfd8de 9px 10px),linear-gradient(90deg,transparent 0 30%,#cfd8de 30% calc(30% + 1px),transparent calc(30% + 1px))}
+.docs--paper .ap:nth-child(1){transform:rotate(-2.5deg)}
+.docs--paper .ap:nth-child(2){transform:rotate(2deg)}
+.dg__cap{text-align:center;font-size:15px;line-height:1.75;color:var(--ink2)}
+.dg__cap b{display:block;font-size:16px;color:var(--ink)}
+.dg__logo{width:196px}
+.db{position:relative;width:150px;height:144px;margin-top:26px;background:linear-gradient(90deg,#0076a5,#0a8fc4 45%,#006f99);border-radius:0 0 75px 75px/0 0 26px 26px;box-shadow:0 18px 28px -10px rgba(0,60,90,.35)}
+.db::before{content:"";position:absolute;left:0;top:-26px;width:150px;height:52px;border-radius:50%;background:linear-gradient(180deg,#3ab6e4,#0b98cf)}
+.db::after{content:"";position:absolute;left:0;top:-8px;width:150px;height:52px;border-radius:50%;border-bottom:4px solid rgba(230,247,252,.9);clip-path:inset(50% 0 0 0)}
+.db span{position:absolute;left:0;right:0;top:46px;text-align:center;color:#fff;font-weight:700;font-size:18px;line-height:1.35}
+.db span small{display:block;font-size:13px;font-weight:500}
+.outs{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:14px 12px;align-items:center}
+.outs .pp{width:76px;height:96px;justify-content:center;gap:6px;padding:8px 4px}
+.outs .pp::after{display:none}
+.outs .pp svg{width:28px;height:28px}
+.outs__lb{font-size:14px;font-weight:700;line-height:1.45}
+.outs__lb small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.outs__lb--w{grid-column:2 / 4}
+.sec--deep{background:linear-gradient(165deg,var(--deep) 0%,var(--deep2) 100%);color:#fff}
+.sec--deep::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:100% 36px,144px 100%;background-position:center 0;-webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 40%,#000 10%,transparent 80%);mask-image:radial-gradient(ellipse 80% 90% at 50% 40%,#000 10%,transparent 80%)}
+.sec--deep .h2,.sec--deep .h2-lead{color:#fff}
+.sec--deep .h2::before{background:#7fd6f5}
+.sec--deep .h2-lead{color:rgba(255,255,255,.9)}
+.otbl{position:relative;max-width:920px;margin:0 auto;width:100%;border-collapse:collapse;background:#fff;color:var(--ink);border-radius:4px;overflow:hidden;box-shadow:0 28px 60px rgba(0,25,45,.32)}
+.otbl th,.otbl td{padding:26px 36px;text-align:left;line-height:1.7;border-bottom:1px solid #e3eaee}
+.otbl thead th{background:#e6f4fa;color:var(--t-s);font-size:14px;font-weight:700;letter-spacing:.06em;padding:14px 36px;border-bottom:1px solid #cfe4ee}
+.otbl tbody th{width:30%;font-size:18px;font-weight:700;color:var(--ink);border-right:1px solid #e3eaee}
+.otbl td{font-size:17px;color:var(--ink2)}
+.otbl tbody tr:last-child th,.otbl tbody tr:last-child td{border-bottom:0}
+.note{max-width:920px;margin:32px auto 0;text-align:center;font-size:15px;color:rgba(255,255,255,.88)}
+.case{max-width:1040px;margin:0 auto;background:#fff;border:1px solid #e3ebf0;border-radius:4px;box-shadow:var(--sh);overflow:hidden}
+.case__top{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;padding:56px 56px 52px;align-items:center}
+.case__logo{width:200px}
+.case__co{margin-top:16px;font-size:15px;font-weight:500;color:var(--mute)}
+.case__t{margin-top:22px;font-size:24px;font-weight:700;line-height:1.7;color:var(--ink)}
+.case__t em{font-style:normal;color:var(--t);font-size:44px;line-height:1.3;letter-spacing:.01em}
+.case__ph img{width:100%;border-radius:2px}
+.case__ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid #e3ebf0}
+.case__ba>div{padding:40px 56px 44px}
+.case__ba>div+div{background:var(--c-ll);border-left:1px solid #e3ebf0}
+.case__lb{display:inline-block;font-size:14px;font-weight:700;line-height:1;letter-spacing:.06em;padding:7px 14px;border-radius:3px;background:#eceeef;color:var(--ink2)}
+.case__ba>div+div .case__lb{background:var(--c-d);color:#fff}
+.dot-l{margin-top:20px;display:grid;gap:12px}
+.dot-l li{position:relative;padding-left:20px;font-size:15px;line-height:1.8;color:var(--ink2)}
+.dot-l li::before{content:"";position:absolute;left:3px;top:.74em;width:7px;height:7px;border-radius:50%;background:#b3b8bc}
+.case__ba>div+div .dot-l li{color:var(--ink)}
+.case__ba>div+div .dot-l li::before{background:var(--c)}
+.sec--pale{background:var(--pale)}
+.sec--pale .d1{left:-110px;top:-80px;transform:rotate(-7deg)}
+.sec--pale .d2{right:-120px;bottom:-130px;transform:rotate(8deg)}
+.price{position:relative;max-width:760px;margin:0 auto}
+.price::before{content:"";position:absolute;inset:10px -10px -12px 12px;background:#fff;border:1px solid var(--pl);border-radius:2px;transform:rotate(1.8deg);box-shadow:0 10px 24px rgba(28,38,50,.06)}
+.price__in{position:relative;background:#fff;border:1px solid var(--pl);border-top:5px solid var(--c);border-radius:2px;box-shadow:0 18px 44px rgba(28,38,50,.1);padding:44px 56px 56px;text-align:center}
+.price__art{width:196px;margin:0 auto 16px}
+.price__t{font-size:26px;font-weight:700;line-height:1.5}
+.price__tags{margin-top:20px;display:flex;justify-content:center;gap:12px}
+.price__tags li{font-size:15px;font-weight:700;line-height:1.6;color:var(--c-d);border:1.5px solid var(--c);border-radius:999px;padding:4px 22px}
+.price__btn{margin-top:36px}
+.end{text-align:center;padding:120px 0 128px}
+.end .deco i{background:linear-gradient(rgba(255,255,255,.035),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);box-shadow:none}
+.end .deco i::before,.end .deco i::after{background:rgba(255,255,255,.1)}
+.end .d1{left:-60px;top:-110px;transform:rotate(-9deg)}
+.end .d2{right:-70px;bottom:-170px;transform:rotate(7deg)}
+.end__t{font-size:var(--h2);font-weight:700;line-height:1.55;letter-spacing:.02em}
+.end__p{margin:24px auto 0;max-width:720px;font-size:17px;color:rgba(255,255,255,.9)}
+.end__btn{margin-top:44px}
+.ft{background:#fff;padding:36px 0;border-top:1px solid var(--line)}
+.ft__in{display:flex;justify-content:center}
+.ft__logo{width:150px}
+.sticky{display:none}
+.art{display:block;width:100%;height:auto;overflow:visible}
+.fx{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.fx.hh-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fx{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:1180px){
+  .h1__a{font-size:46px}.h1__b{font-size:20px}
+  .fv__in{grid-template-columns:minmax(0,1fr) 520px;column-gap:28px;padding:0 32px}
+  .fv__vis{width:520px;height:486px}.cvt{transform:scale(.8667)}
+  .val{grid-template-columns:320px minmax(0,1fr)}
+  .val__art .art{width:240px}
+  .val__tx{padding:44px 44px 48px}
+  .dg{grid-template-columns:minmax(0,1fr) 64px minmax(0,.84fr) 64px minmax(0,1fr)}
+  .dg__arw svg{width:48px}
+  .iss__t{min-height:4.5em}
+  .case__top{grid-template-columns:minmax(0,1fr) 340px;gap:40px}
+}
+@media (max-width:900px){
+  :root{--hd:60px;--h2:24px}
+  body{font-size:16px;line-height:1.9}
+  .hd__in{padding:0 16px}
+  .hd__logo{width:140px}
+  .hd__nav,.hd__btns{display:none}
+  .wrap{padding:0 20px}
+  .h1__a{font-size:32px;line-height:1.4}
+  .h1__b{font-size:17px;margin-top:12px}
+  .lead{margin-top:14px;font-size:15px;line-height:1.9}
+  .cta{margin-top:0;text-align:center}
+  .pill--l{width:100%;max-width:400px;font-size:15px;padding:12px 14px;min-height:60px;gap:8px;line-height:1.5}
+  .fv{height:auto;min-height:0;max-height:none;padding-bottom:44px}
+  .bg::after{background:rgba(255,255,255,.82)}
+  .veil{background:linear-gradient(180deg,rgba(246,247,248,.9) 0%,rgba(246,247,248,.8) 40%,rgba(246,247,248,.5) 70%,rgba(246,247,248,.85) 100%)}
+  .fv__in{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "vis" "cta";padding:32px 16px 0;align-content:start}
+  .fv__vis{width:100%;height:calc(560px * var(--k,.57));margin:22px 0 20px}
+  .cvt{transform:translateX(calc(36px * var(--k,.57))) scale(var(--k,.57))}
+  .sec{padding:80px 0}
+  .h2::before{width:36px;height:3px;margin-bottom:20px}
+  .h2-lead{margin-top:18px;font-size:16px;text-align:justify}
+  .sec__body{margin-top:44px}
+  .deco i{width:190px;height:268px;padding:58px 24px 48px}
+  .deco i::before{left:24px;top:28px;height:7px}
+  .deco i::after{left:24px;top:42px;height:4px}
+  .sec--paper .d1{right:-110px;top:-120px}
+  .sec--paper .d2{display:none}
+  .sec--paper .d3{left:-120px;bottom:-170px}
+  .iss{grid-template-columns:minmax(0,1fr);gap:20px}
+  .iss__art{height:168px}
+  .iss__art .art{height:146px}
+  .iss__tx{padding:24px 22px 28px}
+  .iss__t{font-size:19px;margin-top:12px;min-height:0}
+  .iss__b{font-size:16px;margin-top:12px}
+  .iss__close{margin-top:44px;font-size:18px;text-align:left}
+  .sec--grid{padding-bottom:0}
+  .sec--grid::before{height:520px;background-size:100% 32px,96px 100%}
+  .steps3{grid-template-columns:minmax(0,1fr);gap:48px;max-width:340px}
+  .steps3 li+li::before{left:50%;top:-34px;margin-left:-8px;transform:rotate(135deg)}
+  .steps3__ic{height:176px}
+  .steps3__ic .art{width:214px}
+  .steps3__t{margin-top:14px;font-size:18px}
+  .vals{margin-top:64px;gap:20px}
+  .val{grid-template-columns:minmax(0,1fr)}
+  .val__art{padding:20px;border-right:0;border-bottom:1px solid #e3ebf0}
+  .val__art .art{width:220px}
+  .val__tx{padding:26px 22px 30px}
+  .val__t{font-size:21px;margin-top:12px}
+  .val__b{font-size:16px;margin-top:14px}
+  .chk{margin-top:20px;padding-top:18px}
+  .chk li{font-size:15px}
+  .band{margin-top:80px;padding:56px 0 72px}
+  .dg{grid-template-columns:minmax(0,1fr);max-width:420px}
+  .dg__arw{flex-direction:row;padding:20px 0}
+  .dg__arw svg{width:24px;height:36px;transform:rotate(90deg)}
+  .dg__box{padding:26px 14px 24px}
+  .otbl th,.otbl td{padding:16px 16px;font-size:15px}
+  .otbl thead th{padding:11px 16px;font-size:13px}
+  .otbl tbody th{width:38%;padding:16px 12px 16px 16px;font-size:15px}
+  .note{text-align:left;font-size:15px}
+  .case__top{grid-template-columns:minmax(0,1fr);gap:24px;padding:28px 22px}
+  .case__logo{width:170px}
+  .case__t{font-size:19px;margin-top:16px}
+  .case__t em{font-size:32px}
+  .case__ba{grid-template-columns:minmax(0,1fr)}
+  .case__ba>div{padding:26px 22px 28px}
+  .case__ba>div+div{border-left:0;border-top:1px solid #e3ebf0}
+  .sec--pale .d1{left:-120px;top:-130px}
+  .sec--pale .d2{right:-130px;bottom:-190px}
+  .price::before{inset:8px -6px -8px 8px}
+  .price__in{padding:30px 20px 32px}
+  .price__art{width:160px;margin-bottom:10px}
+  .price__t{font-size:20px}
+  .price__tags li{font-size:14px;padding:3px 16px}
+  .end{padding:72px 0 80px}
+  .end__p{font-size:16px;text-align:justify}
+  .end .d1{left:-130px;top:-170px}
+  .end .d2{right:-140px;bottom:-200px}
+  .sticky{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(140%);transition:transform .35s ease}
+  .sticky.is-on{transform:none}
+  .sticky .pill{width:100%;min-height:54px;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+  .ft{padding:28px 0 96px}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="hd__in">
+    <a class="hd__logo" href="#top"><img src="img/logo.svg" alt="ビズリポ" width="179" height="40"></a>
+    <nav class="hd__nav" aria-label="ページ内">
+      <a href="#value">提供価値</a>
+      <a href="#case">導入事例</a>
+      <a href="#price">費用</a>
+    </nav>
+    <div class="hd__btns">
+      <a class="pill pill--s pill--c" href="https://bizzrepo.com/contact/">お問い合わせ</a>
+      <a class="pill pill--s pill--o" href="https://bizzrepo.com/#form">デモの申込</a>
+    </div>
+  </div>
+</header>
+<main>
+<section class="fv" id="top">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="fv__in">
+    <div class="fv__main">
+      <h1 class="h1"><span class="h1__a"><span class="nb">膨大な</span><wbr><span class="nb">紙・FAXを</span><wbr><span class="nb"><em>Excelに変換</em>。</span></span><span class="h1__b"><span class="nb">商社様における</span><wbr><span class="nb">商品登録・価格更新の</span><wbr><span class="nb">手間を削減します。</span></span></h1>
+      <p class="lead">FAXで届く価格改定表から、紙のカタログ、倉庫にある商品の情報まで。倉庫作業・読み取り・データ化を一括で代行し、業務で使えるデータに整えます。新商品・価格変更の継続的な更新作業を大幅に効率化します。</p>
+    </div>
+    <div class="fv__vis" aria-hidden="true">
+      <div class="cvt">
+        <canvas class="cvt__stack"></canvas>
+        <div class="cvt__top"><canvas class="cvt__raw"></canvas><canvas class="cvt__scan"></canvas><i class="cvt__bar"></i></div>
+        <div class="card"><div class="tb"><div class="th"></div></div></div>
+        <div class="xl"></div>
+        <div class="dl"><span class="dl__ic"><svg viewBox="0 0 74 90"><path d="M4 2h46l20 20v64a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#bcd9e6" stroke-width="2"/><path d="M50 2v18a2 2 0 0 0 2 2h18" fill="#e6f7fc" stroke="#bcd9e6" stroke-width="2"/><rect x="8" y="34" width="50" height="20" rx="3" fill="#007caa"/><text x="33" y="48.5" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">XLSX</text><path d="M12 64h48M12 72h48M12 80h32" stroke="#cfe6ef" stroke-width="3.4" stroke-linecap="round"/></svg></span><span class="dl__t"><b></b><span class="dl__s"><span class="dl__p"><i></i></span><em></em></span></span><span class="dl__ok"><svg viewBox="0 0 24 24"><path d="M6 12.5l3.8 3.8L18 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      </div>
+    </div>
+    <div class="fv__cta cta">
+      <a class="pill pill--l pill--o" href="https://bizzrepo.com/#form"><span><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化について</span><wbr><span class="nb">相談する</span></span></a>
+    </div>
+  </div>
+</section>
+<section class="sec sec--paper" id="issue">
+  <div class="deco" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
+  <div class="wrap">
+    <h2 class="h2 fx"><span class="nb">商品登録や</span><wbr><span class="nb">価格更新に、</span><wbr><span class="nb">毎日追われて</span><wbr><span class="nb">いませんか？</span></h2>
+    <div class="sec__body">
+      <div class="iss">
+        <article class="iss__card fx">
+          <div class="iss__art"><svg class="art art--fax" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><filter id="sh-fax" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1c2632" flood-opacity=".13"/></filter><linearGradient id="gl-fax" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><defs><radialGradient id="fl-fax" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-fax)"/><defs><clipPath id="cp-fax"><rect x="0" y="0" width="240" height="92.5"/></clipPath></defs><g clip-path="url(#cp-fax)"><g class="mv"><rect x="78" y="34" width="58" height="62" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-fax)"/><rect x="84" y="41" width="30" height="6" rx="2" fill="#ed6d1d"/><rect x="84" y="54" width="46" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="84" y="62" width="46" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="84" y="70" width="32" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="84" y="78" width="46" height="2.8" rx="1.4" fill="#d6dfe5"/></g></g><g><polygon points="30,96 42,88 164,88 152,96" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="152,96 164,88 164,136 152,144" fill="#BCD3DE"/><rect x="30" y="96" width="122" height="48" rx="3" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><line x1="74" y1="92.5" x2="146" y2="92.5" stroke="#28363f" stroke-width="3" stroke-linecap="round"/><path d="M34 90c0-6 4-9 9-9h12c5 0 9 3 9 9" fill="none" stroke="#3e505c" stroke-width="7" stroke-linecap="round"/><rect x="31" y="86" width="11" height="8" rx="3" fill="#3e505c"/><rect x="56" y="86" width="11" height="8" rx="3" fill="#3e505c"/><rect x="40" y="106" width="42" height="16" rx="2" fill="#3e505c"/><rect x="45" y="112" width="22" height="3" rx="1.5" fill="#7fe0ff"/><rect x="94" y="106" width="11" height="8" rx="2" fill="#a6def3"/><rect x="110" y="106" width="11" height="8" rx="2" fill="#a6def3"/><rect x="126" y="106" width="11" height="8" rx="2" fill="#a6def3"/><rect x="94" y="118" width="11" height="8" rx="2" fill="#a6def3"/><rect x="110" y="118" width="11" height="8" rx="2" fill="#a6def3"/><rect x="126" y="118" width="11" height="8" rx="2" fill="#a6def3"/><rect x="40" y="130" width="102" height="4" rx="2" fill="#d6dfe5"/><g><polygon points="166,140 176,133 226,133 216,140" fill="#cdeefa"/><polygon points="216,140 226,133 226,140 216,147" fill="#74c6e6"/><rect x="166" y="140" width="50" height="7" rx="2" fill="#a6def3"/><rect x="166" y="140" width="50" height="7" rx="2" fill="url(#gl-fax)"/></g><g><polygon points="170,131 180,124 230,124 220,131" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="220,131 230,124 230,131 220,138" fill="#BCD3DE"/><rect x="170" y="131" width="50" height="7" rx="2" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><g><polygon points="164,122 174,115 224,115 214,122" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="214,122 224,115 224,122 214,129" fill="#BCD3DE"/><rect x="164" y="122" width="50" height="7" rx="2" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><g><polygon points="169,113 179,106 229,106 219,113" fill="#cdeefa"/><polygon points="219,113 229,106 229,113 219,120" fill="#74c6e6"/><rect x="169" y="113" width="50" height="7" rx="2" fill="#a6def3"/><rect x="169" y="113" width="50" height="7" rx="2" fill="url(#gl-fax)"/></g><g><polygon points="165,104 175,97 225,97 215,104" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="215,104 225,97 225,104 215,111" fill="#BCD3DE"/><rect x="165" y="104" width="50" height="7" rx="2" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><g><polygon points="171,95 181,88 231,88 221,95" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="221,95 231,88 231,95 221,102" fill="#BCD3DE"/><rect x="171" y="95" width="50" height="7" rx="2" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><g><polygon points="167,86 177,79 227,79 217,86" fill="#cdeefa"/><polygon points="217,86 227,79 227,86 217,93" fill="#74c6e6"/><rect x="167" y="86" width="50" height="7" rx="2" fill="#a6def3"/><rect x="167" y="86" width="50" height="7" rx="2" fill="url(#gl-fax)"/></g></svg></div>
+          <div class="iss__tx">
+            <span class="tag">課題①</span>
+            <h3 class="iss__t"><span class="nb">紙・FAXで届く</span><wbr><span class="nb">書類が多く、</span><wbr><span class="nb">事務作業が</span><wbr><span class="nb">減らない</span></h3>
+            <p class="iss__b">メーカーから届く商品情報など、紙・FAXで届く情報が多く、Excelや基幹システムへ手入力と、転記後の確認に時間がかかっている。</p>
+          </div>
+        </article>
+        <article class="iss__card fx" data-d="1">
+          <div class="iss__art"><svg class="art art--price-up" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><filter id="sh-price-up" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1c2632" flood-opacity=".13"/></filter><linearGradient id="gl-price-up" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><defs><radialGradient id="fl-price-up" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-price-up)"/><rect x="26" y="34" width="78" height="84" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-price-up)"/><rect x="33" y="42" width="64" height="9" rx="2" fill="#a3aeb6"/><rect x="33" y="60" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="76" y="60" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="33" y="72" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="76" y="72" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="33" y="84" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="76" y="84" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="33" y="96" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="76" y="96" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="48" y="48" width="78" height="84" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-price-up)"/><rect x="55" y="56" width="64" height="9" rx="2" fill="#a6def3"/><rect x="55" y="74" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="98" y="74" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="55" y="86" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="98" y="86" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="55" y="98" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="98" y="98" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="55" y="110" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="98" y="110" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="70" y="62" width="78" height="84" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-price-up)"/><rect x="77" y="70" width="64" height="9" rx="2" fill="#0a8fc4"/><rect x="77" y="88" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="120" y="88" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="77" y="100" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="120" y="100" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="77" y="112" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="120" y="112" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="77" y="124" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="120" y="124" width="21" height="2.8" rx="1.4" fill="#b6ccd8"/><g><path d="M172 30h40a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4h-40l-13-19z" fill="#ed6d1d"/><circle cx="168" cy="49" r="3.2" fill="#fff"/><path d="M185 38l8 10 8-10M193 48v13M186 51h14M186 56h14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="188" cy="116" r="31" fill="#fff" stroke="#cfdde6" stroke-width="1.4"/><g class="mv"><path d="M168.3 108.8A21 21 0 0 1 206.2 105.5" fill="none" stroke="#0a8fc4" stroke-width="6" stroke-linecap="round"/><path d="M207.9 96.4L206.9 106.8L197.5 102.4" fill="none" stroke="#0a8fc4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M207.7 123.2A21 21 0 0 1 169.8 126.5" fill="none" stroke="#0a8fc4" stroke-width="6" stroke-linecap="round"/><path d="M168.1 135.6L169.1 125.2L178.5 129.6" fill="none" stroke="#0a8fc4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+          <div class="iss__tx">
+            <span class="tag">課題②</span>
+            <h3 class="iss__t"><span class="nb">メーカーからの</span><wbr><span class="nb">価格変更が頻繁で、</span><wbr><span class="nb">更新作業が膨大</span></h3>
+            <p class="iss__b">仕入先ごとに資料の形式が異なり、その都度、必要な情報を探して加工。更新のたびに同じ作業が繰り返し発生している。</p>
+          </div>
+        </article>
+      </div>
+      <p class="iss__close fx"><span class="nb">登録・更新を</span><wbr><span class="nb">担当者の手作業で</span><wbr><span class="nb">回し続ける負担を、</span><wbr><span class="u"><span class="nb">データ化の作業代行と</span><wbr><span class="nb">変換ルールの整備で</span></span><wbr><span class="nb">軽減します。</span></p>
+    </div>
+  </div>
+</section>
+<section class="sec sec--grid" id="value">
+  <div class="wrap">
+    <h2 class="h2 fx"><span class="nb">手元の資料を</span><wbr><span class="nb">お渡しいただければ、</span><wbr><span class="nb">業務で使える</span><wbr><span class="nb">商品データに</span><wbr><span class="nb">整えてお戻しします。</span></h2>
+    <p class="h2-lead fx">倉庫にある商品の場合は、作業員が直接お伺いして、作業を代行することも可能です。</p>
+    <div class="sec__body">
+      <ol class="steps3">
+        <li class="fx"><div class="steps3__ic"><svg class="art art--hand" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><filter id="sh-hand" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1c2632" flood-opacity=".13"/></filter><linearGradient id="gl-hand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><defs><radialGradient id="fl-hand" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-hand)"/><g><polygon points="30,134 42,126 110,126 98,134" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="98,134 110,126 110,135 98,143" fill="#BCD3DE"/><rect x="30" y="134" width="68" height="9" rx="2" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><g><polygon points="35,124 47,116 115,116 103,124" fill="#cdeefa"/><polygon points="103,124 115,116 115,125 103,133" fill="#74c6e6"/><rect x="35" y="124" width="68" height="9" rx="2" fill="#a6def3"/><rect x="35" y="124" width="68" height="9" rx="2" fill="url(#gl-hand)"/></g><g><polygon points="28,114 40,106 108,106 96,114" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="96,114 108,106 108,115 96,123" fill="#BCD3DE"/><rect x="28" y="114" width="68" height="9" rx="2" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><g><polygon points="33,104 45,96 113,96 101,104" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="101,104 113,96 113,105 101,113" fill="#BCD3DE"/><rect x="33" y="104" width="68" height="9" rx="2" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><rect x="42" y="99" width="40" height="2.6" rx="1.3" fill="#d6dfe5"/><polygon points="136,84 224,84 228,60 140,60" fill="#cdeefa"/><polygon points="116,98 136,84 224,84 204,98" fill="#5fb6d9"/><g class="mv"><rect x="140" y="44" width="50" height="62" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-hand)"/><rect x="146" y="51" width="38" height="7" rx="2" fill="#ed6d1d"/><rect x="146" y="64" width="38" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="146" y="72" width="38" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="146" y="80" width="26" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="146" y="88" width="38" height="2.8" rx="1.4" fill="#d6dfe5"/></g><polygon points="116,98 136,84 122,70 100,84" fill="#cdeefa"/><rect x="116" y="98" width="88" height="52" fill="#a6def3"/><polygon points="204,98 224,84 224,136 204,150" fill="#74c6e6"/><polygon points="204,98 224,84 236,94 216,108" fill="#cdeefa"/><rect x="146" y="98" width="28" height="18" fill="#cdeefa" opacity=".7"/></svg></div><p class="steps3__t">資料の受け渡し</p></li>
+        <li class="fx" data-d="1"><div class="steps3__ic"><svg class="art art--scan" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><filter id="sh-scan" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1c2632" flood-opacity=".13"/></filter><linearGradient id="gl-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><defs><radialGradient id="fl-scan" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-scan)"/><polygon points="84,90 166,90 156,50 94,50" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><g class="in"><rect x="100" y="38" width="50" height="54" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-scan)"/><rect x="106" y="46" width="38" height="2.8" rx="1.4" fill="#a3aeb6"/><rect x="106" y="54" width="38" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="106" y="62" width="30" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="106" y="70" width="38" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="106" y="78" width="22" height="2.8" rx="1.4" fill="#d6dfe5"/></g><g><polygon points="56,96 66,89 194,89 184,96" fill="#38b3e2"/><polygon points="184,96 194,89 194,137 184,144" fill="#006f99"/><rect x="56" y="96" width="128" height="48" rx="3" fill="#0a8fc4"/><rect x="56" y="96" width="128" height="48" rx="3" fill="url(#gl-scan)"/></g><rect x="68" y="104" width="104" height="3.5" rx="1.75" fill="#bff0ff"/><rect x="76" y="118" width="88" height="4" rx="2" fill="#006f99"/><circle cx="170" cy="134" r="3" fill="#bff0ff"/><defs><clipPath id="cp-scan"><rect x="0" y="121" width="240" height="49"/></clipPath></defs><g clip-path="url(#cp-scan)"><g class="out"><rect x="84" y="121" width="72" height="32" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-scan)"/><rect x="90" y="128" width="18" height="4" rx="2.0" fill="#38b3e2"/><rect x="112" y="128" width="22" height="4" rx="2.0" fill="#38b3e2"/><rect x="90" y="137" width="18" height="4" rx="2.0" fill="#a6def3"/><rect x="112" y="137" width="22" height="4" rx="2.0" fill="#a6def3"/><circle cx="146" cy="134" r="6" fill="#ed6d1d"/><path d="M143.2 134.2l2 2 3.8-4.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div><p class="steps3__t">読み取り・確認・整備</p></li>
+        <li class="fx" data-d="2"><div class="steps3__ic"><svg class="art art--csv" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><filter id="sh-csv" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1c2632" flood-opacity=".13"/></filter><linearGradient id="gl-csv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><defs><radialGradient id="fl-csv" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-csv)"/><polygon points="58,34 66,28 158,28 150,34" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="150,34 158,28 180,50 172,56" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="172,56 180,50 180,144 172,150" fill="#BCD3DE"/><path d="M58 34H150L172 56V150H58Z" fill="#fff" stroke="#cfdde6" stroke-width="1.4"/><path d="M150 34V56H172Z" fill="#ed6d1d"/><rect x="68" y="64" width="94" height="13" rx="2" fill="#0a8fc4"/><rect x="102" y="64" width="1.4" height="13" fill="#fff" opacity=".6"/><rect x="134" y="64" width="1.4" height="13" fill="#fff" opacity=".6"/><rect x="68" y="95" width="94" height="1" fill="#d6dfe5"/><g class="rw r0"><rect x="70" y="87" width="30" height="5" rx="2.5" fill="#7fcbe8"/><rect x="106" y="87" width="26" height="5" rx="2.5" fill="#a6def3"/><rect x="138" y="87" width="20" height="5" rx="2.5" fill="#a6def3"/></g><rect x="68" y="110" width="94" height="1" fill="#d6dfe5"/><g class="rw r1"><rect x="70" y="102" width="30" height="5" rx="2.5" fill="#7fcbe8"/><rect x="106" y="102" width="26" height="5" rx="2.5" fill="#a6def3"/><rect x="138" y="102" width="20" height="5" rx="2.5" fill="#a6def3"/></g><rect x="68" y="125" width="94" height="1" fill="#d6dfe5"/><g class="rw r2"><rect x="70" y="117" width="30" height="5" rx="2.5" fill="#7fcbe8"/><rect x="106" y="117" width="26" height="5" rx="2.5" fill="#a6def3"/><rect x="138" y="117" width="20" height="5" rx="2.5" fill="#a6def3"/></g><rect x="68" y="140" width="94" height="1" fill="#d6dfe5"/><g class="rw r3"><rect x="70" y="132" width="30" height="5" rx="2.5" fill="#7fcbe8"/><rect x="106" y="132" width="26" height="5" rx="2.5" fill="#a6def3"/><rect x="138" y="132" width="20" height="5" rx="2.5" fill="#a6def3"/></g></svg></div><p class="steps3__t">CSV・Excelで納品</p></li>
+      </ol>
+      <div class="vals">
+        <article class="val fx">
+          <div class="val__art"><svg class="art art--extract" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><filter id="sh-extract" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1c2632" flood-opacity=".13"/></filter><linearGradient id="gl-extract" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><defs><radialGradient id="fl-extract" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-extract)"/><rect x="24" y="28" width="94" height="120" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-extract)"/><rect x="32" y="38" width="38" height="30" rx="2" fill="#a6def3"/><rect x="45" y="43" width="12" height="20" rx="3" fill="#fff"/><rect x="48" y="40" width="6" height="4" rx="1" fill="#fff"/><rect x="76" y="42" width="34" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="76" y="50" width="26" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="76" y="58" width="30" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="32" y="86" width="16" height="4" rx="2.0" fill="#a3aeb6"/><rect x="52" y="86" width="56" height="4" rx="2.0" fill="#C4D6E0"/><rect x="32" y="104" width="16" height="4" rx="2.0" fill="#a3aeb6"/><rect x="52" y="104" width="56" height="4" rx="2.0" fill="#C4D6E0"/><rect x="32" y="122" width="16" height="4" rx="2.0" fill="#a3aeb6"/><rect x="52" y="122" width="56" height="4" rx="2.0" fill="#C4D6E0"/><rect class="mv" x="27" y="79" width="86" height="18" rx="3" fill="none" stroke="#ed6d1d" stroke-width="2.8"/><path d="M128 80l10 9-10 9" fill="none" stroke="#0a8fc4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g><polygon points="150,50 158,44 226,44 218,50" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="218,50 226,44 226,130 218,136" fill="#BCD3DE"/><rect x="150" y="50" width="68" height="86" rx="3" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><rect x="150" y="50" width="68" height="13" rx="3" fill="#0a8fc4"/><rect x="157" y="75" width="14" height="4" rx="2.0" fill="#a3aeb6"/><rect x="175" y="74" width="36" height="6" rx="3.0" fill="#38b3e2"/><rect x="157" y="94" width="14" height="4" rx="2.0" fill="#a3aeb6"/><rect x="175" y="93" width="36" height="6" rx="3.0" fill="#38b3e2"/><rect x="157" y="113" width="14" height="4" rx="2.0" fill="#a3aeb6"/><rect x="175" y="112" width="36" height="6" rx="3.0" fill="#38b3e2"/></svg></div>
+          <div class="val__tx">
+            <span class="tag">価値①</span>
+            <h3 class="val__t"><span class="nb">紙・FAXまで</span><wbr><span class="nb">データ化</span></h3>
+            <p class="val__b">紙のカタログやFAX、PDF、商品ラベルなどの画像から、商品名・型番・価格など必要な項目を抽出します。AIによる読み取り・検証に加え、確認が必要な箇所は人が修正し、データとして納品します。</p>
+            <ul class="chk">
+              <li>紙・FAXは、スキャンや撮影した画像から対応</li>
+              <li>大量の紙資料は、スキャン代行の対応も相談可能</li>
+              <li>商品現物の場合は、ラベルや型番などを撮影した画像をもとに対応範囲を確認しますので、まずはご相談ください</li>
+            </ul>
+          </div>
+        </article>
+        <article class="val fx">
+          <div class="val__art"><svg class="art art--unify" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><filter id="sh-unify" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1c2632" flood-opacity=".13"/></filter><linearGradient id="gl-unify" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><defs><radialGradient id="fl-unify" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-unify)"/><g transform="rotate(-9 52 90)"><rect x="22" y="50" width="60" height="80" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-unify)"/><rect x="28" y="57" width="48" height="8" rx="2" fill="#a3aeb6"/><rect x="28" y="72" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="45" y="72" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="62" y="72" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="28" y="85" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="45" y="85" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="62" y="85" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="28" y="98" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="45" y="98" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="62" y="98" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="28" y="111" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="45" y="111" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/><rect x="62" y="111" width="14" height="9" rx="1.5" fill="none" stroke="#b6ccd8" stroke-width="1.4"/></g><g transform="rotate(5 66 84)"><rect x="36" y="44" width="60" height="80" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-unify)"/><rect x="42" y="51" width="48" height="8" rx="2" fill="#b9c6ce"/><rect x="42" y="68" width="20" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="66" y="68" width="24" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="42" y="79" width="20" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="66" y="79" width="24" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="42" y="90" width="20" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="66" y="90" width="24" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="42" y="101" width="20" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="66" y="101" width="24" height="2.8" rx="1.4" fill="#d6dfe5"/></g><g transform="rotate(-2 60 98)"><rect x="30" y="58" width="60" height="80" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-unify)"/><rect x="36" y="65" width="30" height="8" rx="2" fill="#a6def3"/><rect x="36" y="82" width="48" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="36" y="93" width="48" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="36" y="104" width="48" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="36" y="115" width="48" height="2.8" rx="1.4" fill="#d6dfe5"/></g><path d="M110 98h22M125 90l8 8-8 8" fill="none" stroke="#ed6d1d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g><polygon points="146,38 154,32 226,32 218,38" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="218,38 226,32 226,136 218,142" fill="#BCD3DE"/><rect x="146" y="38" width="72" height="104" rx="3" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><rect x="146" y="38" width="72" height="13" rx="3" fill="#0a8fc4"/><g class="rw r0"><rect x="156" y="60" width="20" height="6" rx="3.0" fill="#38b3e2"/><rect x="182" y="60" width="24" height="6" rx="3.0" fill="#a6def3"/></g><g class="rw r1"><rect x="156" y="78" width="20" height="6" rx="3.0" fill="#38b3e2"/><rect x="182" y="78" width="24" height="6" rx="3.0" fill="#a6def3"/></g><g class="rw r2"><rect x="156" y="96" width="20" height="6" rx="3.0" fill="#38b3e2"/><rect x="182" y="96" width="24" height="6" rx="3.0" fill="#a6def3"/></g><g class="rw r3"><rect x="156" y="114" width="20" height="6" rx="3.0" fill="#38b3e2"/><rect x="182" y="114" width="24" height="6" rx="3.0" fill="#a6def3"/></g></svg></div>
+          <div class="val__tx">
+            <span class="tag">価値②</span>
+            <h3 class="val__t"><span class="nb">仕入先ごとに</span><wbr><span class="nb">異なる形式を</span><wbr><span class="nb">共通のルールで</span><wbr><span class="nb">一括変換</span></h3>
+            <p class="val__b">メーカーごとに異なる項目名や並び順、全角・半角などの表記を、利用する形式に合わせて統一。CSV・Excelで受け取り、その後の登録・更新に活用できます。</p>
+            <ul class="chk">
+              <li>商品名・型番・価格など、必要な項目を整理</li>
+              <li>表記やデータ形式を統一</li>
+              <li>社内で利用する項目・並び順に合わせて納品</li>
+            </ul>
+          </div>
+        </article>
+        <article class="val fx">
+          <div class="val__art"><svg class="art art--monthly" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><filter id="sh-monthly" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1c2632" flood-opacity=".13"/></filter><linearGradient id="gl-monthly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><defs><radialGradient id="fl-monthly" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-monthly)"/><g><polygon points="24,140 36,132 102,132 90,140" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="90,140 102,132 102,139 90,147" fill="#BCD3DE"/><rect x="24" y="140" width="66" height="7" rx="2" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><g><polygon points="27,131 39,123 105,123 93,131" fill="#cdeefa"/><polygon points="93,131 105,123 105,130 93,138" fill="#74c6e6"/><rect x="27" y="131" width="66" height="7" rx="2" fill="#a6def3"/><rect x="27" y="131" width="66" height="7" rx="2" fill="url(#gl-monthly)"/></g><g><polygon points="22,122 34,114 100,114 88,122" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="88,122 100,114 100,121 88,129" fill="#BCD3DE"/><rect x="22" y="122" width="66" height="7" rx="2" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><g><polygon points="26,113 38,105 104,105 92,113" fill="#cdeefa"/><polygon points="92,113 104,105 104,112 92,120" fill="#74c6e6"/><rect x="26" y="113" width="66" height="7" rx="2" fill="#a6def3"/><rect x="26" y="113" width="66" height="7" rx="2" fill="url(#gl-monthly)"/></g><g><polygon points="23,104 35,96 101,96 89,104" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="89,104 101,96 101,103 89,111" fill="#BCD3DE"/><rect x="23" y="104" width="66" height="7" rx="2" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><g><polygon points="27,95 39,87 105,87 93,95" fill="#cdeefa"/><polygon points="93,95 105,87 105,94 93,102" fill="#74c6e6"/><rect x="27" y="95" width="66" height="7" rx="2" fill="#a6def3"/><rect x="27" y="95" width="66" height="7" rx="2" fill="url(#gl-monthly)"/></g><g><polygon points="24,86 36,78 102,78 90,86" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="90,86 102,78 102,85 90,93" fill="#BCD3DE"/><rect x="24" y="86" width="66" height="7" rx="2" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><g><polygon points="126,56 136,49 224,49 214,56" fill="#EEF6FA" stroke="#cfdde6" stroke-width="1.2"/><polygon points="214,56 224,49 224,135 214,142" fill="#BCD3DE"/><rect x="126" y="56" width="88" height="86" rx="3" fill="#FFFFFF" stroke="#cfdde6" stroke-width="1.2"/></g><rect x="130" y="60" width="80" height="78" rx="2" fill="#fff"/><rect x="134" y="64" width="72" height="13" rx="2" fill="#0a8fc4"/><rect x="136" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="170" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="187" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="136" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="170" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="187" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="136" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="116" width="13" height="11" rx="2" fill="#ed6d1d"/><rect x="170" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="187" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><g class="pg"><rect x="130" y="60" width="80" height="78" rx="2" fill="#fff"/><rect x="134" y="64" width="72" height="13" rx="2" fill="#0a8fc4"/><rect x="136" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="170" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="187" y="84" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="136" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="170" y="100" width="13" height="11" rx="2" fill="#ed6d1d"/><rect x="187" y="100" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="136" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="153" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="170" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/><rect x="187" y="116" width="13" height="11" rx="2" fill="#E3EEF3"/></g><rect x="146" y="50" width="5" height="14" rx="2.5" fill="#3e505c"/><rect x="168" y="50" width="5" height="14" rx="2.5" fill="#3e505c"/><rect x="190" y="50" width="5" height="14" rx="2.5" fill="#3e505c"/></svg></div>
+          <div class="val__tx">
+            <span class="tag">価値③</span>
+            <h3 class="val__t"><span class="nb">初回の一括整理から、</span><wbr><span class="nb">毎月の更新まで</span><wbr><span class="nb">依頼可能</span></h3>
+            <p class="val__b">蓄積した商品情報をまとめて整理した後も、新商品や価格変更分のデータ化を継続して依頼できます。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="dg fx" role="img" aria-label="仕入先企業の元データ（CSV・XLS・紙のカタログ・FAX）を、貴社のビズリポの商品データベースに自動変換し、自社・得意先企業の配信先システムへ自動変換する流れ">
+        <div class="dg__col">
+          <p class="dg__hd">仕入先企業</p>
+          <div class="dg__box">
+            <div class="docs">
+              <div class="pp"><span>A社<br>製品データ</span><span class="pp__f">CSV</span></div>
+              <div class="pp"><span>B社<br>製品データ</span><span class="pp__f">CSV</span></div>
+              <div class="pp"><span>C社<br>製品データ</span><span class="pp__f">XLS</span></div>
+            </div>
+            <div class="docs docs--paper">
+              <div class="ap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M2.5 5.5c3.2-1.4 6.2-1.4 9.5.6 3.3-2 6.3-2 9.5-.6v14c-3.2-1.4-6.2-1.4-9.5.6-3.3-2-6.3-2-9.5-.6z" fill="#fff" stroke="#4b5862"/><path d="M12 6.1v14M5.5 9.6h3.5M5.5 12.8h3.5M15 9.6h3.5" stroke="#4b5862"/><rect x="14.6" y="12" width="4" height="3.8" rx=".6" fill="#ed6d1d"/></svg><span>紙の<br>カタログ</span></div>
+              <div class="ap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M7 10V3.5h10V10" fill="#fff" stroke="#4b5862"/><rect x="3" y="10" width="18" height="10.5" rx="2" fill="#fff" stroke="#4b5862"/><path d="M9.5 6.5h5M6.5 15.2h6" stroke="#4b5862"/><circle cx="17" cy="15.2" r="1.8" fill="#ed6d1d"/></svg><span>FAX</span></div>
+            </div>
+            <p class="dg__cap"><b>【 元データ 】</b><span class="nb">多種多様なフォーマットや</span><wbr><span class="nb">項目、値定義の商品データ</span></p>
+          </div>
+        </div>
+        <div class="dg__arw"><svg viewBox="0 0 64 24"><path d="M0 8h48V0l16 12-16 12v-8H0z" fill="#8a9298"/></svg><span>自動変換</span></div>
+        <div class="dg__col dg__col--mid">
+          <p class="dg__hd">貴社（商社・卸企業）</p>
+          <div class="dg__box">
+            <img class="dg__logo" src="img/logo.svg" alt="ビズリポ" width="179" height="40">
+            <div class="db"><span>商品<small>データベース</small></span></div>
+          </div>
+        </div>
+        <div class="dg__arw"><svg viewBox="0 0 64 24"><path d="M0 8h48V0l16 12-16 12v-8H0z" fill="#8a9298"/></svg><span>自動変換</span></div>
+        <div class="dg__col">
+          <p class="dg__hd">自社・得意先企業</p>
+          <div class="dg__box">
+            <div class="outs">
+              <div class="pp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M6.8 7.5h13.4l-2.1 7H8.4z" fill="#a6def3"/><path d="M2.5 4h3l2.4 10.5h10.2l2.3-7H6.6" stroke="#007caa"/><circle cx="9.6" cy="19" r="1.8" fill="#007caa" stroke="none"/><circle cx="16.8" cy="19" r="1.8" fill="#007caa" stroke="none"/></svg><span>自社EC</span></div>
+              <div class="pp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><rect x="4.5" y="3" width="15" height="6.2" rx="1.5" fill="#fff" stroke="#007caa"/><rect x="4.5" y="11" width="15" height="6.2" rx="1.5" fill="#fff" stroke="#007caa"/><circle cx="8" cy="6.1" r="1.2" fill="#38b3e2" stroke="none"/><circle cx="8" cy="14.1" r="1.2" fill="#38b3e2" stroke="none"/><path d="M11.5 6.1h5M11.5 14.1h5M12 17.2v3M7.5 21h9" stroke="#007caa"/></svg><span>基幹<br>システム</span></div>
+              <span></span>
+              <div class="pp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M6.8 7.5h13.4l-2.1 7H8.4z" fill="#a6def3"/><path d="M2.5 4h3l2.4 10.5h10.2l2.3-7H6.6" stroke="#007caa"/><circle cx="9.6" cy="19" r="1.8" fill="#007caa" stroke="none"/><circle cx="16.8" cy="19" r="1.8" fill="#007caa" stroke="none"/></svg><span>ショップ</span></div>
+              <div class="pp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M6.8 7.5h13.4l-2.1 7H8.4z" fill="#a6def3"/><path d="M2.5 4h3l2.4 10.5h10.2l2.3-7H6.6" stroke="#007caa"/><circle cx="9.6" cy="19" r="1.8" fill="#007caa" stroke="none"/><circle cx="16.8" cy="19" r="1.8" fill="#007caa" stroke="none"/></svg><span>ショップ</span></div>
+              <p class="outs__lb">他社ECマスタ<small>例：楽天、<br>Amazonなど</small></p>
+              <div class="pp"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><rect x="4" y="2.5" width="16" height="19" rx="2" fill="#fff" stroke="#007caa"/><rect x="7" y="6" width="3.2" height="3.2" rx=".7" fill="#38b3e2" stroke="none"/><rect x="7" y="10.6" width="3.2" height="3.2" rx=".7" fill="#38b3e2" stroke="none"/><rect x="7" y="15.2" width="3.2" height="3.2" rx=".7" fill="#38b3e2" stroke="none"/><path d="M12.5 7.6h4.5M12.5 12.2h4.5M12.5 16.8h4.5" stroke="#007caa"/></svg><span>購買<br>システム<br>カタログ</span></div>
+              <p class="outs__lb outs__lb--w">パンチアウト連携</p>
+            </div>
+            <p class="dg__cap"><b>【 配信先システム 】</b><span class="nb">多種多様な接続方法や</span><wbr><span class="nb">取込み仕様の商品データ</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec sec--deep" id="output">
+  <div class="wrap">
+    <h2 class="h2 fx"><span class="nb">データ化した後の、</span><wbr><span class="nb">登録・配信用データづくりも</span><wbr><span class="nb">効率化できます。</span></h2>
+    <p class="h2-lead fx">整えた商品データは、ビズリポとの組み合わせにより、利用先ごとの形式に変換して出力できます。基幹システム用のデータ作成や、販売先ごとの価格設定、複数EC向けの加工などにも対応します。</p>
+    <div class="sec__body fx">
+      <table class="otbl">
+        <thead><tr><th scope="col">利用先</th><th scope="col">効率化できる作業</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="nb">基幹</span><wbr><span class="nb">システム</span></th><td>取込仕様に合わせた項目・形式への変換</td></tr>
+          <tr><th scope="row"><span class="nb">卸先・</span><wbr><span class="nb">販売先</span></th><td>仕切率などの条件に応じた販売価格の計算・出力</td></tr>
+          <tr><th scope="row"><span class="nb">自社EC・</span><wbr><span class="nb">ECモール</span></th><td>掲載先に合わせた商品名・カテゴリーなどの加工</td></tr>
+        </tbody>
+      </table>
+      <p class="note">CSV・Excelでの納品から出力の自動化まで、ご希望に応じて対応範囲をご提案します。</p>
+    </div>
+  </div>
+</section>
+<section class="sec" id="case">
+  <div class="wrap">
+    <h2 class="h2 fx"><span class="nb">大量の商品情報を</span><wbr><span class="nb">扱う企業の、</span><wbr><span class="nb">登録・更新業務を</span><wbr><span class="nb">支援しています。</span></h2>
+    <div class="sec__body">
+      <article class="case fx">
+        <div class="case__top">
+          <div>
+            <img class="case__logo" src="img/rhd_logo.png" alt="RIKAKEN HD" width="1122" height="170">
+            <p class="case__co">リカケンホールディングス株式会社<span class="nb">〈公開事例〉</span></p>
+            <h3 class="case__t"><span class="nb">商品掲載・更新の</span><wbr><span class="nb">作業時間を</span><wbr><span class="nb"><em>99％削減</em>。</span><br><span class="nb">月1,696時間から</span><wbr><span class="nb"><em>月15時間</em>へ。</span></h3>
+          </div>
+          <div class="case__ph"><img src="img/example01_n.jpg" alt="リカケンホールディングス株式会社の社屋" width="484" height="340"></div>
+        </div>
+        <div class="case__ba">
+          <div>
+            <span class="case__lb">導入前</span>
+            <ul class="dot-l">
+              <li>仕入先の商品データに不備が多く、目視確認や変換エラーの調査に工数がかかっていた</li>
+              <li>商品掲載・更新には、担当者が作業に専念しても1～2週間を要していた</li>
+            </ul>
+          </div>
+          <div>
+            <span class="case__lb">導入後</span>
+            <ul class="dot-l">
+              <li>仕入先のCSV・Excelを商品マスタに自動変換して登録</li>
+              <li>新商品・価格改定のデータを週次で自動出力</li>
+              <li>データ受領からECの商品掲載・更新までの作業時間を、月1,696時間から月15時間へ削減</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="sec sec--pale" id="price">
+  <div class="deco" aria-hidden="true"><i class="d1"></i><i class="d2"></i></div>
+  <div class="wrap">
+    <h2 class="h2 fx"><span class="nb">必要な資料・作業量に</span><wbr><span class="nb">合わせて、</span><wbr><span class="nb">データ化の費用を</span><wbr><span class="nb">ご案内します。</span></h2>
+    <p class="h2-lead fx">まとめてデータ化したい場合、毎月発生する新商品・価格変更場合のいずれも対応可能です。紙・FAXの情報、必要な作業、納品形式を確認した上でお見積もりします。</p>
+    <div class="sec__body">
+      <div class="price fx">
+        <div class="price__in">
+          <div class="price__art"><svg class="art art--estimate" viewBox="0 0 240 170" aria-hidden="true" focusable="false"><defs><filter id="sh-estimate" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1c2632" flood-opacity=".13"/></filter><linearGradient id="gl-estimate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><defs><radialGradient id="fl-estimate" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#005f86" stop-opacity=".16"/><stop offset="1" stop-color="#005f86" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="152" rx="96" ry="13" fill="url(#fl-estimate)"/><rect x="44" y="24" width="88" height="124" rx="1.5" fill="#fff" stroke="#dbe3e8" stroke-width=".9" filter="url(#sh-estimate)"/><rect x="52" y="34" width="46" height="8" rx="2" fill="#0a8fc4"/><rect x="52" y="54" width="40" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="100" y="54" width="24" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="52" y="66" width="40" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="100" y="66" width="24" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="52" y="78" width="40" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="100" y="78" width="24" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="52" y="90" width="40" height="2.8" rx="1.4" fill="#d6dfe5"/><rect x="100" y="90" width="24" height="2.8" rx="1.4" fill="#b6ccd8"/><rect x="52" y="104" width="72" height="1.6" fill="#a3aeb6"/><rect x="52" y="112" width="30" height="5" rx="2.5" fill="#38b3e2"/><rect x="94" y="112" width="30" height="5" rx="2.5" fill="#38b3e2"/><path class="ck" d="M58 132l7 7 13-14" fill="none" stroke="#ed6d1d" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" pathLength="30" stroke-dasharray="30"/><g><polygon points="142,72 150,66 208,66 200,72" fill="#5b6e7b"/><polygon points="200,72 208,66 208,142 200,148" fill="#28363f"/><rect x="142" y="72" width="58" height="76" rx="4" fill="#3e505c"/><rect x="142" y="72" width="58" height="76" rx="4" fill="url(#gl-estimate)"/></g><rect x="149" y="80" width="44" height="15" rx="2" fill="#bff0ff"/><rect x="149" y="101" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="164" y="101" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="179" y="101" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="149" y="115" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="164" y="115" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="179" y="115" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="149" y="129" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="164" y="129" width="12" height="10" rx="2" fill="#E3EEF3"/><rect x="179" y="129" width="12" height="10" rx="2" fill="#38b3e2"/></svg></div>
+          <h3 class="price__t"><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化・</span><wbr><span class="nb">ファイル納品</span></h3>
+          <ul class="price__tags"><li>一括依頼</li><li>継続依頼</li></ul>
+          <div class="price__btn"><a class="pill pill--l pill--o" href="https://bizzrepo.com/#form"><span><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化について</span><wbr><span class="nb">相談する</span></span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec sec--deep end" id="contact">
+  <div class="deco" aria-hidden="true"><i class="d1"></i><i class="d2"></i></div>
+  <div class="wrap">
+    <h2 class="end__t fx"><span class="nb">紙・FAXの商品情報、</span><wbr><span class="nb">どこまで任せられるか</span><wbr><span class="nb">相談しませんか？</span></h2>
+    <p class="end__p fx">手元の資料と現在の作業内容をもとに、データ化できる範囲・納品形式・費用をご案内します。</p>
+    <div class="end__btn fx"><a class="pill pill--l pill--o" href="https://bizzrepo.com/#form"><span><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化・費用を</span><wbr><span class="nb">相談する</span></span></a></div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap ft__in"><img class="ft__logo" src="img/logo.svg" alt="ビズリポ" width="179" height="40" loading="lazy"></div></footer>
+<div class="sticky" id="sticky"><a class="pill pill--o" href="https://bizzrepo.com/#form"><span><span class="nb">アナログ情報の</span><wbr><span class="nb">データ化について</span><wbr><span class="nb">相談する</span></span></a></div>
+<script>
+window.FV_A_DATA={"main":{"faxline":"2026/11/28 14:32　FROM：葵ラボサプライ 営業部　FAX 03-0000-1234　P.1/1","to":"株式会社 千早理器 御中","to2":"購買部 ご担当者様","date":"2026年11月28日","from":"葵ラボサプライ株式会社","from2":"営業部　TEL 03-0000-1233","seal":"葵ラボ印","title":"価格改定のお知らせ","body":["拝啓　時下ますますご清栄のこととお慶び申し上げます。","さて、原材料価格の高騰により、下記商品の価格を","2027年1月1日受注分より改定させていただきます。","何卒ご理解を賜りますようお願い申し上げます。"],"keigu":"敬具","head":["品番","商品名","規格","旧価格","新価格"],"rows":[["ＢＫ－１００","ビーカー","１００ｍｌ","¥480","¥520"],["ＦＬ－３００","三角フラスコ","300ml","1,150\u5186","1,240\u5186"],["MS-050","メスシリンダー","５０ｍＬ","¥1,800","¥1,960"],["ＮＧ－Ｍ","ニトリル手袋","Ｍ／１００枚","¥1,200","¥1,320"],["ＮＧ－Ｌ","〃","Ｌ／１００枚","¥1,200","¥1,320"],["ＳＧ－０２","保護メガネ","一眼型","¥980","¥1,050"]],"notes":["※価格はすべて税抜です。","※ご不明な点は営業担当までお問い合わせください。"],"ijo":"以上"},"card":{"head":["品番","商品名","規格","価格"],"take":[0,1,2,4],"_take":"紙の列（0=品番 1=商品名 2=規格 4=新価格）を表の4列に入れる"},"clean":[["BK-100","ビーカー","100mL","520"],["FL-300","三角フラスコ","300mL","1240"],["MS-050","メスシリンダー","50mL","1960"],["NG-M","ニトリル手袋","M/100枚","1320"],["NG-L","ニトリル手袋","L/100枚","1320"],["SG-02","保護メガネ","一眼型","1050"]],"_clean":"データ整備の中身：全角英数→半角／ml・ｍＬ→mL にそろえる／〃を上の行の商品名で補う／¥・\u5186・カンマを外して数値に","excel":{"file":"商品マスタ_2026-12.xlsx","head":["品番","商品名","規格","新価格","適用日","仕入先"],"extra":["2027/01/01","葵ラボサプライ"],"menu":["ホーム","挿入","数式","データ","表示"],"tabs":["価格改定","商品マスタ"],"done":"ダウンロード完了","doing":"ダウンロード中"},"bg":{"companies":["葵ラボサプライ株式会社","株式会社 千早理器","北斗ツール販売株式会社","株式会社 若葉セーフティ","東雲ねじ工業株式会社","株式会社 青嵐商事","有限会社 白樺計器","株式会社 霧島機工"],"persons":["購買部 ご担当者様","資材課 ご担当者様","仕入課 ご担当者様","営業部 御中"],"dates":["2026年11月20日","2026年11月24日","2026年11月26日","2026年11月27日","2026年11月28日","2026年12月1日"],"products":{"lab":[["BK-100","ビーカー","100mL","個",520],["BK-300","ビーカー","300mL","個",780],["FL-300","三角フラスコ","300mL","個",1240],["MS-050","メスシリンダー","50mL","本",1960],["SB-500","洗浄瓶","500mL","本",430],["PD-90","シャーレ","φ90mm/10枚","袋",860],["TT-16","試験管","φ16×150mm/50本","箱",2980],["RT-75","ロート","φ75mm","個",640],["PH-114","pH試験紙","1〜14","冊",1150],["SP-2","スポイト","2mL/100本","袋",1380]],"tool":[["HX-6","六角棒レンチ","6mm","本",380],["DV-2","ドライバー","＋2×100mm","本",690],["SN-1317","両口スパナ","13×17mm","本",1120],["PL-150","ペンチ","150mm","本",1580],["MT-55","コンベックス","5.5m","個",1290],["CT-18","カッターナイフ","18mm刃","本",420],["WR-250","モンキーレンチ","250mm","本",2860]],"safe":[["NG-M","ニトリル手袋","M/100枚","箱",1320],["NG-L","ニトリル手袋","L/100枚","箱",1320],["SG-02","保護メガネ","一眼型","個",1050],["MK-DS2","防じんマスク","DS2/20枚","箱",2480],["HM-W","保護帽","白","個",3200],["EP-10","耳栓","コード付/10組","袋",980],["AP-L","作業用エプロン","L","枚",1650]],"screw":[["HB-0620","六角ボルト","M6×20 SUS","本",18],["HN-06","六角ナット","M6 SUS","個",6],["PW-06","平座金","M6 SUS","枚",4],["PS-0410","なべ小ねじ","M4×10","本",5],["TS-0412","タッピンねじ","4×12","本",3],["AB-0816","アンカーボルト","M8×160","本",96],["EB-0830","アイボルト","M8×30","本",210]]},"sections":{"lab":"■ ガラス器具・計量","tool":"■ ハンドツール","safe":"■ 保護具・衛生用品","screw":"■ ボルト・ナット"},"catalog":{"title":"総合カタログ 2027","sub":"理化学・工具・安全用品・締結部品","note":"※表示価格は税抜です。"},"sofu":{"title":"FAX送付状","checks":["至急","ご確認ください","ご返信ください","ご参考まで"],"msgs":["いつも大変お世話になっております。","ご依頼いただきました見積書を送付いたします。","新商品のカタログも併せてお送りします。","ご査収のほど、よろしくお願い申し上げます。","ご不明な点がございましたらご連絡ください。"]},"chumon":{"title":"注文書","lead":"下記のとおり注文いたします。","foot":"納期：2026年12月10日　納品先：本社 第2倉庫"},"kakaku":{"title":"2027年度 価格表"}}};
+(function(){
+const P={};
+function rng(seed){let a=(Math.imul(seed|0,2654435761)^0x9e3779b9)>>>0;return function(){a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+P.rng=rng;
+const SANS='"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif';
+const SERIF='"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif';
+const RED='rgba(204,50,42,.72)';
+let INK='#202328',SUB='#555a61',LINE='rgba(32,35,40,.55)',FILL='rgba(32,35,40,.06)';
+const TONES=['#ffffff','#fefefe','#fdfdfc','#fcfcfb','#fefefd','#fcfdfd'];
+P.LABELS='宛先発信元送信日枚数（本紙含む）通信欄御中No.品番品名・規格数量単価金額合計税抜記担当購買部入数単位p.TELFAX';
+let D=null;P.setData=d=>{D=d};
+function T(c,s,x,y,size,o){o=o||{};c.font=`${o.w||400} ${size}px ${o.serif?SERIF:SANS}`;c.fillStyle=o.color||INK;c.textAlign=o.align||'left';c.textBaseline='alphabetic';if(o.max)c.fillText(s,x,y,o.max);else c.fillText(s,x,y)}
+function M(c,s,size,o){o=o||{};c.font=`${o.w||400} ${size}px ${o.serif?SERIF:SANS}`;return c.measureText(s).width}
+function ln(c,x0,y0,x1,y1,lw,col){c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.strokeStyle=col||LINE;c.lineWidth=lw||.6;c.stroke()}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const yen=n=>'¥'+n.toLocaleString('ja-JP');
+function seal(c,x,y,sz,chars){c.save();c.strokeStyle=RED;c.lineWidth=sz*.07;c.strokeRect(x,y,sz,sz);const ch=[...chars].slice(0,4),pos=[[.72,.43],[.72,.86],[.28,.43],[.28,.86]];ch.forEach((k,i)=>T(c,k,x+sz*pos[i][0],y+sz*pos[i][1],sz*.36,{serif:true,w:700,align:'center',color:RED}));c.restore()}
+function faxline(c,s,Wd){T(c,s,14,12.5,5.6,{color:SUB,max:Wd-28});ln(c,14,16,Wd-14,16,.35)}
+function table(c,o){
+  const X=o.x,x0=X[0],x1=X[X.length-1],n=o.rows.length,yb=o.y+o.hh+n*o.rh,al=o.align||[],pad=o.pad||3;
+  c.fillStyle=FILL;c.fillRect(x0,o.y,x1-x0,o.hh);
+  c.beginPath();c.moveTo(x0,o.y);c.lineTo(x1,o.y);for(let i=0;i<=n;i++){const y=o.y+o.hh+i*o.rh;c.moveTo(x0,y);c.lineTo(x1,y)}
+  for(const x of X){c.moveTo(x,o.y);c.lineTo(x,yb)}c.strokeStyle=LINE;c.lineWidth=o.lw||.6;c.stroke();
+  o.head.forEach((h,j)=>T(c,h,(X[j]+X[j+1])/2,o.y+o.hh/2+o.hs*.36,o.hs,{w:700,align:'center',max:X[j+1]-X[j]-2}));
+  const meta=[];
+  o.rows.forEach((row,i)=>{const top=o.y+o.hh+i*o.rh,base=top+o.rh/2+o.s*.37,cells=[];
+    row.forEach((s,j)=>{s=String(s);const a=al[j]||'left',mx=X[j+1]-X[j]-pad*2,w=Math.min(mx,M(c,s,o.s,{w:o.w}));
+      const x=a==='right'?X[j+1]-pad:a==='center'?(X[j]+X[j+1])/2:X[j]+pad;T(c,s,x,base,o.s,{align:a,max:mx,w:o.w});
+      cells.push({x:a==='right'?x-w:a==='center'?x-w/2:x,w,base,text:s})});
+    meta.push({top,base,cells})});
+  return {rows:meta,top:o.y,dataTop:o.y+o.hh,bottom:yb,rh:o.rh,left:x0,right:x1};
+}
+function picto(c,cat,cx,cy,k){c.save();c.translate(cx,cy);c.scale(k,k);c.strokeStyle='#8b9198';c.fillStyle='rgba(120,128,136,.12)';c.lineWidth=1.3;c.lineJoin='round';c.lineCap='round';c.beginPath();
+  if(cat==='lab'){c.moveTo(-12,-15);c.lineTo(-10,-13);c.lineTo(-10,11);c.quadraticCurveTo(-10,15,-6,15);c.lineTo(6,15);c.quadraticCurveTo(10,15,10,11);c.lineTo(10,-15);c.stroke();c.fillRect(-10,0,20,15);c.beginPath();for(let i=0;i<3;i++){c.moveTo(4,-8+i*6);c.lineTo(10,-8+i*6)}c.stroke()}
+  else if(cat==='tool'){c.lineWidth=4.2;c.moveTo(-13,13);c.lineTo(4,-4);c.stroke();c.lineWidth=1.3;c.beginPath();c.arc(8,-8,7.5,Math.PI*1.05,Math.PI*2.95);c.stroke()}
+  else if(cat==='safe'){c.ellipse(-8,0,8,6,0,0,7);c.moveTo(16,0);c.ellipse(8,0,8,6,0,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(-16,-1);c.lineTo(-20,-4);c.moveTo(16,-1);c.lineTo(20,-4);c.stroke()}
+  else{c.rect(-9,-16,18,7);c.fill();c.stroke();c.beginPath();c.rect(-4.5,-9,9,24);c.stroke();c.beginPath();for(let y=-6;y<14;y+=3.4){c.moveTo(-4.5,y+2);c.lineTo(4.5,y)}c.stroke()}
+  c.restore()}
+function prods(r,n,cat){const P0=D.bg.products,cs=cat?[cat]:Object.keys(P0);const c0=cat||pick(r,cs),a=P0[c0].slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const out=[];for(let i=0;i<n;i++)out.push(a[i%a.length]);return {cat:c0,list:out}}
+const KIND={
+  kaitei(c,d,Wd,Hd,r){
+    if(!d){const B=D.bg,p=prods(r,6),from=pick(r,B.companies);d=Object.assign({},D.main,{faxline:`2026/11/${20+Math.floor(r()*9)} ${9+Math.floor(r()*8)}:${String(Math.floor(r()*60)).padStart(2,'0')}　FROM：${from.replace(/株式会社|有限会社/,'').trim()}　P.1/1`,to:pick(r,B.companies.filter(x=>x!==from))+' 御中',to2:pick(r,B.persons),date:pick(r,B.dates),from,seal:from.replace(/株式会社|有限会社|\s/g,'').slice(0,3)+'印',
+      rows:p.list.map(x=>[x[0],x[1],x[2],yen(Math.round(x[4]/1.08/10)*10||x[4]),yen(x[4])])})}
+    faxline(c,d.faxline,Wd);
+    T(c,d.to,16,40,10.2,{w:700,max:150});ln(c,16,44.5,156,44.5,.6);T(c,d.to2,16,56,7.4);
+    T(c,d.date,Wd-16,36,7.2,{align:'right'});T(c,d.from,Wd-16,50,8,{w:700,align:'right'});T(c,d.from2,Wd-16,61,6.2,{align:'right',color:SUB});
+    seal(c,Wd-34,40,18,d.seal);
+    T(c,d.title,Wd/2,92,15.5,{serif:true,w:700,align:'center'});ln(c,Wd/2-66,98,Wd/2+66,98,.7);
+    let y=116;d.body.forEach(s=>{T(c,s,18,y,7.3,{max:Wd-36});y+=11.4});T(c,d.keigu,Wd-18,y,7.3,{align:'right'});y+=15;
+    T(c,'記',Wd/2,y,8.2,{align:'center'});y+=8;
+    const tb=table(c,{x:[14,70,144,200,243,286],y,hh:15,rh:19,head:d.head,rows:d.rows,s:9.2,hs:7.6,w:500,align:['left','left','left','right','right']});
+    y=tb.bottom+14;d.notes.forEach(s=>{T(c,s,16,y,6.6,{color:SUB});y+=10.5});T(c,d.ijo,Wd-18,y+4,7.3,{align:'right'});
+    return tb;
+  },
+  sofu(c,d,Wd,Hd,r){
+    const B=D.bg,S=B.sofu,from=pick(r,B.companies),to=pick(r,B.companies.filter(x=>x!==from));
+    faxline(c,`2026/11/${20+Math.floor(r()*9)} ${9+Math.floor(r()*8)}:${String(Math.floor(r()*60)).padStart(2,'0')}　FROM：${from.replace(/株式会社|有限会社/,'').trim()}　P.1/3`,Wd);
+    T(c,S.title,Wd/2,50,19,{serif:true,w:700,align:'center'});ln(c,Wd/2-64,56,Wd/2+64,56,.8);ln(c,Wd/2-64,58.6,Wd/2+64,58.6,.4);
+    const L=[['宛先',to+' 御中'],['',pick(r,B.persons)],['発信元',from],['送信日',pick(r,B.dates)],['枚数','3枚（本紙含む）']];
+    let y=72;const rh=19;L.forEach(([k,v],i)=>{if(k){c.fillStyle=FILL;c.fillRect(16,y,52,i===0?rh*2:rh)}T(c,k,42,y+rh*.66,7.2,{align:'center',w:700});T(c,v,76,y+rh*.66,i===0?8.6:7.6,{w:i===0?700:400,max:Wd-92});y+=rh});
+    c.strokeStyle=LINE;c.lineWidth=.6;c.strokeRect(16,72,Wd-32,rh*L.length);c.beginPath();c.moveTo(68,72);c.lineTo(68,72+rh*L.length);for(let i=2;i<L.length;i++){c.moveTo(16,72+rh*i);c.lineTo(Wd-16,72+rh*i)}c.stroke();
+    y+=18;let x=18;const on=Math.floor(r()*S.checks.length);S.checks.forEach((k,i)=>{c.strokeStyle=INK;c.lineWidth=.7;c.strokeRect(x,y-6.4,6.4,6.4);if(i===on){c.beginPath();c.moveTo(x+1.2,y-3.4);c.lineTo(x+2.8,y-1.4);c.lineTo(x+5.6,y-5.6);c.stroke()}T(c,k,x+9,y,6.8);x+=M(c,k,6.8)+20});
+    y+=14;c.fillStyle=FILL;c.fillRect(16,y,Wd-32,15);T(c,'通信欄',22,y+10.6,7.2,{w:700});c.strokeStyle=LINE;c.strokeRect(16,y,Wd-32,Hd-y-48);
+    let yy=y+32;const ms=S.msgs.slice(0,3+Math.floor(r()*2));ms.forEach(s=>{T(c,s,24,yy,7.6,{max:Wd-48});ln(c,22,yy+4,Wd-22,yy+4,.3,'rgba(32,35,40,.18)');yy+=17});
+    T(c,from,Wd-18,Hd-26,7.4,{align:'right',w:700});T(c,'TEL 03-0000-'+(1000+Math.floor(r()*8999)),Wd-18,Hd-15,6,{align:'right',color:SUB});
+  },
+  chumon(c,d,Wd,Hd,r){
+    const B=D.bg,S=B.chumon,from=pick(r,B.companies),to=pick(r,B.companies.filter(x=>x!==from)),p=prods(r,7);
+    T(c,'No. 2026-'+(1000+Math.floor(r()*8999)),Wd-16,22,6.4,{align:'right',color:SUB});T(c,pick(r,B.dates),Wd-16,32,6.4,{align:'right',color:SUB});
+    T(c,S.title,Wd/2,58,18,{serif:true,w:700,align:'center'});ln(c,Wd/2-40,64,Wd/2+40,64,.7);
+    T(c,to+' 御中',16,86,9.4,{w:700,max:150});ln(c,16,90,166,90,.6);
+    T(c,from,Wd-16,84,7.6,{w:700,align:'right'});T(c,'担当：'+pick(r,B.persons).split(' ')[0],Wd-16,95,6.2,{align:'right',color:SUB});seal(c,Wd-38,74,18,from.replace(/株式会社|有限会社|\s/g,'').slice(0,3)+'印');
+    T(c,S.lead,16,114,7.2);
+    let sum=0;const rows=p.list.map(x=>{const q=pick(r,[5,10,10,20,30,50,100]),a=q*x[4];sum+=a;return [x[0],x[1]+' '+x[2],q,x[4].toLocaleString('ja-JP'),a.toLocaleString('ja-JP')]});
+    const tb=table(c,{x:[14,64,170,198,238,286],y:122,hh:14,rh:16,head:['品番','品名・規格','数量','単価','金額'],rows,s:7.2,hs:6.8,align:['left','left','right','right','right']});
+    c.strokeStyle=LINE;c.lineWidth=.6;c.strokeRect(198,tb.bottom,88,16);ln(c,238,tb.bottom,238,tb.bottom+16);T(c,'合計',218,tb.bottom+11.4,6.8,{align:'center',w:700});T(c,sum.toLocaleString('ja-JP'),283,tb.bottom+11.4,7.4,{align:'right',w:700});
+    T(c,S.foot,16,tb.bottom+36,6.8,{max:Wd-32});
+  },
+  catalog(c,d,Wd,Hd,r){
+    const B=D.bg,C=B.catalog,p=prods(r,6);
+    c.fillStyle=FILL;c.fillRect(0,0,Wd,26);T(c,C.title,14,17,8.4,{w:700});T(c,C.sub,14+M(c,C.title,8.4,{w:700})+8,17,5.8,{color:SUB});T(c,String(80+Math.floor(r()*120)),Wd-14,17.5,9.5,{w:700,align:'right'});
+    T(c,B.sections[p.cat],14,46,9,{w:700});ln(c,14,51,Wd-14,51,.9,INK);
+    const cw=(Wd-38)/2,ch=(Hd-96)/3;
+    p.list.forEach((x,i)=>{const cx=14+(i%2)*(cw+10),cy=60+Math.floor(i/2)*ch,bh=ch*.5;
+      c.fillStyle='rgba(32,35,40,.035)';c.fillRect(cx,cy,cw,bh);picto(c,p.cat,cx+cw/2,cy+bh/2,Math.min(1.3,bh/40));
+      T(c,x[1],cx,cy+bh+13,8.4,{w:700,max:cw});T(c,x[2],cx,cy+bh+24,6.6,{color:SUB,max:cw});T(c,'No.'+x[0],cx,cy+bh+35,6.2,{color:SUB});T(c,yen(x[4]),cx+cw,cy+bh+35,8.8,{w:700,align:'right'})});
+    T(c,C.note,14,Hd-14,6,{color:SUB});
+  },
+  kakaku(c,d,Wd,Hd,r){
+    const B=D.bg,from=pick(r,B.companies),n=Math.max(6,Math.floor((Hd-82)/15)),p=prods(r,n);
+    T(c,B.kakaku.title,16,32,13,{serif:true,w:700});T(c,B.sections[p.cat].replace('■ ',''),16,46,7.4,{color:SUB});
+    T(c,from,Wd-16,30,7.2,{align:'right',w:700});T(c,pick(r,B.dates)+' 現在',Wd-16,42,6.2,{align:'right',color:SUB});
+    const X=[0,.18,.47,.72,.83,1].map(f=>14+f*(Wd-28));
+    table(c,{x:X,y:56,hh:14,rh:15,head:['品番','品名','規格','単位','単価'],rows:p.list.map(x=>[x[0],x[1],x[2],x[3],yen(x[4])]),s:7,hs:6.6,align:['left','left','left','center','right']});
+  }
+};
+P.paper=function(c,o){
+  const r=rng(o.seed||1),w=o.w,h=o.h,s=o.s||1,sh=o.shadow||{};
+  const keep=[INK,SUB,LINE,FILL];if(o.ink){INK=o.ink;SUB=o.ink;LINE=o.inkLine||o.ink;FILL=o.inkFill||FILL}
+  c.save();c.translate(o.x,o.y);c.rotate(o.rot||0);c.translate(-w/2,-h/2);
+  const tone=o.tone||TONES[Math.floor(r()*TONES.length)];
+  if(sh.a!==0){const a=sh.a??.12;c.save();c.shadowColor=`rgba(28,38,50,${a})`;c.shadowBlur=(sh.blur??16)*s;c.shadowOffsetY=(sh.y??6)*s;c.fillStyle=tone;c.fillRect(0,0,w,h);c.restore();
+    c.save();c.shadowColor=`rgba(28,38,50,${Math.min(.3,a*1.3)})`;c.shadowBlur=1.4*s;c.shadowOffsetY=.5*s;c.fillStyle=tone;c.fillRect(0,0,w,h);c.restore()}
+  c.fillStyle=tone;c.fillRect(0,0,w,h);
+  const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(30,40,55,.025)');c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.save();c.beginPath();c.rect(0,0,w,h);c.clip();
+  const u=Math.min(w,h)/300;c.scale(u,u);
+  let meta=null;const K=KIND[o.kind];if(K)meta=K(c,o.d||null,w/u,h/u,r,o);
+  if(o.mute&&meta){const m=4;c.beginPath();c.rect(0,0,w/u,h/u);c.rect(meta.left-m,meta.top-m,meta.right-meta.left+m*2,meta.bottom-meta.top+m*2);c.fillStyle=o.mute;c.fill('evenodd')}
+  c.restore();
+  if(o.tint){c.fillStyle=o.tint;c.fillRect(0,0,w,h)}
+  c.strokeStyle='rgba(30,40,55,.09)';c.lineWidth=.5;c.strokeRect(.25,.25,w-.5,h-.5);
+  c.restore();[INK,SUB,LINE,FILL]=keep;
+  if(meta&&u!==1){meta.rows.forEach(rw=>{rw.top*=u;rw.base*=u;rw.cells.forEach(cl=>{cl.x*=u;cl.w*=u;cl.base*=u})});['top','dataTop','bottom','rh','left','right'].forEach(k=>meta[k]*=u)}
+  return meta;
+};
+P.KINDS=Object.keys(KIND);
+window.PAPER_A=P;
+})();
+</script>
+<script>
+(async()=>{
+const D=window.FV_A_DATA,P=window.PAPER_A,fv=document.querySelector('.fv'),cvt=fv.querySelector('.cvt');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=Math.min(2,window.devicePixelRatio||1);
+const MUTE='rgba(208,213,219,.78)';
+P.setData(D);
+try{const txt=[...new Set(JSON.stringify(D)+P.LABELS+'0123456789,.¥')].join('');await Promise.race([Promise.all(['400','500','700'].map(w=>document.fonts.load(`${w} 12px "Noto Sans JP"`,txt))),new Promise(r=>setTimeout(r,3500))])}catch(e){}
+const MN=D.main,TK=D.card.take,CL=D.clean,X=D.excel,NR=MN.rows.length,NC=TK.length;
+const PW=300,PH=424,CX=150,CY=280,ROT=-.022,PAD=30;
+const stack=cvt.querySelector('.cvt__stack'),top=cvt.querySelector('.cvt__top'),rawC=cvt.querySelector('.cvt__raw'),scanC=cvt.querySelector('.cvt__scan'),bar=cvt.querySelector('.cvt__bar');
+let meta;
+function buildVis(){
+  const s=DPR*1.25;
+  stack.width=600*s;stack.height=560*s;stack.style.width='600px';stack.style.height='560px';
+  const c=stack.getContext('2d');c.setTransform(s,0,0,s,0,0);
+  [[-14,16,-.085,'sofu'],[18,24,.06,'chumon'],[10,-10,.035,'catalog'],[-6,8,-.05,'kakaku']].forEach((u,i)=>P.paper(c,{x:CX+u[0],y:CY+u[1],w:PW,h:PH,rot:u[2],kind:u[3],seed:300+i,s,shadow:{a:.12,blur:12,y:4}}));
+  const TW=PW+PAD*2,TH=PH+PAD*2;
+  for(const [cv,o] of [[rawC,{shadow:{a:.16,blur:18,y:7}}],[scanC,{shadow:{a:0},ink:'#005f86',inkLine:'rgba(0,110,160,.55)',inkFill:'rgba(11,171,224,.1)',tint:'rgba(11,171,224,.045)'}]]){
+    cv.width=TW*s;cv.height=TH*s;cv.style.width=TW+'px';cv.style.height=TH+'px';const g=cv.getContext('2d');g.setTransform(s,0,0,s,0,0);
+    const m=P.paper(g,Object.assign({x:PAD+PW/2,y:PAD+PH/2,w:PW,h:PH,kind:'kaitei',d:MN,seed:42,tone:'#ffffff',s,mute:MUTE},o));if(!meta)meta=m}
+  top.style.width=TW+'px';top.style.height=TH+'px';top.style.left=(CX-TW/2)+'px';top.style.top=(CY-TH/2)+'px';top.style.transform=`rotate(${ROT}rad)`;
+  bar.style.left=(PAD-12)+'px';bar.style.width=(PW+24)+'px';bar.style.top='-1.5px';
+}
+buildVis();
+const hls=meta.rows.map(rw=>{const e=document.createElement('i');e.className='cvt__hl';e.style.cssText=`left:${PAD+14}px;top:${PAD+rw.top}px;width:${PW-28}px;height:${meta.rh}px`;top.insertBefore(e,bar);return e});
+const tb=cvt.querySelector('.tb'),th=tb.querySelector('.th');
+const ths=D.card.head.map(h=>{const e=document.createElement('span');e.textContent=h;th.appendChild(e);return e});
+const cells=[];
+for(let i=0;i<NR;i++){const tr=document.createElement('div');tr.className='tr';const row=[];
+  for(let j=0;j<NC;j++){const e=document.createElement('span');e.className='c'+(j===NC-1?' r':'');tr.appendChild(e);
+    const raw=MN.rows[i][TK[j]];row.push({e,raw,clean:CL[i][j],chg:raw!==CL[i][j],txt:null})}
+  tb.appendChild(tr);cells.push(row)}
+const flies=[];
+for(let i=0;i<NR;i++)for(let j=0;j<NC;j++){const e=document.createElement('i');e.className='fly';e.textContent=MN.rows[i][TK[j]];cvt.appendChild(e);flies.push({e,i,j})}
+const xl=cvt.querySelector('.xl'),XL={x:20,y:70,w:560},CARD={x:292,y:146,w:308};
+const colL='ABCDEFG'.split('');
+let h=`<div class="xl__bar"><i class="xl__dot"></i><i class="xl__dot"></i><i class="xl__dot"></i><b class="xl__name"><svg viewBox="0 0 16 16"><rect x="1" y="1" width="14" height="14" rx="2.5" fill="#007caa"/><path d="M1 6h14M1 10.5h14M6 1v14" stroke="#fff" stroke-width="1.2"/></svg>${X.file}</b></div>`;
+h+=`<div class="xl__menu">${X.menu.map((m,i)=>`<span${i?'':' class="on"'}>${m}</span>`).join('')}</div>`;
+h+=`<div class="xl__fx"><span>A2</span><i>fx</i><span>${CL[0][0]}</span></div>`;
+h+=`<div class="xl__r xl__h"><span></span>${colL.map((k,i)=>`<span${i===0?' class="on"':''}>${k}</span>`).join('')}</div>`;
+const xrows=[X.head].concat(CL.map(r=>[r[0],r[1],r[2],r[3],X.extra[0],X.extra[1]]));
+for(let i=0;i<10;i++){const r=xrows[i]||[];h+=`<div class="xl__r${i===0?' xh':''}"><span${i===1?' class="on"':''}>${i+1}</span>`;
+  for(let j=0;j<7;j++){const v=r[j]??'';const cls=[];if(j===3&&i>0&&v)cls.push('n');if(i===1&&j===0)cls.push('sel');h+=`<span${cls.length?` class="${cls.join(' ')}"`:''}>${v}</span>`}h+='</div>'}
+h+=`<div class="xl__tabs">${X.tabs.map((t,i)=>`<span${i?'':' class="on"'}>${t}</span>`).join('')}</div>`;
+xl.innerHTML=h;
+const dl=cvt.querySelector('.dl'),dlP=dl.querySelector('.dl__p'),dlBar=dlP.querySelector('i'),dlEm=dl.querySelector('em'),dlOk=dl.querySelector('.dl__ok');
+dl.querySelector('b').textContent=X.file;dlEm.textContent=X.done;
+const card=cvt.querySelector('.card');
+const sheetPt=(x,y)=>{const lx=x-PW/2,ly=y-PH/2,cs=Math.cos(ROT),sn=Math.sin(ROT);return[CX+lx*cs-ly*sn,CY+lx*sn+ly*cs]};
+const S0=9.2/10;
+function measure(){
+  for(const f of flies){const pc=meta.rows[f.i].cells[TK[f.j]],cl=cells[f.i][f.j].e,fw=f.e.offsetWidth;
+    const a=sheetPt(pc.x,pc.base);f.a=[a[0]-3*S0,a[1]-11*S0];
+    const cx=card.offsetLeft+cl.offsetLeft,cy=card.offsetTop+cl.offsetTop;
+    const right=f.j===NC-1;f.b=[right?cx+cl.offsetWidth-8-fw+3:cx+4-3,cy+9]}
+}
+const LOOP=14,RD0=.7,RT=1.5,ROWT=.42,RB=RT+NR*ROWT,RE=RB+.45;
+const CLS=[4.75,5.35,5.95,6.55],CLD=.55,TR0=7.45,TR1=8.25,DL0=9.15,DLP0=9.4,DLP1=10,OUT0=12.6,OUT1=13.1,IN0=13.1,IN1=13.8;
+const tc=meta.rows.map((_,i)=>RT+(i+.5)*ROWT);
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,seg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),back=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const mix=(a,b,k)=>a+(b-a)*k,bump=x=>x<=0||x>=1?0:Math.sin(Math.PI*x);
+function barY(t){if(t<RT)return mix(0,meta.dataTop,seg(t,RD0,RT));if(t<RB)return mix(meta.dataTop,meta.bottom,seg(t,RT,RB));return mix(meta.bottom,PH,seg(t,RB,RE))}
+let emOn=null;
+function render(t){
+  const k=ease(seg(t,TR0,TR1)),inn=t>=IN0?ease(seg(t,IN0,IN1)):1,outK=ease(seg(t,OUT0,OUT1));
+  const paperA=t<TR0?1:t<IN0?1-k:inn;
+  const dx=t<IN0?-40*k:-24*(1-inn);
+  top.style.opacity=paperA;top.style.transform=`translate(${dx}px,${t<IN0?8*k:0}px) rotate(${ROT}rad)`;
+  stack.style.opacity=paperA;stack.style.transform=`translateX(${dx*.7}px)`;
+  const by=barY(t);bar.style.opacity=t<IN0?Math.min(seg(t,RD0-.1,RD0+.15),1-seg(t,RE-.1,RE+.2)):0;bar.style.transform=`translateY(${PAD+by}px)`;
+  const TH=PH+PAD*2;scanC.style.clipPath=`inset(0 0 ${t<RD0||t>=IN0?TH:Math.max(0,TH-(PAD+by))}px 0)`;
+  hls.forEach((e,i)=>{e.style.opacity=t>=IN0?0:seg(t,tc[i]-.12,tc[i]+.04)*(1-seg(t,tc[i]+.55,tc[i]+1.2))});
+  for(const f of flies){const s0=tc[f.i]+f.j*.05,ff=seg(t,s0,s0+.72),e=ease(ff);
+    if(ff>0&&ff<1&&t<IN0){const x=mix(f.a[0],f.b[0],e),y=mix(f.a[1],f.b[1],e)-Math.sin(Math.PI*e)*22,sc=mix(S0,1,e);f.e.style.opacity=Math.min(1,ff*7,(1-ff)*6);f.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(ROT*(1-e)).toFixed(4)}rad) scale(${sc.toFixed(3)})`}
+    else if(f.e.style.opacity!=='0')f.e.style.opacity=0}
+  const cardA=t<TR0?1:t<IN0?1-Math.min(1,k*1.8):inn;card.style.opacity=cardA;
+  for(let i=0;i<NR;i++)for(let j=0;j<NC;j++){const C=cells[i][j],arr=tc[i]+j*.05+.64,sw=CLS[j]+i*.07+.16;
+    const want=t>=TR1||t<arr?'':(C.chg&&t>=sw?C.clean:C.raw);if(want!==C.txt){C.e.textContent=want;C.txt=want}
+    const fl=C.chg&&t<TR1?bump(seg(t,CLS[j]+i*.07,CLS[j]+i*.07+CLD)):0;
+    C.e.style.backgroundColor=fl>0?`rgba(11,171,224,${(.26*fl).toFixed(3)})`:'';C.e.style.color=fl>.05?'#006a92':'';
+    const pop=C.chg&&t>=sw&&t<sw+.25?1-seg(t,sw,sw+.25):0;C.e.style.transform=pop?`translateY(${(4*pop).toFixed(1)}px)`:''}
+  ths.forEach((e,j)=>{const fl=t<TR1?bump(seg(t,CLS[j],CLS[j]+CLD+.07*NR)):0;e.style.backgroundColor=fl>0?`rgba(255,255,255,${(.22*fl).toFixed(3)})`:''});
+  const xa=t<TR0||t>=IN0?0:Math.min(1,k*2)*(1-outK);xl.style.opacity=xa;
+  const s=mix(CARD.w/XL.w,1,k);xl.style.transform=`translate(${mix(CARD.x,XL.x,k).toFixed(1)}px,${(mix(CARD.y,XL.y,k)+10*outK).toFixed(1)}px) scale(${s.toFixed(4)})`;
+  const di=ease(seg(t,DL0,DL0+.45)),da=t<DL0||t>=IN0?0:di*(1-outK);dl.style.opacity=da;dl.style.transform=`translateY(${(14*(1-di)+10*outK).toFixed(1)}px)`;
+  const p=seg(t,DLP0,DLP1);dlBar.style.transform=`scaleX(${ease(p).toFixed(3)})`;const done=t>=DLP1;dlP.style.opacity=done?0:1;
+  if(done!==emOn){dlEm.style.opacity=done?1:0;emOn=done}
+  const ok=seg(t,DLP1,DLP1+.35);dlOk.style.opacity=Math.min(1,ok*3);dlOk.style.transform=`scale(${(.4+.6*back(ok)).toFixed(3)})`;
+}
+function fit(){const vis=fv.querySelector('.fv__vis');if(innerWidth<900){const k=Math.min(1,vis.clientWidth/636);vis.style.setProperty('--k',k)}else vis.style.removeProperty('--k')}
+fit();measure();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,250)});
+let forced=null,t0=performance.now(),visible=true;
+new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(fv);
+function frame(now){
+  const T=forced!=null?forced:((now-t0)/1000);
+  if(visible&&!document.hidden)render(RM?11:T%LOOP);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__fv={set(t){forced=t},play(){forced=null;t0=performance.now()},loop:LOOP};
+window.__ready=true;
+})();
+</script>
+<script>
+if("scrollRestoration" in history && !location.hash){history.scrollRestoration="manual";window.scrollTo(0,0)}
+(function(){
+  var els=[].slice.call(document.querySelectorAll(".fx"));
+  els.forEach(function(e){var d=+e.getAttribute("data-d")||0;e.style.transitionDelay=(d*0.1)+"s"});
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("hh-in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("hh-in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  els.forEach(function(e){io.observe(e)});
+})();
+(function(){
+  var hd=document.getElementById("hd");
+  function on(){hd.classList.toggle("is-on",scrollY>8)}
+  on();addEventListener("scroll",on,{passive:true});
+  var links=[].slice.call(document.querySelectorAll(".hd__nav a"));
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+en.target.id?"true":"false")})}})},{rootMargin:"-45% 0px -50% 0px"});
+  ["issue","value","output","case","price","contact"].forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+})();
+(function(){
+  var st=document.getElementById("sticky"),cta=document.querySelector(".fv__cta"),end=document.getElementById("contact");
+  if(!st||!("IntersectionObserver" in window))return;
+  var seen={cta:true,end:false};
+  function upd(){st.classList.toggle("is-on",!seen.cta&&!seen.end)}
+  new IntersectionObserver(function(es){es.forEach(function(en){seen.cta=en.isIntersecting});upd()}).observe(cta);
+  new IntersectionObserver(function(es){es.forEach(function(en){seen.end=en.isIntersecting});upd()}).observe(end);
+})();
+(function(){
+  var P=[].slice.call(document.querySelectorAll(".lead,.h2-lead,.iss__b,.val__b,.chk li,.dot-l li,.note,.end__p,.case__co,.otbl td"));
+  function ws(el){var rg=document.createRange();rg.selectNodeContents(el);return [].filter.call(rg.getClientRects(),function(r){return r.width>1&&r.height>1}).map(function(r){return r.width})}
+  function len(el){var t="";el.childNodes.forEach(function(n){if(n.nodeType===3)t+=n.nodeValue});return t.trim().length}
+  function ok(el){var w=ws(el);if(w.length<2)return true;return w[w.length-1]>=Math.max.apply(null,w)*(len(el)>40?.12:.22)}
+  var C=[-.2,.2,-.4,.4,-.6,.6,-.8];
+  function fix(){P.forEach(function(el){el.style.letterSpacing="";if(ok(el))return;for(var i=0;i<C.length;i++){el.style.letterSpacing=C[i]+"px";if(ok(el))return}el.style.letterSpacing=""})}
+  fix();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix);
+  addEventListener("load",fix);
+  var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(fix,150)});
+})();
+</script>
+</body>
+</html>
