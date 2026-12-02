@@ -8,145 +8,138 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-/* Layout: customer -> where they meet -> the company drawn as an org chart (management on top, five functions below, tools under each function). Stacks on phones. */
+/* Layout: goal -> ① all the work (value chain: six customer-facing steps on top, four supporting bars below) -> ② what gets checked between jobs (network + cards) -> ③ per job: today / tool / effect -> ④ owner's three questions */
 :root{
-  --bg:#F5F7F9; --surface:#FFFFFF; --ink:#15202B; --muted:#5E6A76; --line:#C9D1DA; --soft:#E3E8EE;
-  --cust:#FFEDE6; --cust-ink:#B0452A;
-  --plat:#ECEFF3; --plat-ink:#47525F;
-  --front:#E3F2EE; --front-ink:#0E7563;
-  --behind:#EAEDFA; --behind-ink:#3A49AC;
-  --mgmt:#15202B; --mgmt-ink:#FFFFFF; --mgmt-sub:#B9C3CE;
+  --bg:#F5F7F9; --surface:#FFFFFF; --ink:#16202A; --muted:#5E6A76; --line:#C7D0D9; --soft:#E2E7ED;
+  --prim:#E2F2ED; --prim-ink:#0D7462;
+  --supp:#E9ECFA; --supp-ink:#3947AA;
+  --goal:#16202A; --goal-ink:#FFFFFF; --goal-sub:#AEB9C5;
+  --up:#0D7462; --down:#3947AA; --err:#B0452A;
   --mark:#FFB547; --mark-ink:#4A3000;
-  --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --head:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0E1318; --surface:#18202A; --ink:#E6EBF1; --muted:#9AA6B2; --line:#3A4552; --soft:#25303B;
-    --cust:#2B1913; --cust-ink:#FF9D80;
-    --plat:#1A212A; --plat-ink:#B3BDC9;
-    --front:#0F2620; --front-ink:#5ED2BB;
-    --behind:#171B35; --behind-ink:#9CA9FF;
-    --mgmt:#E6EBF1; --mgmt-ink:#0E1318; --mgmt-sub:#4A5663;
+    --prim:#0F2620; --prim-ink:#5ED2BB;
+    --supp:#171B35; --supp-ink:#9CA9FF;
+    --goal:#E6EBF1; --goal-ink:#0E1318; --goal-sub:#4A5663;
+    --up:#5ED2BB; --down:#9CA9FF; --err:#FF9D80;
     --mark:#FFB547; --mark-ink:#2A1A00;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0E1318; --surface:#18202A; --ink:#E6EBF1; --muted:#9AA6B2; --line:#3A4552; --soft:#25303B;
-  --cust:#2B1913; --cust-ink:#FF9D80;
-  --plat:#1A212A; --plat-ink:#B3BDC9;
-  --front:#0F2620; --front-ink:#5ED2BB;
-  --behind:#171B35; --behind-ink:#9CA9FF;
-  --mgmt:#E6EBF1; --mgmt-ink:#0E1318; --mgmt-sub:#4A5663;
+  --prim:#0F2620; --prim-ink:#5ED2BB;
+  --supp:#171B35; --supp-ink:#9CA9FF;
+  --goal:#E6EBF1; --goal-ink:#0E1318; --goal-sub:#4A5663;
+  --up:#5ED2BB; --down:#9CA9FF; --err:#FF9D80;
   --mark:#FFB547; --mark-ink:#2A1A00;
   color-scheme:dark;
 }
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45}
-.wrap{max-width:1400px;margin:0 auto;padding-block:32px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:22px}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0;text-wrap:balance}
-.lede{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:76ch}
-.target{display:inline-flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;background:var(--surface);border:1px solid var(--soft);border-radius:999px;padding:4px 12px}
-.target b{font-weight:600}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(22px,2.8vw,30px)}
+h2{font-size:clamp(18px,2.2vw,23px);display:flex;gap:10px;align-items:baseline}
+h2 .no{color:var(--muted);font-size:.85em}
+.lede{margin:0;color:var(--muted);font-size:14.5px;max-width:72ch}
+section{display:flex;flex-direction:column;gap:14px}
+header{display:flex;flex-direction:column;gap:14px}
 
-.scroll{overflow-x:auto;padding-bottom:4px}
-.eco{display:flex;align-items:stretch;min-width:1240px}
+/* Goal */
+.goal{background:var(--goal);color:var(--goal-ink);border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:baseline}
+.goal .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--goal-sub);white-space:nowrap}
+.goal .v{font-size:15px}
+.goal .v b{font-family:var(--head);font-size:18px}
+.goal ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:2px}
 
-.zone{border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.ztitle{display:flex;flex-direction:column;gap:1px}
-.ztitle b{font-family:var(--display);font-size:17px;font-weight:700}
-.ztitle span{font-size:12px;color:var(--muted)}
+/* ① Value chain */
+.vc{display:grid;grid-template-columns:140px minmax(0,1fr);gap:10px 12px;align-items:stretch}
+.vc .lab{font-size:12.5px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;justify-content:center;line-height:1.4}
+.vc .lab small{font-weight:400}
+.chev{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.cv{background:var(--prim);padding:12px 22px 12px 26px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);display:flex;flex-direction:column;gap:2px;min-width:0;min-height:100px;justify-content:center}
+.cv:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-left:14px}
+.cv .n{font-family:var(--head);font-size:12px;color:var(--prim-ink)}
+.cv b{font-family:var(--head);font-size:15.5px;color:var(--prim-ink);line-height:1.25}
+.cv span{font-size:12px;color:var(--muted);line-height:1.35}
+.cv.us{box-shadow:inset 0 -5px 0 var(--mark)}
+.supp{display:flex;flex-direction:column;gap:4px}
+.bar{background:var(--supp);border-radius:8px;padding:9px 14px;display:flex;gap:14px;align-items:baseline}
+.bar b{font-family:var(--head);font-size:15px;color:var(--supp-ink);min-width:15em}
+.bar span{font-size:12.5px;color:var(--muted)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+.key i{display:inline-block;width:22px;height:6px;border-radius:2px;background:var(--mark);margin-right:6px;vertical-align:middle}
 
-.cust{flex:0 0 150px;background:var(--cust)} .cust .ztitle b{color:var(--cust-ink)}
-.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.steps li{background:var(--surface);border-radius:8px;padding:6px 10px;font-weight:500;display:flex;gap:8px;align-items:baseline}
-.steps li i{font-style:normal;font-family:var(--display);font-weight:600;font-size:12px;color:var(--cust-ink);width:12px}
+/* ② Connections */
+.netbox{overflow-x:auto;background:var(--surface);border:1px solid var(--soft);border-radius:14px;padding:8px}
+.net{display:block;width:100%;height:auto;min-width:760px}
+.net .ln{fill:none;stroke:var(--ink);stroke-width:2;opacity:.75;transition:stroke .15s,stroke-width .15s}
+.net .ln.key{stroke-width:3.5;opacity:.9}
+.net .ln.on{stroke:var(--mark);stroke-width:6;opacity:1}
+.net .np{fill:var(--prim)} .net .ns{fill:var(--supp)}
+.net .tp{fill:var(--prim-ink);font-family:var(--head);font-size:15px;font-weight:700}
+.net .ts{fill:var(--supp-ink);font-family:var(--head);font-size:15px;font-weight:700}
+.net .tsub{fill:var(--muted);font-size:12px}
+.net .fl{fill:var(--muted);font-size:16px}
+.net .bd{fill:var(--ink)} .net .bn{fill:var(--bg);font-size:13px;font-weight:700}
+.net .bl{fill:var(--ink);font-size:12.5px;font-weight:700;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+.net .bg{cursor:pointer;outline:none}
+.net .bg.on .bd{fill:var(--mark)} .net .bg.on .bn{fill:var(--mark-ink)}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lk{background:var(--surface);border:1px solid var(--soft);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:2px 10px;cursor:pointer;outline:none}
+.lk.on,.lk:focus-visible{border-color:var(--mark);box-shadow:0 0 0 2px var(--mark)}
+.lk .b{grid-row:1 / 5;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.lk.on .b{background:var(--mark);color:var(--mark-ink)}
+.lk .pair{font-size:12px;color:var(--muted);font-weight:700}
+.lk .q{font-family:var(--head);font-size:16px;font-weight:700;line-height:1.3}
+.lk .q em{font-style:normal;font-family:var(--body);font-size:11px;font-weight:700;background:var(--goal);color:var(--goal-ink);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.lk .no,.lk .yes{font-size:13px;line-height:1.5}
+.lk .no{color:var(--muted)} .lk .no::before{content:"Not connected: ";font-weight:700}
+.lk .yes::before{content:"Connected: ";font-weight:700;color:var(--prim-ink)}
 
-.plat{flex:0 0 170px;background:var(--plat)} .plat .ztitle b{color:var(--plat-ink)}
+/* ③ Table */
+.tbl{overflow-x:auto;border:1px solid var(--soft);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:13.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--soft);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--muted);font-weight:700;background:var(--bg)}
+th:nth-child(1){width:170px} th:nth-child(4){width:150px}
+td.job b{font-family:var(--head);font-size:15px;display:block}
+td.job small{color:var(--muted);font-size:12px}
+tr.p td.job b{color:var(--prim-ink)} tr.s td.job b{color:var(--supp-ink)}
+tr.grp td{background:var(--bg);font-size:12px;font-weight:700;color:var(--muted);padding:6px 12px}
+td .ex{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+td .tbc{color:var(--muted);font-size:12px}
+.us-tag{display:inline-block;background:var(--mark);color:var(--mark-ink);font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:1px}
+.eff{display:flex;flex-wrap:wrap;gap:4px}
+.ef{font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;border:1.5px solid;white-space:nowrap}
+.ef.u{color:var(--up)} .ef.t{color:var(--down)} .ef.m{color:var(--err)}
 
-.tile{background:var(--surface);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;min-width:0}
-.tile b{font-weight:600;font-size:13.5px}
-.tile small{color:var(--muted);font-size:12px}
-.tile.us{outline:2px solid var(--mark);outline-offset:-2px}
-.tile.lic{background:transparent;border:1.5px dashed var(--line)}
-.tag{align-self:flex-start;margin-top:3px;background:var(--mark);color:var(--mark-ink);font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:1px 6px}
+/* ④ Owner's questions */
+.issues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.iss{background:var(--surface);border:1px solid var(--soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;border-top:4px solid}
+.iss.u{border-top-color:var(--up)} .iss.t{border-top-color:var(--down)} .iss.m{border-top-color:var(--err)}
+.iss h3{font-size:18px}
+.iss.u h3{color:var(--up)} .iss.t h3{color:var(--down)} .iss.m h3{color:var(--err)}
+.iss .q{font-size:14.5px;font-weight:600}
+.iss ul{margin:0;padding-left:1.2em;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.note{font-size:12.5px;color:var(--muted)}
 
-.arrow{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 6px;color:var(--muted);font-size:12px;text-align:center;line-height:1.3}
-.shaft{width:100%;height:2px;background:currentColor;position:relative;opacity:.7}
-.shaft::after{content:"";position:absolute;right:0;top:50%;width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateY(-50%) rotate(45deg)}
-
-.company{flex:1;border:2px solid var(--line);padding:14px;gap:14px}
-.mgmt{align-self:center;background:var(--mgmt);color:var(--mgmt-ink);border-radius:12px;padding:12px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;position:relative;min-width:360px}
-.mgmt b{font-family:var(--display);font-size:16px;font-weight:700}
-.mgmt .strat{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.mgmt .strat span{border:1px solid var(--mgmt-sub);border-radius:999px;padding:1px 9px;font-size:12px}
-.mgmt small{font-size:12px;color:var(--mgmt-sub)}
-.mgmt::after{content:"";position:absolute;left:50%;bottom:-16px;height:16px;border-left:2px solid var(--line)}
-
-.org{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative;padding-top:16px}
-.org::before{content:"";position:absolute;top:0;left:10%;right:10%;border-top:2px solid var(--line)}
-.func{border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;min-width:0}
-.func::before{content:"";position:absolute;top:-16px;left:50%;height:16px;border-left:2px solid var(--line)}
-.func.front{background:var(--front)} .func.front .ztitle b{color:var(--front-ink)}
-.func.behind{background:var(--behind)} .func.behind .ztitle b{color:var(--behind-ink)}
-.sub{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
-
-.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.faces span{border-top:3px solid;padding-top:4px}
-.faces .f{grid-column:1 / 3;color:var(--front-ink)}
-.faces .b{grid-column:3 / 6;color:var(--behind-ink)}
-
-figure{margin:0;display:flex;flex-direction:column;gap:12px}
-figcaption{color:var(--muted);font-size:13px;max-width:84ch}
-
-/* Connected flow: one order, top to bottom */
-.flowsec{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--soft);padding-top:28px}
-h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.2;margin:0;text-wrap:balance}
-.flowhead{display:grid;grid-template-columns:36px minmax(0,270px) minmax(0,240px) minmax(0,1fr);gap:14px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 2px}
-.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.hop{display:grid;grid-template-columns:36px minmax(0,270px) minmax(0,240px) minmax(0,1fr);gap:14px;align-items:center;position:relative;padding-bottom:18px}
-.hop:not(:last-child)::after{content:"";position:absolute;left:calc(36px + 14px + 24px);top:calc(100% - 18px);height:18px;border-left:2px solid var(--line)}
-.hop .n{font-family:var(--display);font-weight:700;font-size:15px;color:var(--muted);text-align:right}
-.node{border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
-.node.front{background:var(--front)} .node.behind{background:var(--behind)} .node.mg{background:var(--mgmt);color:var(--mgmt-ink)}
-.node .fn{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.node.front .fn{color:var(--front-ink)} .node.behind .fn{color:var(--behind-ink)} .node.mg .fn{color:var(--mgmt-sub)}
-.node b{font-weight:600;font-size:14.5px}
-.node.us{outline:2px solid var(--mark);outline-offset:-2px}
-.pass{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:13px;min-width:0}
-.pass::before{content:"↓";font-weight:700;color:var(--muted)}
-.pass.end::before{content:"="}
-.gain{font-size:13.5px;min-width:0}
-.gain s{color:var(--muted);text-decoration:none;display:block;font-size:12.5px}
-.gain s::before{content:"Without it: "}
-.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.branch{background:var(--surface);border:1px solid var(--soft);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
-.branch .pair{font-weight:600}
-.branch .pair i{font-style:normal;color:var(--muted);padding:0 4px}
-.branch span{font-size:13px;color:var(--muted)}
-.sub2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-
-@media (max-width:960px){
-  .flowhead{display:none}
-  .hop{grid-template-columns:28px minmax(0,1fr);row-gap:6px}
-  .hop .pass,.hop .gain{grid-column:2}
-  .hop:not(:last-child)::after{left:14px;top:auto;bottom:0}
-  .branches{grid-template-columns:1fr}
-  .scroll{overflow:visible}
-  .eco{flex-direction:column;min-width:0}
-  .cust,.plat{flex:none}
-  .steps{flex-direction:row;flex-wrap:wrap}
-  .arrow{flex:none;flex-direction:row;height:52px;padding:0}
-  .shaft{width:2px;height:100%}
-  .shaft::after{right:auto;left:50%;top:auto;bottom:0;transform:translateX(-50%) rotate(135deg)}
-  .arrow span{order:2;text-align:left}
-  .mgmt{min-width:0;align-self:stretch}
-  .org{grid-template-columns:1fr;padding-top:0}
-  .org::before,.func::before,.mgmt::after{display:none}
-  .faces{display:none}
-  .func .ztitle span::after{content:attr(data-side)}
+@media (max-width:900px){
+  .links{grid-template-columns:1fr}
+  .vc{grid-template-columns:1fr}
+  .chev{grid-template-columns:1fr;gap:6px}
+  .cv,.cv:first-child{clip-path:none;border-radius:8px;padding:10px 14px;min-height:0}
+  .bar{flex-direction:column;gap:0}
+  .bar b{min-width:0}
+  .issues{grid-template-columns:1fr}
+  .goal{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -155,145 +148,177 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.4vw,26px);l
 
 <div class="wrap">
   <header>
-    <h1>How an Indonesian small business is built, and the tools under each part</h1>
-    <p class="lede">The owner sets the strategy. Five functions hang under it, and each function uses its own tools. Marketing and sales face the customer. Operations, finance and HR run behind the scenes.</p>
-    <div class="target"><b>Target</b> Small and mid-size businesses that sell online, in a shop, or both</div>
+    <h1>Making the daily work of small businesses that sell online and in shops easier</h1>
+    <div class="goal">
+      <span class="k">Goal</span><span class="v"><b>Make the work of Indonesian small businesses easier with tools</b></span>
+      <span class="k">Who</span><span class="v">Small and mid-size businesses that sell online (Shopee, Instagram, WhatsApp and more), in a shop, or both</span>
+      <span class="k">How to read</span><span class="v"><ol><li>List all the work, with no gaps and no overlaps</li><li>See what gets checked between one job and the next (the connections)</li><li>For each job, show how it is done today, the tool that makes it easier, and the effect on the business</li><li>Group everything under the owner's three questions: sales, work and errors</li></ol></span>
+    </div>
   </header>
 
-  <figure>
-    <div class="scroll">
-      <div class="eco" role="img" aria-label="Customer, then where they meet, then the company. The company is an org chart: management on top, then marketing, sales, operations, finance and HR, each with example tools.">
-
-        <section class="zone cust">
-          <div class="ztitle"><b>Customer</b><span>What they do</span></div>
-          <ol class="steps">
-            <li><i>1</i>Find</li>
-            <li><i>2</i>Ask</li>
-            <li><i>3</i>Buy</li>
-            <li><i>4</i>Pay</li>
-            <li><i>5</i>Receive</li>
-            <li><i>6</i>Come back</li>
-          </ol>
-        </section>
-
-        <div class="arrow"><span>asks, buys, pays</span><div class="shaft"></div></div>
-
-        <section class="zone plat">
-          <div class="ztitle"><b>Where they meet</b><span>Online apps and the shop</span></div>
-          <div class="tile"><b>Marketplaces</b><small>Shopee, Tokopedia, TikTok Shop</small></div>
-          <div class="tile"><b>Social media</b><small>Instagram, TikTok, Facebook</small></div>
-          <div class="tile"><b>Chat apps</b><small>WhatsApp</small></div>
-          <div class="tile"><b>Physical shop</b><small>The shop counter</small></div>
-        </section>
-
-        <div class="arrow"><span>messages, orders, payments</span><div class="shaft"></div></div>
-
-        <section class="zone company">
-          <div class="ztitle"><b>The company</b><span>A small or mid-size business</span></div>
-
-          <div class="mgmt">
-            <b>Owner and management</b>
-            <div class="strat"><span>Corporate strategy</span><span>Business strategy</span></div>
-            <small>Tool: owner reports (majoo, Moka, iSeller)</small>
-          </div>
-
-          <div class="org">
-            <div class="func front">
-              <div class="ztitle"><b>Marketing</b><span data-side=" · faces the customer">Marketing strategy</span></div>
-              <div class="tile"><b>Ads</b><small>Meta, TikTok, Google</small></div>
-              <div class="tile"><b>Repeat messages</b><small>Wablas, SleekFlow, Fonnte</small></div>
-              <div class="tile"><b>Points and members</b><small>Stamps, majoo, Olsera</small></div>
-            </div>
-
-            <div class="func front">
-              <div class="ztitle"><b>Sales</b><span data-side=" · faces the customer">Sales and channel strategy</span></div>
-              <div class="sub">Online</div>
-              <div class="tile us"><b>Chat inbox</b><small>Qontak, Desty Chat, Barantum</small><span class="tag">SATU INBOX</span></div>
-              <div class="tile"><b>Order link</b><small>Scalev, OrderOnline, Mayar</small></div>
-              <div class="sub">In the shop</div>
-              <div class="tile"><b>Shop checkout</b><small>Moka, majoo, Qasir</small></div>
-            </div>
-
-            <div class="func behind">
-              <div class="ztitle"><b>Operations</b><span data-side=" · behind the scenes">Operations strategy</span></div>
-              <div class="tile"><b>Orders and stock</b><small>Jubelio, Ginee, BigSeller</small></div>
-              <div class="tile"><b>Warehouse</b><small>Jubelio, BigSeller, majoo</small></div>
-              <div class="tile"><b>Purchasing</b><small>majoo, Accurate, Ralali</small></div>
-              <div class="tile"><b>Shipping</b><small>Biteship, KiriminAja, Shipper</small></div>
-            </div>
-
-            <div class="func behind">
-              <div class="ztitle"><b>Finance</b><span data-side=" · behind the scenes">Finance strategy</span></div>
-              <div class="tile"><b>Payment</b><small>Midtrans, Xendit, DOKU</small></div>
-              <div class="tile"><b>Payment check</b><small>Moota, Mutasibank</small></div>
-              <div class="tile"><b>Accounting and tax</b><small>Jurnal, Accurate, Kledo</small></div>
-              <div class="tile lic"><b>Loans</b><small>Modalku, BukuWarung · needs a license</small></div>
-            </div>
-
-            <div class="func behind">
-              <div class="ztitle"><b>HR</b><span data-side=" · behind the scenes">HR strategy</span></div>
-              <div class="tile"><b>Payroll</b><small>Talenta, Gadjian, LinovHR</small></div>
-              <div class="tile"><b>Attendance and shifts</b><small>Kerjoo, Hadirr, majoo</small></div>
-            </div>
-          </div>
-
-          <div class="faces"><span class="f">Faces the customer</span><span class="b">Behind the scenes</span></div>
-        </section>
+  <section>
+    <h2><span class="no">①</span>All the work, listed</h2>
+    <p class="lede">The top six jobs face the customer and run from left to right. The bottom four support all six. This is the "value chain", a standard way to split a business into its work.</p>
+    <div class="vc" role="img" aria-label="Customer-facing work in six steps: marketing, customer inquiries, order taking, payment collection, shipping and delivery, after-sales. Supporting work: stock and purchasing, money, people, management.">
+      <div class="lab">Customer-facing work<small>(in order)</small></div>
+      <div class="chev">
+        <div class="cv"><span class="n">1</span><b>Marketing</b><span>Get found</span></div>
+        <div class="cv us"><span class="n">2</span><b>Customer inquiries</b><span>Answer questions</span></div>
+        <div class="cv us"><span class="n">3</span><b>Order taking</b><span>Take and record orders</span></div>
+        <div class="cv us"><span class="n">4</span><b>Payment collection</b><span>Receive and check money</span></div>
+        <div class="cv"><span class="n">5</span><b>Shipping and delivery</b><span>Deliver the product</span></div>
+        <div class="cv"><span class="n">6</span><b>After-sales</b><span>Repeat buys and returns</span></div>
+      </div>
+      <div class="lab">Supporting work<small>(covers every step)</small></div>
+      <div class="supp">
+        <div class="bar"><b>Stock and purchasing</b><span>Never run out, never overstock</span></div>
+        <div class="bar"><b>Money (accounting and tax)</b><span>Record sales and costs, pay tax</span></div>
+        <div class="bar"><b>People (hiring, attendance, payroll)</b><span>Hire people and pay for their work</span></div>
+        <div class="bar"><b>Management</b><span>Decide from the numbers</span></div>
       </div>
     </div>
-    <figcaption>Company names under each tool are examples from our research (November 2026), not full lists.</figcaption>
-  </figure>
+    <div class="key"><span><i></i>Work that Satu Inbox covers today (one chat inbox, order drafts, transfer photo reading)</span></div>
+  </section>
 
-  <section class="flowsec">
-    <div>
-      <h2>Connected tools: one order passes through every function</h2>
-      <p class="lede">When the tools share one order record, each step hands its data to the next, so nobody types the same order twice. The record starts in the chat, where most Indonesian sellers take orders.</p>
+  <section>
+    <h2><span class="no">②</span>How the jobs connect: what gets checked between them</h2>
+    <p class="lede">Between one job and the next, something gets checked every time. When the tools are connected, that check happens on its own. Each numbered line matches a card below; touch either one and both light up. The thick lines 1 to 3 matter most.</p>
+    <div class="netbox">
+      <svg class="net" viewBox="0 0 1100 470" role="img" aria-label="Connections between jobs. 1 Orders and stock: is it in stock. 2 Orders and payment: does the amount match. 3 Payment and shipping: is it paid. 4 Shipping and stock: cut stock on every shop. 5 Shipping and inquiries: tracking number to the chat. 6 Payment and money: record the sale. 7 Orders and after-sales: add to the buyer list. 8 Inquiries and people: who sold it. All numbers flow into management.">
+        <path class="ln key hk" data-k="1" d="M450 164 L450 390"/>
+        <path class="ln key hk" data-k="2" d="M490 164 Q540 216 590 164"/>
+        <path class="ln key hk" data-k="3" d="M672 164 Q732 216 792 164"/>
+        <path class="ln hk" data-k="4" d="M850 164 C850 290 510 280 510 390"/>
+        <path class="ln hk" data-k="5" d="M823 100 C823 8 277 8 277 100"/>
+        <path class="ln hk" data-k="6" d="M620 164 L620 390"/>
+        <path class="ln hk" data-k="7" d="M480 100 C480 58 1005 58 1005 100"/>
+        <path class="ln hk" data-k="8" d="M250 164 L170 390"/>
+
+        <rect class="np" x="20" y="100" width="150" height="64" rx="10"/><text class="tp" x="95" y="137" text-anchor="middle">1 Marketing</text>
+        <rect class="np" x="202" y="100" width="150" height="64" rx="10"/><text class="tp" x="277" y="137" text-anchor="middle">2 Inquiries</text>
+        <rect class="np" x="384" y="100" width="150" height="64" rx="10"/><text class="tp" x="459" y="137" text-anchor="middle">3 Orders</text>
+        <rect class="np" x="566" y="100" width="150" height="64" rx="10"/><text class="tp" x="641" y="137" text-anchor="middle">4 Payment</text>
+        <rect class="np" x="748" y="100" width="150" height="64" rx="10"/><text class="tp" x="823" y="137" text-anchor="middle">5 Shipping</text>
+        <rect class="np" x="930" y="100" width="150" height="64" rx="10"/><text class="tp" x="1005" y="137" text-anchor="middle">6 After-sales</text>
+        <text class="fl" x="186" y="138" text-anchor="middle">›</text><text class="fl" x="368" y="138" text-anchor="middle">›</text><text class="fl" x="550" y="138" text-anchor="middle">›</text><text class="fl" x="732" y="138" text-anchor="middle">›</text><text class="fl" x="914" y="138" text-anchor="middle">›</text>
+
+        <rect class="ns" x="40" y="390" width="180" height="56" rx="10"/><text class="ts" x="130" y="423" text-anchor="middle">People (payroll)</text>
+        <rect class="ns" x="330" y="390" width="230" height="56" rx="10"/><text class="ts" x="445" y="423" text-anchor="middle">Stock and purchasing</text>
+        <rect class="ns" x="590" y="390" width="200" height="56" rx="10"/><text class="ts" x="690" y="423" text-anchor="middle">Money (accounting)</text>
+        <rect class="ns" x="840" y="390" width="240" height="56" rx="10"/><text class="ts" x="960" y="414" text-anchor="middle">Management</text><text class="tsub" x="960" y="433" text-anchor="middle">Numbers 1–8 arrive every morning</text>
+
+        <g class="bg hk" data-k="1" tabindex="0"><circle class="bd" cx="450" cy="277" r="13"/><text class="bn" x="450" y="282" text-anchor="middle">1</text><text class="bl" x="468" y="282">In stock?</text></g>
+        <g class="bg hk" data-k="2" tabindex="0"><circle class="bd" cx="540" cy="190" r="13"/><text class="bn" x="540" y="195" text-anchor="middle">2</text><text class="bl" x="540" y="226" text-anchor="middle">Amount matches?</text></g>
+        <g class="bg hk" data-k="3" tabindex="0"><circle class="bd" cx="732" cy="190" r="13"/><text class="bn" x="732" y="195" text-anchor="middle">3</text><text class="bl" x="732" y="226" text-anchor="middle">Paid?</text></g>
+        <g class="bg hk" data-k="4" tabindex="0"><circle class="bd" cx="777" cy="248" r="13"/><text class="bn" x="777" y="253" text-anchor="middle">4</text><text class="bl" x="795" y="253">Cut stock on every shop</text></g>
+        <g class="bg hk" data-k="5" tabindex="0"><circle class="bd" cx="550" cy="31" r="13"/><text class="bn" x="550" y="36" text-anchor="middle">5</text><text class="bl" x="570" y="20">Tracking number to the chat</text></g>
+        <g class="bg hk" data-k="6" tabindex="0"><circle class="bd" cx="620" cy="330" r="13"/><text class="bn" x="620" y="335" text-anchor="middle">6</text><text class="bl" x="638" y="335">Record the sale</text></g>
+        <g class="bg hk" data-k="7" tabindex="0"><circle class="bd" cx="857" cy="71" r="13"/><text class="bn" x="857" y="76" text-anchor="middle">7</text><text class="bl" x="875" y="76">Add to buyer list</text></g>
+        <g class="bg hk" data-k="8" tabindex="0"><circle class="bd" cx="210" cy="277" r="13"/><text class="bn" x="210" y="282" text-anchor="middle">8</text><text class="bl" x="228" y="282">Who sold it?</text></g>
+      </svg>
     </div>
 
-    <div class="flowhead"><span></span><span>Function and tool</span><span>Hands to the next step</span><span>What the connection gives</span></div>
-    <ol class="flow">
-      <li class="hop"><span class="n">1</span>
-        <div class="node front"><span class="fn">Marketing</span><b>Ads</b></div>
-        <div class="pass">which ad the buyer came from</div>
-        <div class="gain">Sales per ad, not only clicks<s>the ad and the sale never meet</s></div></li>
-      <li class="hop"><span class="n">2</span>
-        <div class="node front us"><span class="fn">Sales · Satu Inbox</span><b>Chat inbox</b></div>
-        <div class="pass">buyer, items, address</div>
-        <div class="gain">The order is drafted from the chat<s>staff copy each chat into a sheet</s></div></li>
-      <li class="hop"><span class="n">3</span>
-        <div class="node front"><span class="fn">Sales</span><b>Order link</b></div>
-        <div class="pass">order and total</div>
-        <div class="gain">The buyer confirms the order and the amount is fixed<s>prices typed by hand, with mistakes</s></div></li>
-      <li class="hop"><span class="n">4</span>
-        <div class="node behind"><span class="fn">Finance</span><b>Payment check</b></div>
-        <div class="pass">paid or not paid</div>
-        <div class="gain">Each transfer is matched to its order, and reused or wrong transfer photos are caught<s>staff check bank apps one by one</s></div></li>
-      <li class="hop"><span class="n">5</span>
-        <div class="node behind"><span class="fn">Operations</span><b>Orders and stock</b></div>
-        <div class="pass">stock reserved, pick list</div>
-        <div class="gain">Stock drops on every channel at once<s>the same item sells twice on Shopee and WhatsApp</s></div></li>
-      <li class="hop"><span class="n">6</span>
-        <div class="node behind"><span class="fn">Operations</span><b>Shipping</b></div>
-        <div class="pass">tracking number</div>
-        <div class="gain">The tracking number goes back into the same chat<s>buyers ask "where is my parcel?"</s></div></li>
-      <li class="hop"><span class="n">7</span>
-        <div class="node behind"><span class="fn">Finance</span><b>Accounting and tax</b></div>
-        <div class="pass">sale, fees, tax</div>
-        <div class="gain">Every sale is booked automatically<s>the books are typed again at month end</s></div></li>
-      <li class="hop"><span class="n">8</span>
-        <div class="node mg"><span class="fn">Owner and management</span><b>Owner reports</b></div>
-        <div class="pass end">one daily report</div>
-        <div class="gain">Sales, unanswered chats, unpaid orders and low stock in one place<s>the owner asks each person separately</s></div></li>
-    </ol>
+    <div class="links">
+      <div class="lk hk" data-k="1" tabindex="0"><span class="b">1</span><span class="pair">Order taking × Stock</span><span class="q">Can we take this order? (Is it in stock?)<em>KEY</em></span>
+        <span class="no">Staff check stock on each marketplace before replying. They accept orders for sold-out items and cancel later.</span><span class="yes">Stock is checked automatically when the order comes in. Items that are out of stock are not accepted.</span></div>
+      <div class="lk hk" data-k="2" tabindex="0"><span class="b">2</span><span class="pair">Order taking × Payment collection</span><span class="q">Does the amount match?<em>KEY</em></span>
+        <span class="no">Staff compare the transfer photo with the order total by eye. Short payments and reused photos get missed.</span><span class="yes">Each incoming payment is matched to its order total automatically. Only mismatches are flagged.</span></div>
+      <div class="lk hk" data-k="3" tabindex="0"><span class="b">3</span><span class="pair">Payment collection × Shipping</span><span class="q">Can we ship it? (Is it paid?)<em>KEY</em></span>
+        <span class="no">One person checks payments and another ships, so unpaid orders get shipped.</span><span class="yes">Only paid orders appear on the shipping list.</span></div>
+      <div class="lk hk" data-k="4" tabindex="0"><span class="b">4</span><span class="pair">Shipping × Stock</span><span class="q">Did the stock go down?</span>
+        <span class="no">Staff subtract Shopee sales from the WhatsApp stock by hand. The same item sells twice.</span><span class="yes">Wherever it sells, stock drops on every marketplace at once.</span></div>
+      <div class="lk hk" data-k="5" tabindex="0"><span class="b">5</span><span class="pair">Shipping × Customer inquiries</span><span class="q">Where is my parcel?</span>
+        <span class="no">Staff send tracking numbers one by one. When they forget, buyers ask.</span><span class="yes">The tracking number lands in the buyer's chat as soon as the parcel ships.</span></div>
+      <div class="lk hk" data-k="6" tabindex="0"><span class="b">6</span><span class="pair">Payment collection × Money</span><span class="q">Is the sale recorded?</span>
+        <span class="no">Sales and fees are typed in again at month end.</span><span class="yes">The sale goes into the books as soon as the payment is confirmed.</span></div>
+      <div class="lk hk" data-k="7" tabindex="0"><span class="b">7</span><span class="pair">Order taking × After-sales</span><span class="q">Who bought what?</span>
+        <span class="no">Buyers get lost in the chat history.</span><span class="yes">A buyer list builds up by product, ready for the next message.</span></div>
+      <div class="lk hk" data-k="8" tabindex="0"><span class="b">8</span><span class="pair">Customer inquiries × People</span><span class="q">Who sold how much?</span>
+        <span class="no">Nobody knows which staff member took which order.</span><span class="yes">Sales per staff member are counted and can feed commission.</span></div>
+    </div>
+  </section>
 
-    <div class="sub2">Also connected</div>
-    <div class="branches">
-      <div class="branch"><span class="pair">Orders and stock<i>+</i>Purchasing</span><span>Low stock creates a purchase order for the supplier.</span></div>
-      <div class="branch"><span class="pair">Chat inbox<i>+</i>Repeat messages</span><span>Past buyers from the chat get the next promo.</span></div>
-      <div class="branch"><span class="pair">Chat inbox<i>+</i>Payroll</span><span>Commission per staff member, from the sales each one closed in the chat.</span></div>
+  <section>
+    <h2><span class="no">③</span>Each job: how it is done today, the tool, the effect</h2>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Job</th><th>How it is done today, and the problem</th><th>Tool that makes it easier (example companies)</th><th>Effect on the business</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">Customer-facing work</td></tr>
+          <tr class="p"><td class="job"><b>1 Marketing</b><small>Get found</small></td>
+            <td>Posts and ads on Instagram and TikTok, plus ads inside marketplaces. Chat orders are not linked to the ads, so nobody knows which ad made sales.</td>
+            <td>Ads, with a record of which ad each buyer came from<span class="ex">Meta, TikTok, Google</span></td>
+            <td><div class="eff"><span class="ef u">Sales ↑</span></div></td></tr>
+          <tr class="p"><td class="job"><b>2 Customer inquiries</b><small>Answer questions</small></td>
+            <td>Staff reply in each app separately: WhatsApp, Instagram, Shopee chat. 94.76% of online sellers sell through chat (BPS 2024). Slow replies lose buyers, and with several staff nobody knows who replied.</td>
+            <td>Chat inbox<span class="us-tag">Satu Inbox</span><span class="ex">Mekari Qontak, Desty Chat, Barantum</span></td>
+            <td><div class="eff"><span class="ef u">Sales ↑</span><span class="ef t">Work ↓</span></div></td></tr>
+          <tr class="p"><td class="job"><b>3 Order taking</b><small>Take and record orders</small></td>
+            <td>Staff copy items, quantities and addresses from the chat into a notebook or spreadsheet. Typos and missing details happen.</td>
+            <td>Order drafts<span class="us-tag">Satu Inbox</span>, order links<span class="ex">Scalev, OrderOnline, Mayar</span></td>
+            <td><div class="eff"><span class="ef t">Work ↓</span><span class="ef m">Errors ↓</span></div></td></tr>
+          <tr class="p"><td class="job"><b>4 Payment collection</b><small>Receive and check money</small></td>
+            <td>Staff receive a transfer photo and check each one in the bank app. 74.79% of payments are cash or cash on delivery (BPS 2024). Missed checks, reused photos and wrong amounts happen.</td>
+            <td>Transfer photo reading<span class="us-tag">Satu Inbox</span>, payment checks, payment gateways<span class="ex">Moota, Midtrans, Xendit</span></td>
+            <td><div class="eff"><span class="ef t">Work ↓</span><span class="ef m">Errors ↓</span></div></td></tr>
+          <tr class="p"><td class="job"><b>5 Shipping and delivery</b><small>Deliver the product</small></td>
+            <td>Staff make shipping labels and send tracking numbers to buyers by hand. Buyers ask "where is my parcel?"</td>
+            <td>Shipping labels and courier booking<span class="ex">Biteship, KiriminAja, Shipper</span></td>
+            <td><div class="eff"><span class="ef t">Work ↓</span></div></td></tr>
+          <tr class="p"><td class="job"><b>6 After-sales</b><small>Repeat buys and returns</small></td>
+            <td>Past buyers are buried in chat history, so the next message is hard to send. How returns are handled: <span class="tbc">not yet researched</span></td>
+            <td>Buyer list, broadcasts, points<span class="ex">SleekFlow, Wablas, Stamps</span></td>
+            <td><div class="eff"><span class="ef u">Sales ↑</span></div></td></tr>
+          <tr class="grp"><td colspan="4">Supporting work</td></tr>
+          <tr class="s"><td class="job"><b>Stock and purchasing</b><small>Never run out, never overstock</small></td>
+            <td>Stock is counted separately for Shopee, Tokopedia and WhatsApp. Items sell twice or run out.</td>
+            <td>Stock and order management across channels, purchasing<span class="ex">Jubelio, Ginee, BigSeller</span></td>
+            <td><div class="eff"><span class="ef u">Sales ↑</span><span class="ef m">Errors ↓</span></div></td></tr>
+          <tr class="s"><td class="job"><b>Money (accounting and tax)</b><small>Record and pay tax</small></td>
+            <td>Sales and fees are typed in again at month end. 13.54% of online sellers use a computer (BPS 2024).</td>
+            <td>Accounting and tax<span class="ex">Mekari Jurnal, Accurate, Kledo</span></td>
+            <td><div class="eff"><span class="ef t">Work ↓</span><span class="ef m">Errors ↓</span></div></td></tr>
+          <tr class="s"><td class="job"><b>People (hiring, attendance, payroll)</b><small>Hire and pay</small></td>
+            <td>How attendance and pay are calculated: <span class="tbc">not yet researched</span></td>
+            <td>Payroll and attendance<span class="ex">Mekari Talenta, Gadjian, LinovHR</span></td>
+            <td><div class="eff"><span class="ef t">Work ↓</span></div></td></tr>
+          <tr class="s"><td class="job"><b>Management</b><small>Decide from the numbers</small></td>
+            <td>The owner asks each staff member and checks a different screen in each app. Unanswered chats and unpaid orders stay invisible.</td>
+            <td>Owner reports<span class="ex">majoo, Moka, iSeller (all show till data only)</span></td>
+            <td><div class="eff"><span class="ef u">Sales ↑</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Figures are from the 2024 e-commerce survey by BPS (Statistics Indonesia). Company names are examples found in our November 2026 research, not full lists.</p>
+  </section>
+
+  <section>
+    <h2><span class="no">④</span>The owner's three questions</h2>
+    <p class="lede">What an owner worries about falls into these three. The colors match the "Effect" column in ③.</p>
+    <div class="issues">
+      <div class="iss u"><h3>Grow sales</h3><span class="q">Are we losing customers?</span>
+        <ul><li>Marketing: which ad worked</li><li>Customer inquiries: are replies late</li><li>After-sales: do past buyers come back</li><li>Stock: are we losing sales to stockouts</li><li>Management: can we see where to act</li></ul></div>
+      <div class="iss t"><h3>Cut the work</h3><span class="q">Are we typing the same thing again and again?</span>
+        <ul><li>Customer inquiries: jumping between apps</li><li>Order taking: copying chats by hand</li><li>Payment collection: checking the bank one by one</li><li>Shipping: sending tracking numbers by hand</li><li>Money and people: retyping at month end</li></ul></div>
+      <div class="iss m"><h3>Cut the errors</h3><span class="q">Do the money and the goods add up?</span>
+        <ul><li>Order taking: typos and missing details</li><li>Payment collection: missed checks and fake transfer photos</li><li>Stock: selling the same item twice</li><li>Money: sales that don't match the books</li></ul></div>
     </div>
   </section>
 </div>
+<script>
+(() => {
+  const all = [...document.querySelectorAll('[data-k]')];
+  let pinned = null;
+  const show = k => all.forEach(e => e.classList.toggle('on', e.dataset.k === k));
+  document.querySelectorAll('.hk').forEach(el => {
+    const k = el.dataset.k;
+    el.addEventListener('mouseenter', () => show(k));
+    el.addEventListener('mouseleave', () => show(pinned));
+    el.addEventListener('focus', () => show(k));
+    el.addEventListener('click', () => { pinned = pinned === k ? null : k; show(pinned); });
+  });
+})();
+</script>
 
 </body>
 </html>
