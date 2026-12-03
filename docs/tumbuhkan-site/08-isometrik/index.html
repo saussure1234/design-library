@@ -10,17 +10,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&display=swap" rel="stylesheet">
 <style>
 :root{
+  /* 色の組み合わせ（switch.js が差し替える。既定＝深い森×ライム） */
+  --brand:#14532D; --brand-ink:#FFFFFF; --tint:#ECF4EE; --pop:#B8E62E; --on-pop:#14532D;
+  --accent:var(--brand);
+  --pop-b:var(--pop); --on-pop-b:var(--on-pop);   /* brand の地の上の pop */
+  --pop-w:var(--pop); --on-pop-w:var(--on-pop);   /* 白・淡い地の上で地として塗る pop */
+  --bi8:color-mix(in srgb,var(--brand-ink) 80%,transparent);
+  --iso-l:color-mix(in srgb,var(--brand) 42%,#101014);   /* 立体の輪郭 */
   --ink:#16161D;
-  --accent:#16161D;          /* 差し色はここ1か所 */
   --paper:#FFFFFF;
   --soft:#4D4D57;
   --mute:#8E8E98;
   --line:#E4E4E8;
   --tint:#F5F5F6;
-  /* 三つの灰（上・左・右） */
-  --g1:#F7F7F8; --g2:#E1E1E6; --g3:#C5C5CC;
+  /* 家具の三つの面（上・左・右） */
+  --g1:#FFFFFF; --g2:color-mix(in srgb,var(--brand) 10%,#fff); --g3:color-mix(in srgb,var(--brand) 23%,#fff);
   --pad:20px;
 }
+html.mono{--pop-b:#FFFFFF;--on-pop-b:var(--brand);--pop-w:#E4E4E7;--on-pop-w:var(--brand)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -31,9 +38,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .logo{font-family:'Inter Tight',sans-serif;font-weight:750;font-size:20px;letter-spacing:-.025em;line-height:1}
 .pl{font-weight:750;letter-spacing:-.02em}
 .pl i{font-style:normal;font-weight:300}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:8px;background:var(--brand);color:var(--brand-ink);font-weight:600;font-size:16px;white-space:nowrap}
 .btn-s{height:38px;padding:0 14px;font-size:14px;border-radius:7px}
-.ghost{display:inline-flex;align-items:center;gap:8px;height:52px;font-weight:600;font-size:16px}
+.btn.pop{background:var(--pop-b);color:var(--on-pop-b)}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:52px;font-weight:600;font-size:16px;color:var(--brand)}
 .ghost::after{content:"→";transition:transform .25s}
 .ghost:hover::after{transform:translateX(3px)}
 
@@ -58,20 +66,27 @@ h1{font-size:clamp(46px,13vw,96px);font-weight:750;letter-spacing:-.045em;line-h
 /* diorama */
 .dio{position:relative;margin:34px -12px 20px}
 .dio svg{display:block;width:100%;height:auto;overflow:visible}
-.iso polygon,.iso path,.iso line{vector-effect:non-scaling-stroke;stroke:var(--ink);stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+.iso polygon,.iso path,.iso line{vector-effect:non-scaling-stroke;stroke:var(--iso-l);stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
 .a1{fill:var(--g1)}.a2{fill:var(--g2)}.a3{fill:var(--g3)}
-.s1{fill:#EDEDF0}.s2{fill:#D9D9DF}.s3{fill:#BFBFC7}
-.w1{fill:#fff}.w2{fill:#F2F2F4}.w3{fill:#E6E6EA}
-.k1{fill:color-mix(in srgb,var(--accent) 55%,#fff)}.k2{fill:color-mix(in srgb,var(--accent) 80%,#fff)}.k3{fill:var(--accent)}
-.iso .dk{fill:var(--ink)}
+/* 床（上＝淡い地・縁＝brand） */
+.s1{fill:var(--tint)}.s2{fill:color-mix(in srgb,var(--brand) 62%,#fff)}.s3{fill:color-mix(in srgb,var(--brand) 82%,#fff)}
+/* 奥の壁（brand） */
+.w1{fill:color-mix(in srgb,var(--brand) 48%,#fff)}.w2{fill:color-mix(in srgb,var(--brand) 74%,#fff)}.w3{fill:var(--brand)}
+/* 部屋を仕切る低い壁 */
+.m1{fill:color-mix(in srgb,var(--brand) 22%,#fff)}.m2{fill:color-mix(in srgb,var(--brand) 40%,#fff)}.m3{fill:color-mix(in srgb,var(--brand) 58%,#fff)}
+/* 紙（帳簿） */
+.p1{fill:#fff}.p2{fill:#F4F4F6}.p3{fill:#E8E8EC}
+/* pop：荷物・椅子・ベンチ */
+.k1{fill:var(--pop)}.k2{fill:color-mix(in srgb,var(--pop) 84%,#000)}.k3{fill:color-mix(in srgb,var(--pop) 68%,#000)}
+.iso .dk{fill:var(--brand)}
 .iso .wh{fill:#fff}
-.iso .gr{fill:var(--g3);stroke:none}
+.iso .gr{fill:color-mix(in srgb,var(--brand) 30%,#fff);stroke:none}
 .iso .ln{fill:none}
-.iso .lg{fill:none;stroke:#9A9AA3}
-.tagi{position:absolute;transform:translate(-50%,calc(-100% - 26px));display:flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 5px;background:#fff;border:1px solid var(--ink);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
-.tagi b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;font-weight:700;letter-spacing:0}
-.tagi::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:26px;background:var(--ink)}
-.tagi::before{content:"";position:absolute;left:calc(50% - 3px);top:calc(100% + 23px);width:7px;height:7px;border-radius:50%;background:var(--ink);border:2px solid #fff;box-sizing:content-box;margin:-2px}
+.iso .lg{fill:none;stroke:color-mix(in srgb,var(--brand) 40%,#fff)}
+.tagi{position:absolute;transform:translate(-50%,calc(-100% - 26px));display:flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 5px;background:#fff;color:var(--brand);border:1.5px solid var(--brand);box-shadow:0 4px 12px -4px rgba(0,0,0,.25);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+.tagi b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--pop-w);color:var(--on-pop-w);font-size:10px;font-weight:700;letter-spacing:0}
+.tagi::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:26px;margin-left:-.75px;background:var(--brand)}
+.tagi::before{content:"";position:absolute;left:calc(50% - 3px);top:calc(100% + 23px);width:7px;height:7px;border-radius:50%;background:var(--brand);border:2px solid #fff;box-sizing:content-box;margin:-2px}
 .tagi.down{transform:translate(-50%,26px)}
 .tagi.down::after{top:auto;bottom:100%}
 .tagi.down::before{top:-28px}
@@ -90,25 +105,25 @@ h1{font-size:clamp(46px,13vw,96px);font-weight:750;letter-spacing:-.045em;line-h
 .card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
 .card .vg{background:var(--tint);padding:18px 18px 6px;position:relative}
 .card .vg svg{display:block;width:78%;margin:0 auto;height:auto;overflow:visible}
-.card .no{position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.card .no{position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--pop-w);color:var(--on-pop-w);font-size:11px;font-weight:700;display:grid;place-items:center}
 .card .bd{padding:20px 20px 22px}
 .card .tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.card h3{font-size:26px;margin-top:8px;line-height:1.1}
+.card h3{font-size:26px;margin-top:8px;line-height:1.1;color:var(--brand)}
 .card p{font-size:16px;line-height:1.5;color:var(--soft);margin-top:10px}
 .card ul{margin-top:16px}
 .card li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px;font-weight:600;letter-spacing:-.005em}
-.card li::before{content:"";width:9px;height:9px;flex:none;background:var(--ink);transform:rotate(45deg) skew(-12deg,-12deg) scale(.85)}
+.card li::before{content:"";width:9px;height:9px;flex:none;background:var(--brand);transform:rotate(45deg) skew(-12deg,-12deg) scale(.85)}
 .price{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 .price b{font-weight:600}
-.price a{font-weight:600;border-bottom:1.5px solid var(--ink)}
+.price a{font-weight:600;color:var(--brand);border-bottom:1.5px solid var(--brand)}
 
 /* closing */
 .closing{padding-top:24px;padding-bottom:64px}
-.cl{position:relative;border-radius:16px;background:var(--tint);padding:40px 22px 26px;overflow:hidden}
+.cl{position:relative;border-radius:16px;background:var(--brand);color:var(--brand-ink);padding:40px 22px 26px;overflow:hidden}
 .cl svg.grid{position:absolute;inset:0;width:100%;height:100%}
 .cl .in{position:relative}
 .cl h2{font-size:clamp(36px,10vw,84px);font-weight:750;letter-spacing:-.045em;line-height:1}
-.cl p{font-size:17px;color:var(--soft);margin-top:16px}
+.cl p{font-size:17px;color:var(--bi8);margin-top:16px}
 .cl .btn{margin-top:24px;width:100%}
 
 footer{border-top:1px solid var(--line)}
@@ -156,7 +171,7 @@ footer{border-top:1px solid var(--line)}
 <body>
 <header class="hd">
   <div class="wrap hd-in">
-    <a class="home" href="#"><span class="logo">Tumbuhkan</span></a>
+    <a class="home" href="#"><span class="logo"><span class="brandword">Tumbuhkan</span></span></a>
     <nav><a href="#produk">Produk</a><a href="#">Harga</a><a href="#">Masuk</a></nav>
     <a class="btn btn-s" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
     <button class="burger" aria-label="Menu" onclick="document.querySelector('.menu').classList.toggle('open')"><i></i></button>
@@ -176,7 +191,7 @@ footer{border-top:1px solid var(--line)}
   <div class="tx tx2">
     <p class="sub">Chat, pesanan, pembayaran, pengiriman, stok sampai pembukuan, semuanya dalam satu tempat untuk satu tim.</p>
     <div class="ctas">
-      <a class="btn" href="https://tumbuhkan.com/chat">Coba Tumbuhkan Chat gratis 7 hari</a>
+      <a class="btn" href="https://tumbuhkan.com/chat"><span>Coba <span class="brandword">Tumbuhkan</span><span class="prodword"> Chat</span> gratis 7 hari</span></a>
       <a class="ghost" href="#produk">Lihat semua produk</a>
     </div>
   </div>
@@ -188,7 +203,7 @@ footer{border-top:1px solid var(--line)}
     <article class="card" id="chat">
       <div class="vg"><span class="no">01</span><svg class="iso" data-room="A"></svg></div>
       <div class="bd">
-        <div class="head"><span class="tag">Inbox chat</span><h3 class="pl">Tumbuhkan <i>Chat</i></h3></div>
+        <div class="head"><span class="tag">Inbox chat</span><h3 class="pl"><span class="brandword">Tumbuhkan</span><i class="prodword"> Chat</i></h3></div>
         <p>Chat WhatsApp, Instagram, TikTok Shop, Shopee dan Tokopedia masuk ke satu inbox. AI menyiapkan balasan dari katalogmu.</p>
         <ul><li>Satu inbox untuk lima channel</li><li>Balasan AI dari katalog</li><li>Broadcast WhatsApp</li></ul>
         <div class="price"><b>Rp 139.000 / bulan</b><a href="https://tumbuhkan.com/chat">tumbuhkan.com/chat</a></div>
@@ -197,7 +212,7 @@ footer{border-top:1px solid var(--line)}
     <article class="card" id="order">
       <div class="vg"><span class="no">02</span><svg class="iso still" data-room="B"></svg></div>
       <div class="bd">
-        <div class="head"><span class="tag">Pesanan sampai paket</span><h3 class="pl">Tumbuhkan <i>Order</i></h3></div>
+        <div class="head"><span class="tag">Pesanan sampai paket</span><h3 class="pl"><span class="brandword">Tumbuhkan</span><i class="prodword"> Order</i></h3></div>
         <p>Dari chat jadi pesanan, link pembayaran, cek mutasi otomatis, kirim paket dan COD, sampai retur dan stok.</p>
         <ul><li>Link pembayaran &amp; cek mutasi</li><li>Kirim paket &amp; COD</li><li>Retur dan stok semua channel</li></ul>
       </div>
@@ -205,7 +220,7 @@ footer{border-top:1px solid var(--line)}
     <article class="card" id="untung">
       <div class="vg"><span class="no">03</span><svg class="iso" data-room="D"></svg></div>
       <div class="bd">
-        <div class="head"><span class="tag">Pembukuan &amp; pajak</span><h3 class="pl">Tumbuhkan <i>Untung</i></h3></div>
+        <div class="head"><span class="tag">Pembukuan &amp; pajak</span><h3 class="pl"><span class="brandword">Tumbuhkan</span><i class="prodword"> Untung</i></h3></div>
         <p>Pembukuan langsung dari transaksi harian, sampai laporan untung dan pajak bulanan.</p>
         <ul><li>Jurnal otomatis dari penjualan</li><li>Biaya &amp; nota</li><li>Pajak bulanan</li></ul>
       </div>
@@ -213,7 +228,7 @@ footer{border-top:1px solid var(--line)}
     <article class="card" id="tim">
       <div class="vg"><span class="no">04</span><svg class="iso" data-room="C"></svg></div>
       <div class="bd">
-        <div class="head"><span class="tag">Absensi &amp; gaji</span><h3 class="pl">Tumbuhkan <i>Tim</i></h3></div>
+        <div class="head"><span class="tag">Absensi &amp; gaji</span><h3 class="pl"><span class="brandword">Tumbuhkan</span><i class="prodword"> Tim</i></h3></div>
         <p>Absensi, shift dan gaji tim, juga untuk HP yang dipakai bersama.</p>
         <ul><li>Absen dari HP bersama</li><li>Shift &amp; lembur</li><li>Slip gaji</li></ul>
       </div>
@@ -223,12 +238,12 @@ footer{border-top:1px solid var(--line)}
 
 <section class="wrap closing">
   <div class="cl">
-    <svg class="grid" aria-hidden="true"><defs><pattern id="isog" width="34.64" height="20" patternUnits="userSpaceOnUse"><path d="M0 0 L34.64 20 M34.64 0 L0 20" stroke="#E3E3E8" stroke-width="1" fill="none"/></pattern><linearGradient id="gf" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F5F5F6"/><stop offset=".45" stop-color="#F5F5F6" stop-opacity=".92"/><stop offset="1" stop-color="#F5F5F6" stop-opacity="0"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#isog)"/><rect width="100%" height="100%" fill="url(#gf)"/></svg>
+    <svg class="grid" aria-hidden="true"><defs><pattern id="isog" width="34.64" height="20" patternUnits="userSpaceOnUse"><path d="M0 0 L34.64 20 M34.64 0 L0 20" style="stroke:color-mix(in srgb,var(--brand-ink) 22%,transparent)" stroke-width="1" fill="none"/></pattern><linearGradient id="gf" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--brand)"/><stop offset=".45" style="stop-color:var(--brand);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--brand);stop-opacity:0"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#isog)"/><rect width="100%" height="100%" fill="url(#gf)"/></svg>
     <div class="in">
       <h2>Mulai dari chat. Tumbuh dari sana.</h2>
       <div class="side">
-        <p>Tumbuhkan Chat bisa dicoba gratis 7 hari.</p>
-        <a class="btn" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
+        <p><span class="brandword">Tumbuhkan</span><span class="prodword"> Chat</span> bisa dicoba gratis 7 hari.</p>
+        <a class="btn pop" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
       </div>
     </div>
   </div>
@@ -237,7 +252,7 @@ footer{border-top:1px solid var(--line)}
 
 <footer>
   <div class="wrap ft">
-    <div><span class="logo">Tumbuhkan</span><span class="by">by Samurai Style</span></div>
+    <div><span class="logo"><span class="brandword">Tumbuhkan</span></span><span class="by">by Samurai Style</span></div>
     <nav><a href="#produk">Produk</a><a href="#">Harga</a><a href="#">Masuk</a></nav>
     <small>© 2026 Samurai Style</small>
   </div>
@@ -308,7 +323,7 @@ footer{border-top:1px solid var(--line)}
     B(.6,2,0,3.2,.25,2.5), B(.6,7.75,0,3.2,.25,2.5), B(.6,2,2.5,3.2,6,.3),
     B(.9,4.3,2.8,1,1.4,.12), B(1,3,2.92,.25,4,2.3,{deco:screen}),
     B(2.3,3.6,2.8,.7,2.6,.08,{deco:keys}), B(2.6,6.4,2.8,.55,1,.07,{deco:phone}),
-    B(4.8,4.4,0,1.2,1.2,.3), B(5.25,4.85,.3,.3,.3,1.2), B(4.6,4.2,1.5,1.6,1.6,.3), B(6,4.2,1.8,.25,1.6,1.8)
+    B(4.8,4.4,0,1.2,1.2,.3), B(5.25,4.85,.3,.3,.3,1.2), B(4.6,4.2,1.5,1.6,1.6,.3,{t:'k'}), B(6,4.2,1.8,.25,1.6,1.8,{t:'k'})
   ];
   /* Order の梱包場（ローカル座標） */
   var roomB=[
@@ -327,13 +342,13 @@ footer{border-top:1px solid var(--line)}
   var roomC=[
     B(0,.6,0,2.2,2,6.2,{deco:vents}), B(0,2.6,0,2.2,2,6.2,{deco:vents}), B(0,4.6,0,2.2,2,6.2,{deco:vents}),
     B(0,7.4,3.2,.55,1.6,2,{deco:clock}), B(0,7.5,1.2,.3,1.4,1.3,{deco:cards}),
-    B(4.35,3.2,0,.9,.3,1.1), B(4.35,6.7,0,.9,.3,1.1), B(4.2,3,1.1,1.2,4.2,.25)
+    B(4.35,3.2,0,.9,.3,1.1), B(4.35,6.7,0,.9,.3,1.1), B(4.2,3,1.1,1.2,4.2,.25,{t:'k'})
   ];
   /* Untung の机 */
   var roomD=[
     B(2,2.5,0,.3,2.8,2.5), B(6.7,2.5,0,.3,2.8,2.5), B(2,2.5,2.5,5,2.8,.3),
-    B(3,3,2.8,1.5,2,.12,{t:'w',deco:pages}), B(4.55,3,2.8,1.5,2,.12,{t:'w',deco:pages}), B(5.6,4,2.8,.8,1,.15,{deco:keys}),
-    B(4,6.05,0,1.2,1.2,.3), B(4.45,6.5,.3,.3,.3,1.2), B(3.8,5.9,1.5,1.6,1.5,.3), B(3.8,7.25,1.8,1.6,.25,1.8),
+    B(3,3,2.8,1.5,2,.12,{t:'p',deco:pages}), B(4.55,3,2.8,1.5,2,.12,{t:'p',deco:pages}), B(5.6,4,2.8,.8,1,.15,{deco:keys}),
+    B(4,6.05,0,1.2,1.2,.3), B(4.45,6.5,.3,.3,.3,1.2), B(3.8,5.9,1.5,1.6,1.5,.3,{t:'k'}), B(3.8,7.25,1.8,1.6,.25,1.8,{t:'k'}),
     B(8.2,.8,0,1.5,2.4,4.2,{deco:drawers})
   ];
   // 動く荷物（Order の台の上）
@@ -344,7 +359,7 @@ footer{border-top:1px solid var(--line)}
         +poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],'k2')
         +poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],'k3')
         +poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],'k1')
-        +'<line class="ln" style="stroke:#fff" x1="'+r2(P(x,y+d/2,z+h)[0])+'" y1="'+r2(P(x,y+d/2,z+h)[1])+'" x2="'+r2(P(x+w,y+d/2,z+h)[0])+'" y2="'+r2(P(x+w,y+d/2,z+h)[1])+'"/></g>'};
+        +'<line class="ln" style="stroke:var(--on-pop);opacity:.55" x1="'+r2(P(x,y+d/2,z+h)[0])+'" y1="'+r2(P(x,y+d/2,z+h)[1])+'" x2="'+r2(P(x+w,y+d/2,z+h)[0])+'" y2="'+r2(P(x+w,y+d/2,z+h)[1])+'"/></g>'};
     return one('a')+one('b');
   }}}
 
@@ -363,9 +378,10 @@ footer{border-top:1px solid var(--line)}
   }
 
   /* ── 店全体 ── */
-  var parts=[B(9.85,0,0,.3,3.6,1.2),B(9.85,7,0,.3,2.85,1.2),B(9.85,9.85,0,.3,.3,1.2),
-    B(0,9.85,0,3.8,.3,1.2),B(7,9.85,0,2.85,.3,1.2),B(10.15,9.85,0,3,.3,1.2),B(16.6,9.85,0,3.4,.3,1.2),
-    B(9.85,10.15,0,.3,3.2,1.2),B(9.85,16.4,0,.3,3.6,1.2)];
+  var M={t:'m'};
+  var parts=[B(9.85,0,0,.3,3.6,1.2,M),B(9.85,7,0,.3,2.85,1.2,M),B(9.85,9.85,0,.3,.3,1.2,M),
+    B(0,9.85,0,3.8,.3,1.2,M),B(7,9.85,0,2.85,.3,1.2,M),B(10.15,9.85,0,3,.3,1.2,M),B(16.6,9.85,0,3.4,.3,1.2,M),
+    B(9.85,10.15,0,.3,3.2,1.2,M),B(9.85,16.4,0,.3,3.6,1.2,M)];
   var world=shell(20,7.5).concat(parts,roomA,shift(roomB,10,0),shift(roomC,0,10),shift(roomD,10,10),
     [B(15.65,5.6,2.4,4,1.2,.85,parcels(10,0))]);
   var scene=document.getElementById('scene'), vb=draw(scene,world,6);
@@ -382,5 +398,11 @@ footer{border-top:1px solid var(--line)}
   document.querySelectorAll('svg[data-room]').forEach(function(s){draw(s,shell(10,6.6).concat(rooms[s.getAttribute('data-room')]),4)});
 })();
 </script>
+<script>
+/* 墨の組み合わせ（pop が brand と同じ色）の時だけ、brand の上の pop を白に替える */
+(function(){var d=document.documentElement;function c(){var s=getComputedStyle(d);d.classList.toggle('mono',s.getPropertyValue('--pop').trim().toLowerCase()===s.getPropertyValue('--brand').trim().toLowerCase())}
+new MutationObserver(c).observe(d,{attributes:true,attributeFilter:['style']});c();})();
+</script>
+<script src="../switch.js"></script>
 </body>
 </html>

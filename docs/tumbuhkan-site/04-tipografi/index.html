@@ -10,16 +10,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..800&display=swap" rel="stylesheet">
 <style>
 :root{
+  /* 色の組み合わせ（5変数）。switch.js が上書きする。既定＝深い森×ライム */
+  --brand:#14532D; --brand-ink:#FFFFFF; --tint:#ECF4EE; --pop:#B8E62E; --on-pop:#14532D;
+  --accent:var(--brand);
+  /* 濃い地（--brand）の上に置く明るい色。墨（--pop が --brand と同じ）の時は白にする */
+  --hi:var(--pop); --on-hi:var(--on-pop);
+  --brand-mute:color-mix(in srgb,var(--brand-ink) 74%,var(--brand));
+  --brand-rule:color-mix(in srgb,var(--brand-ink) 22%,transparent);
   --ink:#16161D;
-  --accent:#16161D;            /* 差し色：色が決まったらこの1行だけ差し替える */
   --bg:#FFFFFF;
-  --rule:#E3E3E8;
+  --rule:color-mix(in srgb,var(--brand) 16%,transparent);
   --mute:#5F5F69;
   --mute-2:#A0A0A9;
   --wrap:1440px;
   --pad:16px;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
+html.mono{--hi:#FFFFFF;--on-hi:var(--brand)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{font-family:"Inter Tight",ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -31,52 +38,58 @@ ul{list-style:none}
 .num{font-feature-settings:"tnum";font-variant-numeric:tabular-nums}
 
 /* ロゴ（仮）：ここ1か所で差し替え */
-.logo{font-weight:750;letter-spacing:-.04em;font-size:20px;line-height:1;color:var(--ink)}
+.logo{font-weight:750;letter-spacing:-.04em;font-size:20px;line-height:1;color:var(--brand)}
 
-.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 18px 0 20px;font-weight:650;font-size:16px;letter-spacing:-.01em;white-space:nowrap;border-radius:0;transition:background .2s,color .2s}
-.btn-p{background:var(--accent);color:#fff}
-.btn-p:hover{background:#000}
-.btn-l{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn-l:hover{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 18px 0 20px;font-weight:650;font-size:16px;letter-spacing:-.01em;white-space:nowrap;border-radius:0;transition:background .2s,color .2s,box-shadow .2s}
+/* 濃い地の上：明るい差し色 */
+.btn-p{background:var(--hi);color:var(--on-hi)}
+.btn-p:hover{background:var(--brand-ink);color:var(--brand)}
+.btn-l{color:var(--brand-ink);box-shadow:inset 0 0 0 1.5px var(--brand-ink)}
+.btn-l:hover{background:var(--brand-ink);color:var(--brand)}
 .btn-sm{height:38px;padding:0 14px;font-size:14px}
 
-/* header */
-.hd{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.hd-in{height:58px;display:flex;align-items:center;gap:20px;border-bottom:1.5px solid var(--ink)}
+/* header：濃い地 */
+.hd{position:sticky;top:0;z-index:30;background:var(--brand);color:var(--brand-ink)}
+.hd .logo{color:var(--brand-ink)}
+.hd-in{height:58px;display:flex;align-items:center;gap:20px;border-bottom:1.5px solid var(--brand-rule)}
 .nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:550}
 .nav a{position:relative}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:var(--hi);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
 .nav a:hover::after{transform:scaleX(1)}
-.by{font-size:12.5px;color:var(--mute-2);font-weight:500}
+.by{font-size:12.5px;color:var(--brand-mute);font-weight:500}
 @media(max-width:899px){.nav a.pc,.hd .by{display:none}.nav{gap:16px}}
 
-/* FV */
-.fv{padding-top:18px}
+/* FV：濃い地いっぱい。動く語は明るい差し色 */
+.fv{padding:18px 0 0;background:var(--brand);color:var(--brand-ink)}
+.fv .lbl{color:var(--brand-mute)}
 .meta{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px}
 .giant{font-weight:760;letter-spacing:-.06em;line-height:.86;font-size:calc((100vw - 2 * var(--pad)) / 4.62);white-space:nowrap;margin-left:-.045em}
 .giant .l1{display:block;width:max-content}
-.cyc{display:block;position:relative;height:1.1em;margin-bottom:-.12em;overflow:hidden}
+.giant .kan{display:inline-block}
+.giant .kan span{display:inline-block}
+.cyc{display:block;position:relative;height:1.1em;margin-bottom:-.12em;overflow:hidden;color:var(--hi)}
 .cyc .w{position:absolute;left:0;top:0;display:flex;white-space:nowrap;line-height:1}
 .cyc .w.thin{font-weight:250;letter-spacing:-.045em}
 .cyc .w span{display:inline-block;will-change:transform}
 .cyc .w.out{visibility:hidden}
 .fv-side{margin-top:20px}
-.sub{font-size:17px;line-height:1.5;color:var(--ink);max-width:28em;letter-spacing:-.005em}
+.sub{font-size:17px;line-height:1.5;color:var(--brand-mute);max-width:28em;letter-spacing:-.005em}
 .ctas{display:flex;flex-direction:column;gap:8px;margin-top:22px}
 .ctas .btn{width:100%}
 /* index */
-.idx{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border-top:1.5px solid var(--ink)}
-.ix{position:relative;padding:11px 0 13px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:3px}
+.idx{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border-top:1.5px solid var(--brand-ink)}
+.ix{position:relative;padding:11px 0 13px;border-bottom:1px solid var(--brand-rule);display:flex;flex-direction:column;gap:3px}
 .ix:nth-child(odd){padding-right:12px}
-.ix:nth-child(even){padding-left:12px;border-left:1px solid var(--rule)}
+.ix:nth-child(even){padding-left:12px;border-left:1px solid var(--brand-rule)}
 .ix .top{display:flex;justify-content:space-between;align-items:baseline}
-.ix .n{font-size:12px;font-weight:600;color:var(--mute-2)}
-.ix b{font-size:19px;font-weight:300;letter-spacing:-.03em;line-height:1.1;transition:font-weight .3s}
-.ix i{font-style:normal;font-size:12.5px;color:var(--mute);font-weight:500}
-.ix .bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.ix .n{font-size:12px;font-weight:600;color:var(--brand-mute)}
+.ix b{font-size:19px;font-weight:300;letter-spacing:-.03em;line-height:1.1;transition:font-weight .3s,color .3s}
+.ix i{font-style:normal;font-size:12.5px;color:var(--brand-mute);font-weight:500}
+.ix .bar{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--hi);transform:scaleX(0);transform-origin:left}
 .ix:nth-child(even) .bar{left:12px}
-.ix.on b{font-weight:700}
-.ix.on .n{color:var(--ink)}
+.ix.on b{font-weight:700;color:var(--hi)}
+.ix.on .n{color:var(--brand-ink)}
+.fv-end{height:28px}
 
 @media(min-width:900px){
   .fv{padding-top:22px}
@@ -87,28 +100,31 @@ ul{list-style:none}
   .sub{font-size:17px}
   .ctas{margin-top:24px}
   .idx{grid-template-columns:repeat(4,1fr);margin-top:40px}
-  .ix{padding:16px 18px 18px!important;border-left:1px solid var(--rule)}
+  .ix{padding:16px 18px 18px!important;border-left:1px solid var(--brand-rule)}
   .ix:first-child{border-left:0;padding-left:0!important}
   .ix .bar{left:0!important}
   .ix b{font-size:30px}
   .ix i{font-size:13.5px}
+  .fv-end{height:44px}
 }
 
-/* produk */
-.prod{padding-top:88px}
-.sec{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
+/* produk：淡い地 */
+.prod{padding:72px 0 64px;background:var(--tint)}
+.prod .lbl{color:var(--brand)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--brand);padding-bottom:12px}
 .row{padding:22px 0 26px;border-bottom:1px solid var(--rule)}
-.row .top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--mute)}
-.row .top .n{color:var(--ink)}
-.lock{font-size:calc((100vw - 2 * var(--pad)) / 7.6);line-height:.95;letter-spacing:-.05em;font-weight:760;white-space:nowrap;margin:14px 0 0 -.03em}
+.row .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:650;color:var(--brand)}
+.row .top .n{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 6px;background:var(--pop);color:var(--on-pop);font-weight:700}
+.lock{font-size:calc((100vw - 2 * var(--pad)) / 7.6);line-height:.95;letter-spacing:-.05em;font-weight:760;white-space:nowrap;margin:14px 0 0 -.03em;color:var(--brand)}
 .lock em{font-style:normal;font-weight:250;letter-spacing:-.04em}
 .feat{margin-top:18px;display:flex;flex-direction:column}
 .feat li{font-size:16.5px;font-weight:500;letter-spacing:-.01em;padding:8px 0;border-top:1px solid var(--rule);display:flex;gap:14px}
-.feat li span{font-size:12px;color:var(--mute-2);font-weight:600;padding-top:3px;min-width:22px}
-.price{display:flex;justify-content:space-between;align-items:center;margin-top:16px;height:52px;padding:0 16px;font-weight:650;font-size:15.5px;box-shadow:inset 0 0 0 1.5px var(--ink);transition:background .2s,color .2s}
-.price:hover{background:var(--ink);color:#fff}
+.feat li span{font-size:12px;color:var(--brand);font-weight:700;padding-top:3px;min-width:22px}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:16px;height:52px;padding:0 16px;font-weight:650;font-size:15.5px;background:var(--brand);color:var(--brand-ink);transition:background .2s,color .2s}
+.price svg{color:var(--hi)}
+.price:hover{background:var(--ink)}
 @media(min-width:900px){
-  .prod{padding-top:150px}
+  .prod{padding:120px 0 96px}
   .row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:30px 0 40px;align-items:start}
   .row .top{grid-column:1/-1;font-size:14px}
   .lock{grid-column:1/span 8;font-size:min(calc((100vw - 2 * var(--pad)) / 11.2), 118px);margin-top:22px}
@@ -117,32 +133,37 @@ ul{list-style:none}
   .feat li{font-size:17px;padding:10px 0}
 }
 
-/* closing */
-.closing{padding-top:110px}
-.cl-h{font-weight:760;letter-spacing:-.06em;line-height:.88;font-size:calc((100vw - 2 * var(--pad)) / 7.9);white-space:nowrap;margin-left:-.04em;padding-top:16px;border-top:1.5px solid var(--ink)}
+/* closing：明るい差し色の帯いっぱい */
+.closing{padding:56px 0 60px;background:var(--pop);color:var(--on-pop)}
+.cl-h{font-weight:760;letter-spacing:-.06em;line-height:.88;font-size:calc((100vw - 2 * var(--pad)) / 7.9);white-space:nowrap;margin-left:-.04em;padding-top:16px;border-top:1.5px solid var(--on-pop)}
 .cl-h span{display:block}
 .cl-h span+span{font-weight:250;letter-spacing:-.05em}
 .cl-b{margin-top:26px;display:flex;flex-direction:column;gap:18px}
-.cl-b p{font-size:17px;color:var(--ink)}
-.cl-b .btn{width:100%}
+.cl-b p{font-size:17px;color:var(--on-pop)}
+.cl-b .btn{width:100%;background:var(--brand);color:var(--brand-ink)}
+.cl-b .btn:hover{background:var(--ink)}
+html.mono .cl-b .btn{background:#fff;color:var(--brand)}
 @media(min-width:900px){
-  .closing{padding-top:170px}
+  .closing{padding:110px 0 100px}
   .cl-h{font-size:min(calc((100vw - 2 * var(--pad)) / 7.9), 172px)}
   .cl-b{flex-direction:row;justify-content:space-between;align-items:center;margin-top:36px}
   .cl-b p{font-size:19px}
   .cl-b .btn{width:auto;min-width:300px;height:64px;font-size:18px}
 }
-.ft{margin-top:80px}
-.ft-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0 34px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute-2)}
+.ft-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:22px 0 34px;font-size:13px;color:var(--mute-2)}
 .ft .logo{font-size:16px}
 .ft .cp{margin-left:auto}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
+<script>
+/* 墨の組み合わせ（--pop＝--brand）を見分けて html.mono を付ける（濃い地の上の差し色を白にするため） */
+(function(){var r=document.documentElement;function s(){var c=getComputedStyle(r),a=c.getPropertyValue('--pop').trim().toLowerCase(),b=c.getPropertyValue('--brand').trim().toLowerCase();r.classList.toggle('mono',a===b)}new MutationObserver(s).observe(r,{attributes:true,attributeFilter:['style']});s()})();
+</script>
 </head>
 <body>
 <header class="hd">
   <div class="wrap"><div class="hd-in">
-    <a href="#" class="logo">Tumbuhkan</a><span class="by">by Samurai Style</span>
+    <a href="#" class="logo brandword">Tumbuhkan</a><span class="by">by Samurai Style</span>
     <nav class="nav"><a href="#produk" class="pc">Produk</a><a href="#harga" class="pc">Harga</a><a href="#">Masuk</a></nav>
     <a class="btn btn-p btn-sm" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
   </div></div>
@@ -154,13 +175,13 @@ ul{list-style:none}
     <div class="meta"><span class="lbl">Untuk toko online di Indonesia</span></div>
     <div class="fv-grid">
       <h1 class="giant" id="giant" aria-label="Tumbuhkan tokomu.">
-        <span class="l1">Tumbuhkan</span>
+        <span class="l1">Tumbuh<span class="kan" id="kan"><span>k</span><span>a</span><span>n</span></span></span>
         <span class="cyc" id="cyc" aria-hidden="true"></span>
       </h1>
       <div class="fv-side">
         <p class="sub">Chat, pesanan, pembayaran, pengiriman, stok sampai pembukuan, semuanya dalam satu tempat untuk satu tim.</p>
         <div class="ctas">
-          <a class="btn btn-p" href="https://tumbuhkan.com/chat">Coba Tumbuhkan Chat gratis 7 hari <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+          <a class="btn btn-p" href="https://tumbuhkan.com/chat"><span>Coba <span class="brandword">Tumbuhkan</span><span class="prodword"> Chat</span> gratis 7 hari</span> <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
           <a class="btn btn-l" href="#produk">Lihat semua produk <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v9.5M4 8.5l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
         </div>
       </div>
@@ -171,6 +192,7 @@ ul{list-style:none}
       <a class="ix" href="#untung"><span class="top"><b>Untung</b><span class="n num">03</span></span><i>Pembukuan &amp; pajak</i><span class="bar"></span></a>
       <a class="ix" href="#tim"><span class="top"><b>Tim</b><span class="n num">04</span></span><i>Absensi &amp; gaji</i><span class="bar"></span></a>
     </nav>
+    <div class="fv-end"></div>
   </div>
 </section>
 
@@ -180,7 +202,7 @@ ul{list-style:none}
 
     <article class="row" id="chat">
       <div class="top"><span class="n num">01</span><span>Inbox chat</span></div>
-      <h2 class="lock">Tumbuhkan <em>Chat</em></h2>
+      <h2 class="lock"><span class="brandword">Tumbuhkan</span><em class="prodword"> Chat</em></h2>
       <div class="rt">
         <ul class="feat"><li><span class="num">a</span>Satu inbox untuk lima channel</li><li><span class="num">b</span>Balasan AI dari katalog</li><li><span class="num">c</span>Broadcast WhatsApp</li></ul>
         <a class="price" id="harga" href="https://tumbuhkan.com/chat">Rp 139.000 / bulan <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
@@ -188,17 +210,17 @@ ul{list-style:none}
     </article>
     <article class="row" id="order">
       <div class="top"><span class="n num">02</span><span>Pesanan sampai paket</span></div>
-      <h2 class="lock">Tumbuhkan <em>Order</em></h2>
+      <h2 class="lock"><span class="brandword">Tumbuhkan</span><em class="prodword"> Order</em></h2>
       <div class="rt"><ul class="feat"><li><span class="num">a</span>Link pembayaran &amp; cek mutasi</li><li><span class="num">b</span>Kirim paket &amp; COD</li><li><span class="num">c</span>Retur dan stok semua channel</li></ul></div>
     </article>
     <article class="row" id="untung">
       <div class="top"><span class="n num">03</span><span>Pembukuan &amp; pajak</span></div>
-      <h2 class="lock">Tumbuhkan <em>Untung</em></h2>
+      <h2 class="lock"><span class="brandword">Tumbuhkan</span><em class="prodword"> Untung</em></h2>
       <div class="rt"><ul class="feat"><li><span class="num">a</span>Jurnal otomatis dari penjualan</li><li><span class="num">b</span>Biaya &amp; nota</li><li><span class="num">c</span>Pajak bulanan</li></ul></div>
     </article>
     <article class="row" id="tim">
       <div class="top"><span class="n num">04</span><span>Absensi &amp; gaji</span></div>
-      <h2 class="lock">Tumbuhkan <em>Tim</em></h2>
+      <h2 class="lock"><span class="brandword">Tumbuhkan</span><em class="prodword"> Tim</em></h2>
       <div class="rt"><ul class="feat"><li><span class="num">a</span>Absen dari HP bersama</li><li><span class="num">b</span>Shift &amp; lembur</li><li><span class="num">c</span>Slip gaji</li></ul></div>
     </article>
   </div>
@@ -208,14 +230,14 @@ ul{list-style:none}
   <div class="wrap">
     <h2 class="cl-h"><span>Mulai dari chat.</span><span>Tumbuh dari sana.</span></h2>
     <div class="cl-b">
-      <p>Tumbuhkan Chat bisa dicoba gratis 7 hari.</p>
+      <p><span class="brandword">Tumbuhkan</span><span class="prodword"> Chat</span> bisa dicoba gratis 7 hari.</p>
       <a class="btn btn-p" href="https://tumbuhkan.com/chat">Coba gratis 7 hari <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9.5M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="ft"><div class="wrap"><div class="ft-in"><span class="logo">Tumbuhkan</span><span>by Samurai Style</span><span class="cp">© 2026 Samurai Style</span></div></div></footer>
+<footer class="ft"><div class="wrap"><div class="ft-in"><span class="logo brandword">Tumbuhkan</span><span>by Samurai Style</span><span class="cp">© 2026 Samurai Style</span></div></div></footer>
 
 <script>
 (() => {
@@ -249,6 +271,25 @@ ul{list-style:none}
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fitAll, 80); });
   fitAll();
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitAll);
+  // 名前（Tumbuh / Tumbuhkan）が切り替わったら製品名の大きさを合わせ直す
+  const refit = () => { clearTimeout(rt); rt = setTimeout(() => { fitAll(); syncKan(); }, 30); };
+  document.querySelectorAll('.lock').forEach(l => new MutationObserver(refit).observe(l, { childList: true, subtree: true, characterData: true }));
+  // 見出しの「kan」：名前が Tumbuh の時、製品名が出ている間だけ落とす（Tumbuh[kan] tokomu. → Tumbuh Chat）
+  const kan = [...document.getElementById('kan').children];
+  const short = () => { const b = document.querySelector('.brandword'); return !!b && b.textContent.trim() === 'Tumbuh'; };
+  let curWord = 0, kanOff = false;
+  function setKan(off, animate){
+    if (off === kanOff) return;
+    kanOff = off;
+    kan.forEach((s, i) => {
+      s.getAnimations().forEach(a => a.cancel());
+      const a = [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(.35em)', opacity: 0 }];
+      if (!animate) { s.style.opacity = off ? 0 : ''; return; }
+      s.style.opacity = '';
+      s.animate(off ? a : a.slice().reverse(), { duration: off ? 380 : 620, delay: (off ? i : 2 - i) * 40, easing: off ? 'cubic-bezier(.7,0,.84,0)' : 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' });
+    });
+  }
+  function syncKan(){ setKan(curWord > 0 && short(), false); }
   if (reduce) return;
 
   const HOLD = [2600, 1900, 1900, 1900, 1900];
@@ -279,11 +320,14 @@ ul{list-style:none}
       while (!visible || document.hidden) await wait(300);
       const nx = (cur + 1) % WORDS.length;
       progress(nx, HOLD[nx] + 1400);
+      curWord = nx;
+      setKan(nx > 0 && short(), true);
       await swap(cur, nx);
       cur = nx;
     }
   })();
 })();
 </script>
+<script src="../switch.js"></script>
 </body>
 </html>

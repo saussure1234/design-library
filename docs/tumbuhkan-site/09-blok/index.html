@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Tumbuhkan</title>
+<title>Tumbuh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..900&display=swap" rel="stylesheet">
 <style>
 :root{
+  /* 色の組み合わせ（switch.js が差し替える5つ） */
+  --brand:#14532D; --brand-ink:#FFFFFF; --tint:#ECF4EE; --pop:#B8E62E; --on-pop:#14532D;
+  /* brand の上に置く pop（墨の時は pop＝brand で消えるので白にする） */
+  --pp:var(--pop); --on-pp:var(--on-pop);
   --ink:#16161D;
-  --accent:#16161D;          /* 差し色：ここ1行で差し替え */
-  --on-accent:#FFFFFF;
   --paper:#FFFFFF;
-  --g1:#F2F2F4;
-  --g2:#E3E3E8;
-  --g3:#CDCDD4;
   --soft:rgba(22,22,29,.66);
   --r:44px;
   --edge:10px;
 }
+html.mono{--pp:#FFFFFF;--on-pp:#16161D}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -30,61 +30,61 @@ ul{list-style:none}
 /* ── header ── */
 .hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
 .hd-in{max-width:1440px;margin:0 auto;height:76px;padding:0 34px;display:flex;align-items:center;gap:40px}
-.logo{font-family:'Inter Tight',sans-serif;font-weight:750;font-size:25px;letter-spacing:-.035em;line-height:1}
+.logo{font-family:'Inter Tight',sans-serif;font-weight:750;font-size:25px;letter-spacing:-.035em;line-height:1;color:var(--brand)}
 .hd nav{display:flex;align-items:center;gap:6px;margin-left:auto}
 .hd nav .n{font-size:16px;font-weight:600;padding:10px 16px;border-radius:999px;transition:background .2s}
-.hd nav .n:hover{background:var(--g1)}
+.hd nav .n:hover{background:var(--tint)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;letter-spacing:-.01em;white-space:nowrap;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 .btn:hover{transform:translateY(-2px)}
-.btn-acc{background:var(--accent);color:var(--on-accent)}
-.btn-line{box-shadow:inset 0 0 0 2px var(--ink)}
-.btn-white{background:#fff;color:var(--ink)}
+.btn-brand{background:var(--brand);color:var(--brand-ink)}
+.btn-pop{background:var(--pp);color:var(--on-pp)}
+.btn-ghost{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--brand-ink) 70%,transparent);color:var(--brand-ink)}
 .btn svg{width:18px;height:18px;flex:none}
-.menu{display:none;width:42px;height:42px;border-radius:999px;border:0;background:var(--g1);align-items:center;justify-content:center;cursor:pointer;flex:none}
-.menu i{display:block;width:15px;height:2px;background:var(--ink);border-radius:2px;box-shadow:0 -5px 0 var(--ink),0 5px 0 var(--ink)}
+.menu{display:none;width:42px;height:42px;border-radius:999px;border:0;background:var(--tint);align-items:center;justify-content:center;cursor:pointer;flex:none}
+.menu i{display:block;width:15px;height:2px;background:var(--brand);border-radius:2px;box-shadow:0 -5px 0 var(--brand),0 5px 0 var(--brand)}
 .sheet{display:none}
 
 /* ── blocks ── */
 .blk{position:relative;margin:0 var(--edge) var(--edge);border-radius:var(--r);overflow:hidden;isolation:isolate}
 .wrap{max-width:1320px;margin:0 auto;padding:0 56px;position:relative}
 
-/* ── FV ── */
-.fv{background:var(--g1)}
+/* ── FV：濃い色の面 ── */
+.fv{background:var(--brand);color:var(--brand-ink)}
 .fv .wrap{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);column-gap:48px;align-items:center;min-height:min(calc(100svh - 86px),820px)}
 .fv-txt{padding:80px 0}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 18px;border-radius:999px;background:#fff;font-weight:650;font-size:15px}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 18px;border-radius:999px;background:var(--pp);color:var(--on-pp);font-weight:700;font-size:15px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 h1{font-weight:850;font-size:clamp(68px,8.5vw,130px);line-height:.86;letter-spacing:-.058em;margin:28px 0 30px -.04em}
 h1 span{display:block}
-.sub{font-size:20px;line-height:1.5;font-weight:500;color:var(--soft);max-width:29em;letter-spacing:-.01em}
+.sub{font-size:20px;line-height:1.5;font-weight:500;color:color-mix(in srgb,var(--brand-ink) 80%,transparent);max-width:29em;letter-spacing:-.01em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 .ctas .btn{height:60px;padding:0 30px;font-size:18px}
 
 /* stage: four switches turn on and grow */
 .stage{display:flex;flex-direction:column;gap:14px}
-.bar{--k:clamp(64px,7vw,108px);position:relative;height:var(--k);width:var(--w);border-radius:999px;background:var(--c);color:var(--t,var(--ink));display:flex;align-items:center;padding-left:calc(var(--k) * .38);animation:grow 1.15s cubic-bezier(.3,1.42,.46,1) both;animation-delay:calc(var(--i) * .17s + .35s)}
+.bar{--k:clamp(64px,7vw,108px);--off:color-mix(in srgb,var(--brand-ink) 13%,transparent);position:relative;height:var(--k);width:var(--w);border-radius:999px;background:var(--c);color:var(--t);display:flex;align-items:center;padding-left:calc(var(--k) * .38);animation:grow 1.15s cubic-bezier(.3,1.42,.46,1) both;animation-delay:calc(var(--i) * .17s + .35s)}
 .bar b{font-weight:800;font-size:calc(var(--k) * .4);letter-spacing:-.045em;white-space:nowrap;animation:lbl .45s ease-out both;animation-delay:calc(var(--i) * .17s + 1s)}
-.bar::after{content:"";position:absolute;top:calc(var(--k) * .1);right:calc(var(--k) * .1);width:calc(var(--k) * .8);height:calc(var(--k) * .8);border-radius:50%;background:var(--kn);box-shadow:0 2px 6px rgba(22,22,29,.12)}
-.c1{--w:52%;--c:var(--accent);--t:var(--on-accent);--kn:#fff}
-.c2{--w:68%;--c:#fff;--kn:var(--ink)}
-.c3{--w:84%;--c:var(--g3);--kn:#fff}
-.c4{--w:100%;--c:var(--ink);--t:#fff;--kn:#fff}
-@keyframes grow{0%{width:var(--k);background:var(--g2)}30%{width:var(--k);background:var(--g2)}100%{width:var(--w);background:var(--c)}}
+.bar::after{content:"";position:absolute;top:calc(var(--k) * .1);right:calc(var(--k) * .1);width:calc(var(--k) * .8);height:calc(var(--k) * .8);border-radius:50%;background:var(--kn);box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.c1{--w:52%;--c:var(--pp);--t:var(--on-pp);--kn:var(--brand)}
+.c2{--w:68%;--c:var(--paper);--t:var(--brand);--kn:var(--brand)}
+.c3{--w:84%;--c:color-mix(in srgb,var(--brand-ink) 22%,transparent);--t:var(--brand-ink);--kn:var(--pp)}
+.c4{--w:100%;--c:var(--pp);--t:var(--on-pp);--kn:var(--brand)}
+@keyframes grow{0%{width:var(--k);background:var(--off)}30%{width:var(--k);background:var(--off)}100%{width:var(--w);background:var(--c)}}
 @keyframes lbl{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 
 /* ── interlude ── */
 .intro{padding:136px 0 112px}
-.intro h2{font-weight:850;font-size:clamp(46px,7.4vw,118px);line-height:.9;letter-spacing:-.055em;max-width:11.5em}
+.intro h2{font-weight:850;font-size:clamp(46px,7.4vw,118px);line-height:.9;letter-spacing:-.055em;max-width:11.5em;color:var(--brand)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
-.chip{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;font-weight:650;font-size:16px;background:var(--g1)}
+.chip{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;font-weight:650;font-size:16px;background:var(--tint);color:var(--brand)}
 
 /* ── product blocks ── */
 .prod{padding:84px 0 56px}
 .p-head{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.lock{font-size:clamp(40px,6.2vw,96px);line-height:.92;letter-spacing:-.052em;font-weight:300;white-space:nowrap}
+.lock{font-size:clamp(40px,6.2vw,96px);line-height:.92;letter-spacing:-.052em;font-weight:300;white-space:nowrap;color:var(--lk,inherit)}
 .lock b{font-weight:750}
 .tag{height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;font-weight:650;font-size:16px;box-shadow:inset 0 0 0 2px currentColor;margin-top:12px}
-.line{font-size:21px;line-height:1.48;font-weight:500;margin-top:26px;max-width:30em;opacity:.76;letter-spacing:-.012em}
+.line{font-size:21px;line-height:1.48;font-weight:500;margin-top:26px;max-width:30em;opacity:.8;letter-spacing:-.012em}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:56px}
 .feats li{position:relative;min-height:220px;padding:28px;border-radius:30px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:var(--tile)}
 .feats span{font-weight:750;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.035em;line-height:1.1;max-width:11em}
@@ -92,29 +92,36 @@ h1 span{display:block}
 .sw::after{content:"";position:absolute;right:4px;top:4px;width:30px;height:30px;border-radius:50%;background:var(--knb)}
 .extra{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 28px;margin-top:10px;padding:22px 22px 22px 32px;border-radius:30px;background:var(--tile)}
 .extra strong{font-weight:800;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.04em}
-.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.ch span{height:36px;padding:0 15px;display:inline-flex;align-items:center;border-radius:999px;font-weight:600;font-size:15px;background:var(--tile)}
+.btn-onpop{background:var(--on-pop);color:var(--pop)}
 
-.p-chat{background:var(--accent);color:var(--on-accent);--tile:rgba(255,255,255,.09);--trk:#fff;--knb:var(--accent)}
-.p-order{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);--tile:var(--g1);--trk:var(--accent);--knb:#fff}
-.p-untung{background:var(--g3);--tile:rgba(255,255,255,.5);--trk:var(--accent);--knb:#fff}
-.p-tim{background:var(--ink);color:#fff;--tile:rgba(255,255,255,.08);--trk:#fff;--knb:var(--ink)}
+/* Chat＝明るい差し色の面／Order＝白に濃い色の縁／Untung＝淡い地／Tim＝濃い色の面 */
+.p-chat{background:var(--pop);color:var(--on-pop);--tile:color-mix(in srgb,var(--on-pop) 9%,transparent);--trk:var(--on-pop);--knb:var(--pop)}
+.p-order{background:var(--paper);box-shadow:inset 0 0 0 3px var(--brand);--lk:var(--brand);--tile:var(--tint);--trk:var(--brand);--knb:var(--pp)}
+.p-order .tag{color:var(--brand)}
+.p-untung{background:var(--tint);--lk:var(--brand);--tile:var(--paper);--trk:var(--brand);--knb:var(--pp)}
+.p-untung .tag{color:var(--brand)}
+.p-tim{background:var(--brand);color:var(--brand-ink);--tile:color-mix(in srgb,var(--brand-ink) 9%,transparent);--trk:var(--pp);--knb:var(--brand)}
 
-/* ── closing ── */
-.close{background:var(--g1);padding:120px 0 120px}
+/* ── closing：Chat と同じ差し色の面 ── */
+.close{background:var(--pop);color:var(--on-pop);padding:120px 0 120px}
 .close .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:64px;align-items:center}
 .close h2{font-weight:850;font-size:clamp(52px,7.6vw,120px);line-height:.88;letter-spacing:-.056em}
-.close .txt>p{font-size:21px;font-weight:550;margin-top:28px;color:var(--soft)}
+.close .txt>p{font-size:21px;font-weight:600;margin-top:28px;opacity:.82}
 .close .btn{height:64px;padding:0 34px;font-size:19px;margin-top:36px}
 .mini{display:flex;flex-direction:column;gap:12px}
 .mini{--k:clamp(56px,5.4vw,84px)}
-.mini i{position:relative;display:block;flex:none;height:var(--k);width:calc(var(--k) * 1.7);border-radius:999px;background:var(--g3)}
-.mini i::after{content:"";position:absolute;top:calc(var(--k) * .1);left:calc(var(--k) * .1);width:calc(var(--k) * .8);height:calc(var(--k) * .8);border-radius:50%;background:#fff}
+.mini i{position:relative;display:block;flex:none;height:var(--k);width:calc(var(--k) * 1.7);border-radius:999px;background:color-mix(in srgb,var(--on-pop) 16%,transparent)}
+.mini i::after{content:"";position:absolute;top:calc(var(--k) * .1);left:calc(var(--k) * .1);width:calc(var(--k) * .8);height:calc(var(--k) * .8);border-radius:50%;background:var(--paper)}
 .mini p{position:relative;display:flex;align-items:center;gap:18px;margin:0;font-size:inherit;color:inherit}
-.mini b{font-weight:800;font-size:calc(var(--k) * .4);letter-spacing:-.045em;color:var(--g3)}
-.mini .on i{width:100%;background:var(--accent)}
-.mini .on i::after{left:auto;right:calc(var(--k) * .1)}
-.mini .on b{position:absolute;left:calc(var(--k) * .38);color:var(--on-accent)}
+.mini b{font-weight:800;font-size:calc(var(--k) * .4);letter-spacing:-.045em;opacity:.42}
+.mini .on i{width:100%;background:var(--brand)}
+.mini .on i::after{left:auto;right:calc(var(--k) * .1);background:var(--pop)}
+.mini .on b{position:absolute;left:calc(var(--k) * .38);color:var(--brand-ink);opacity:1}
+/* 墨：pop＝brand なので、締めの面の上は白で立てる */
+.mono .close .on i{background:var(--paper)}
+.mono .close .on b{color:var(--ink)}
+.mono .close .on i::after{background:var(--ink)}
+.mono .close .btn-brand{background:var(--paper);color:var(--ink)}
 
 /* ── footer ── */
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:30px;padding-bottom:40px}
@@ -164,8 +171,6 @@ footer .by{margin-left:12px}
   .sw::after{width:24px;height:24px}
   .extra{flex-direction:column;align-items:stretch;padding:20px;border-radius:22px;margin-top:8px}
   .extra .btn{width:100%;height:56px;font-size:17px}
-  .ch{margin-top:22px}
-  .ch span{height:32px;font-size:13.5px;padding:0 12px}
   .close{padding:68px 0 24px}
   .close .wrap{grid-template-columns:minmax(0,1fr)}
   .close .txt{display:contents}
@@ -187,12 +192,12 @@ footer .by{margin-left:12px}
 
 <header class="hd" id="top">
   <div class="hd-in">
-    <a href="#top" class="logo" aria-label="Tumbuhkan">Tumbuhkan</a>
+    <a href="#top" class="logo"><span class="brandword">Tumbuhkan</span></a>
     <nav>
       <a class="n" href="#produk">Produk</a>
       <a class="n" href="#chat">Harga</a>
       <a class="n" href="https://tumbuhkan.com/chat">Masuk</a>
-      <a class="btn btn-acc" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
+      <a class="btn btn-brand" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
     </nav>
     <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i></i></button>
   </div>
@@ -211,9 +216,9 @@ footer .by{margin-left:12px}
         <h1><span>Tumbuhkan</span><span>tokomu.</span></h1>
         <p class="sub">Chat, pesanan, pembayaran, pengiriman, stok sampai pembukuan, semuanya dalam satu tempat untuk satu tim.</p>
         <div class="ctas">
-          <a class="btn btn-acc" href="https://tumbuhkan.com/chat">Coba Tumbuhkan Chat gratis 7 hari
+          <a class="btn btn-pop" href="https://tumbuhkan.com/chat"><span>Coba <span class="brandword">Tumbuhkan</span><span class="prodword"> Chat</span> gratis 7 hari</span>
             <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="btn btn-line" href="#produk">Lihat semua produk</a>
+          <a class="btn btn-ghost" href="#produk">Lihat semua produk</a>
         </div>
       </div>
       <div class="stage" aria-hidden="true">
@@ -237,7 +242,7 @@ footer .by{margin-left:12px}
   <section class="blk prod p-chat" id="chat">
     <div class="wrap">
       <div class="p-head">
-        <h3 class="lock"><b>Tumbuhkan</b> Chat</h3>
+        <h3 class="lock"><b class="brandword">Tumbuhkan</b><span class="prodword"> Chat</span></h3>
         <span class="tag">Inbox chat</span>
       </div>
       <p class="line">Chat WhatsApp, Instagram, TikTok Shop, Shopee dan Tokopedia masuk ke satu inbox. AI menyiapkan balasan dari katalogmu.</p>
@@ -248,7 +253,7 @@ footer .by{margin-left:12px}
       </ul>
       <div class="extra">
         <strong>Rp 139.000 / bulan</strong>
-        <a class="btn btn-white" href="https://tumbuhkan.com/chat">Coba gratis 7 hari
+        <a class="btn btn-onpop" href="https://tumbuhkan.com/chat">Coba gratis 7 hari
           <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
@@ -257,7 +262,7 @@ footer .by{margin-left:12px}
   <section class="blk prod p-order" id="order">
     <div class="wrap">
       <div class="p-head">
-        <h3 class="lock"><b>Tumbuhkan</b> Order</h3>
+        <h3 class="lock"><b class="brandword">Tumbuhkan</b><span class="prodword"> Order</span></h3>
         <span class="tag">Pesanan sampai paket</span>
       </div>
       <p class="line">Dari chat jadi pesanan, link pembayaran, cek mutasi otomatis, kirim paket dan COD, sampai retur dan stok.</p>
@@ -272,7 +277,7 @@ footer .by{margin-left:12px}
   <section class="blk prod p-untung" id="untung">
     <div class="wrap">
       <div class="p-head">
-        <h3 class="lock"><b>Tumbuhkan</b> Untung</h3>
+        <h3 class="lock"><b class="brandword">Tumbuhkan</b><span class="prodword"> Untung</span></h3>
         <span class="tag">Pembukuan &amp; pajak</span>
       </div>
       <p class="line">Pembukuan langsung dari transaksi harian, sampai laporan untung dan pajak bulanan.</p>
@@ -287,7 +292,7 @@ footer .by{margin-left:12px}
   <section class="blk prod p-tim" id="tim">
     <div class="wrap">
       <div class="p-head">
-        <h3 class="lock"><b>Tumbuhkan</b> Tim</h3>
+        <h3 class="lock"><b class="brandword">Tumbuhkan</b><span class="prodword"> Tim</span></h3>
         <span class="tag">Absensi &amp; gaji</span>
       </div>
       <p class="line">Absensi, shift dan gaji tim, juga untuk HP yang dipakai bersama.</p>
@@ -303,8 +308,8 @@ footer .by{margin-left:12px}
     <div class="wrap">
       <div class="txt">
         <h2>Mulai dari chat. Tumbuh dari sana.</h2>
-        <p>Tumbuhkan Chat bisa dicoba gratis 7 hari.</p>
-        <a class="btn btn-acc" href="https://tumbuhkan.com/chat">Coba gratis 7 hari
+        <p><span class="brandword">Tumbuhkan</span><span class="prodword"> Chat</span> bisa dicoba gratis 7 hari.</p>
+        <a class="btn btn-brand" href="https://tumbuhkan.com/chat">Coba gratis 7 hari
           <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
       <div class="mini" aria-hidden="true"><p class="on"><i></i><b>Chat</b></p><p><i></i><b>Order</b></p><p><i></i><b>Untung</b></p><p><i></i><b>Tim</b></p></div>
@@ -314,10 +319,15 @@ footer .by{margin-left:12px}
 
 <footer>
   <div class="wrap">
-    <div><span class="logo">Tumbuhkan</span><span class="by">by Samurai Style</span></div>
+    <div><span class="logo"><span class="brandword">Tumbuhkan</span></span><span class="by">by Samurai Style</span></div>
     <small>© 2026 Samurai Style</small>
   </div>
 </footer>
 
+<script>
+/* 墨の組み合わせ（pop＝brand）を見分けて html に .mono を付ける */
+(function(){var d=document.documentElement;function c(){var s=getComputedStyle(d);d.classList.toggle('mono',s.getPropertyValue('--pop').trim().toLowerCase()===s.getPropertyValue('--brand').trim().toLowerCase())}new MutationObserver(c).observe(d,{attributes:true,attributeFilter:['style']});c();})();
+</script>
+<script src="../switch.js"></script>
 </body>
 </html>

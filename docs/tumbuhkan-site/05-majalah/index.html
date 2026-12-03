@@ -10,17 +10,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&family=Newsreader:ital,opsz,wght@0,6..72,200..700;1,6..72,200..700&display=swap" rel="stylesheet">
 <style>
 :root{
+  /* 色の組み合わせ（switch.js が差し替える。既定＝深い森×ライム） */
+  --brand:#14532D; --brand-ink:#FFFFFF; --tint:#ECF4EE; --pop:#B8E62E; --on-pop:#14532D;
+  --accent:var(--brand);
+  /* pop の置き場所ごとの色（墨の組み合わせ＝pop が brand と同じ時は .mono で差し替える） */
+  --pop-b:var(--pop); --on-pop-b:var(--on-pop);   /* brand の地の上 */
+  --pop-w:var(--pop); --on-pop-w:var(--on-pop);   /* 白・淡い地の上（地として塗る） */
+  --bi8:color-mix(in srgb,var(--brand-ink) 82%,transparent);
+  --bi6:color-mix(in srgb,var(--brand-ink) 62%,transparent);
+  --bi2:color-mix(in srgb,var(--brand-ink) 24%,transparent);
   --ink:#16161D;
-  --accent:#16161D;          /* 差し色はここ1か所 */
   --paper:#FFFFFF;
   --soft:#4A4A55;
   --mute:#8B8B95;
   --hair:#DCDCE1;
-  --tint:#F4F4F5;
   --pad:20px;
   --serif:'Newsreader',Georgia,serif;
   --sans:'Inter Tight',system-ui,sans-serif;
 }
+html.mono{--pop-b:#FFFFFF;--on-pop-b:var(--brand);--pop-w:#E4E4E7;--on-pop-w:var(--brand)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -30,84 +38,90 @@ ul,ol{list-style:none}
 .logo{font-family:'Inter Tight',sans-serif;font-weight:750;font-size:20px;letter-spacing:-.025em;line-height:1}
 .pl{font-family:var(--sans);font-weight:750;letter-spacing:-.02em}
 .pl i{font-style:normal;font-weight:300}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;letter-spacing:-.005em;white-space:nowrap;transition:transform .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-weight:600;font-size:16px;letter-spacing:-.005em;white-space:nowrap;transition:transform .2s}
+.btn.pop{background:var(--pop-b);color:var(--on-pop-b)}
 .btn:hover{transform:translateY(-1px)}
 .btn-s{height:38px;padding:0 16px;font-size:14px}
 .arrow{display:inline-block;transition:transform .25s}
 a:hover .arrow{transform:translateX(3px)}
 .sc{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 
-/* ── masthead ── */
-.mast{border-bottom:1px solid var(--ink)}
+/* ── 表紙（brand の地） ── */
+.band{background:var(--brand);color:var(--brand-ink)}
+.mast{border-bottom:1px solid var(--bi6)}
 .mast-in{display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo btn" "nav nav";align-items:center}
 .mast .home{grid-area:logo;height:60px;display:flex;align-items:center}
 .mast .btn{grid-area:btn}
-.nav{grid-area:nav;display:flex;border-top:1px solid var(--hair);height:42px;align-items:center;justify-content:space-between}
-.nav a{font-size:14px;font-weight:500;color:var(--soft)}
-.nav a:hover{color:var(--ink)}
+.nav{grid-area:nav;display:flex;border-top:1px solid var(--bi2);height:42px;align-items:center;justify-content:space-between}
+.nav a{font-size:14px;font-weight:500;color:var(--bi8)}
+.nav a:hover{color:var(--brand-ink)}
 
-/* ── cover ── */
-.folio{display:flex;justify-content:space-between;align-items:center;gap:16px;height:44px;border-bottom:1px solid var(--hair);color:var(--soft)}
-.folio span:last-child{color:var(--mute);display:none}
+.folio{display:flex;justify-content:space-between;align-items:center;gap:16px;height:44px;border-bottom:1px solid var(--bi2);color:var(--bi8)}
+.folio span:last-child{color:var(--bi6);display:none}
 .cover{padding-bottom:56px}
 .hl{font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 72;font-size:17.2vw;line-height:.92;letter-spacing:-.035em;margin:22px 0 30px}
 .hl .ln{display:block;overflow:hidden;padding:.16em 0 .08em;margin:-.16em 0 -.08em}
 .hl .ln>span{display:block}
-.hl em{font-style:italic;font-weight:300;letter-spacing:-.03em}
+.hl em{font-style:italic;font-weight:300;letter-spacing:-.03em;color:var(--pop-b)}
 
-.toc{border-top:1px solid var(--ink)}
-.toc li a{display:grid;grid-template-columns:auto auto 1fr auto;align-items:baseline;gap:12px;padding:13px 0 12px;border-bottom:1px solid var(--hair)}
+.toc{border-top:1px solid var(--brand-ink)}
+.toc li a{display:grid;grid-template-columns:auto auto 1fr auto;align-items:baseline;gap:12px;padding:13px 0 12px;border-bottom:1px solid var(--bi2)}
 .toc .w{font-family:var(--serif);font-size:29px;font-weight:400;letter-spacing:-.02em;line-height:1}
-.toc .t{color:var(--mute);font-size:10.5px}
-.toc .lead{height:1px;align-self:end;margin-bottom:7px;background-image:radial-gradient(circle,var(--ink) .9px,transparent 1.2px);background-size:6px 2px;background-repeat:repeat-x;opacity:.55;transform-origin:left}
-.toc .n{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--soft);font-variant-numeric:lining-nums}
+.toc .t{color:var(--bi6);font-size:10.5px}
+.toc .lead{height:1px;align-self:end;margin-bottom:7px;background-image:radial-gradient(circle,var(--brand-ink) .9px,transparent 1.2px);background-size:6px 2px;background-repeat:repeat-x;opacity:.5;transform-origin:left}
+.toc .n{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--pop-b);font-variant-numeric:lining-nums}
 .toc li a:hover .w{font-style:italic}
 
 .dek{margin-top:28px}
-.dek p{font-size:17px;line-height:1.55;color:var(--soft);max-width:34em}
+.dek p{font-size:17px;line-height:1.55;color:var(--bi8);max-width:34em}
 .ctas{display:flex;flex-direction:column;align-items:flex-start;gap:16px;margin-top:24px}
 .ctas .btn{width:100%}
-.link{font-size:15px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.link{font-size:15px;font-weight:600;border-bottom:1px solid var(--brand-ink);padding-bottom:2px}
 
-/* ── produk ── */
-.sec-head{border-top:1px solid var(--ink);padding-top:2px}
-.sec-head::before{content:"";display:block;border-top:1px solid var(--ink);margin-bottom:14px}
+/* ── 製品（白い頁・色の図版） ── */
+.sec-head{border-top:1px solid var(--brand);padding-top:2px;color:var(--brand)}
+.sec-head::before{content:"";display:block;border-top:1px solid var(--brand);margin-bottom:14px}
 .sec-head .row{display:flex;justify-content:space-between;align-items:baseline}
-.sec-title{font-family:var(--serif);font-weight:300;font-size:40px;line-height:1.04;letter-spacing:-.025em;margin:28px 0 8px;max-width:12em}
+.sec-title{font-family:var(--serif);font-weight:300;font-size:40px;line-height:1.04;letter-spacing:-.025em;margin:28px 0 8px;max-width:12em;color:var(--brand)}
 .sec-title em{font-style:italic}
 .produk{padding-top:24px;padding-bottom:40px}
 
 .ch{display:grid;grid-template-columns:1fr;gap:0;padding:36px 0 44px;border-top:1px solid var(--hair)}
 .ch:first-of-type{border-top:0}
 .ch-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-.ch-no{font-family:var(--serif);font-style:italic;font-weight:300;font-size:64px;line-height:.8;letter-spacing:-.03em}
-.ch .pl{font-size:26px;line-height:1.1}
+.ch-no{font-family:var(--serif);font-style:italic;font-weight:300;font-size:64px;line-height:.8;letter-spacing:-.03em;color:var(--brand)}
+.ch .pl{font-size:26px;line-height:1.1;color:var(--brand)}
 .ch .tag{display:block;color:var(--mute);margin-top:10px}
 .ch-top>div:last-child{text-align:right}
 .ch-line{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.28;letter-spacing:-.012em;margin-top:22px}
-.plate{margin-top:24px;background:var(--tint);border-radius:2px;aspect-ratio:400/230;position:relative}
+.plate{margin-top:24px;background:var(--pg);border-radius:2px;aspect-ratio:400/230;position:relative}
 .plate svg{display:block;width:100%;height:100%}
-.feat{margin-top:22px;border-top:1px solid var(--ink)}
+/* 図版の色：地 pg・地の上の文字 pt・地の上の線 ps・強調 pa・紙 pf・紙の上の墨 pk・紙の上の淡 pm/pm2・紙の上の強調 pa2 */
+.p-brand{--pg:var(--brand);--pt:var(--brand-ink);--ps:color-mix(in srgb,var(--brand-ink) 52%,var(--brand));--pa:var(--pop-b);--pf:#fff;--pk:var(--brand);--pm:color-mix(in srgb,var(--brand) 13%,#fff);--pm2:color-mix(in srgb,var(--brand) 30%,#fff);--pa2:var(--pop-w)}
+.p-pop{--pg:var(--pop-w);--pt:var(--on-pop-w);--ps:var(--on-pop-w);--pa:var(--brand);--pf:#fff;--pk:var(--on-pop-w);--pm:color-mix(in srgb,var(--on-pop-w) 14%,#fff);--pm2:color-mix(in srgb,var(--on-pop-w) 38%,#fff);--pa2:var(--brand)}
+.p-tint{--pg:var(--tint);--pt:var(--brand);--ps:var(--brand);--pa:var(--brand);--pf:#fff;--pk:var(--brand);--pm:color-mix(in srgb,var(--brand) 13%,#fff);--pm2:color-mix(in srgb,var(--brand) 30%,#fff);--pa2:var(--pop-w)}
+.feat{margin-top:22px;border-top:1px solid var(--brand)}
 .feat li{display:grid;grid-template-columns:34px 1fr;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--hair);font-size:16px;font-weight:500;letter-spacing:-.005em}
-.feat li span{font-family:var(--serif);font-style:italic;color:var(--mute);font-size:15px}
+.feat li span{font-family:var(--serif);font-style:italic;color:var(--brand);font-size:15px}
 .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;margin-top:16px;font-size:14px}
 .meta b{font-weight:600}
-.meta a{border-bottom:1px solid var(--ink);font-weight:600}
+.meta a{border-bottom:1px solid var(--brand);font-weight:600;color:var(--brand)}
 
-/* ── closing ── */
+/* ── 裏表紙（pop の地） ── */
+.back{background:var(--pop-w);color:var(--on-pop-w)}
 .closing{padding-top:12px;padding-bottom:72px}
-.closing .rule2{border-top:1px solid var(--ink);padding-top:2px}
-.closing .rule2::before{content:"";display:block;border-top:1px solid var(--ink)}
+.closing .rule2{border-top:1px solid currentColor;padding-top:2px}
+.closing .rule2::before{content:"";display:block;border-top:1px solid currentColor}
 .cl-h{font-family:var(--serif);font-weight:300;font-size:clamp(46px,12vw,128px);line-height:.95;letter-spacing:-.035em;margin:44px 0 28px}
 .cl-h em{font-style:italic}
-.cl-sub{font-size:17px;color:var(--soft);line-height:1.5;margin-bottom:24px}
+.cl-sub{font-size:17px;line-height:1.5;margin-bottom:24px}
 .closing .btn{width:100%}
 
-footer{border-top:1px solid var(--ink)}
+footer{background:var(--brand);color:var(--brand-ink)}
 .ft{display:grid;grid-template-columns:1fr auto;gap:14px 20px;padding-top:26px;padding-bottom:34px;align-items:center}
-.ft .by{color:var(--mute);font-size:13px;margin-top:6px}
-.ft nav{display:flex;gap:20px;font-size:14px;color:var(--soft)}
-.ft small{grid-column:1/-1;color:var(--mute);font-size:12px;border-top:1px solid var(--hair);padding-top:14px}
+.ft .by{color:var(--bi6);font-size:13px;margin-top:6px}
+.ft nav{display:flex;gap:20px;font-size:14px;color:var(--bi8)}
+.ft small{grid-column:1/-1;color:var(--bi6);font-size:12px;border-top:1px solid var(--bi2);padding-top:14px}
 
 /* ── PC ── */
 @media (min-width:900px){
@@ -118,7 +132,7 @@ footer{border-top:1px solid var(--ink)}
   .nav a{font-size:15px}
   .logo{font-size:22px}
   .folio{height:48px}
-  .cover{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-bottom:72px}
+  .cover{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-bottom:80px}
   .folio{grid-column:1/-1}
   .hl{grid-column:1/9;grid-row:2;margin:46px 0 0;font-size:clamp(100px,10.8vw,160px)}
   .folio span:last-child{display:inline}
@@ -127,11 +141,11 @@ footer{border-top:1px solid var(--ink)}
   .dek p{font-size:19px;max-width:23em}
   .ctas{margin-top:0;flex-shrink:0}
   .ctas .btn{width:auto}
-  .toc{grid-column:9/13;grid-row:2/4;align-self:end;border-top:1px solid var(--ink);margin-bottom:4px}
+  .toc{grid-column:9/13;grid-row:2/4;align-self:end;margin-bottom:4px}
   .toc .w{font-size:34px}
   .toc li a{padding:18px 0 16px}
   .sec-title{font-size:64px;margin:40px 0 12px}
-  .produk{padding-top:40px;padding-bottom:56px}
+  .produk{padding-top:56px;padding-bottom:56px}
   .ch{grid-template-columns:repeat(12,1fr);column-gap:24px;padding:56px 0 64px;align-items:start}
   .ch-top{grid-column:1/6;grid-row:1;display:block}
   .ch-no{font-size:120px;margin-bottom:38px}
@@ -140,6 +154,7 @@ footer{border-top:1px solid var(--ink)}
   .plate{grid-column:7/13;grid-row:1/3;margin-top:0}
   .feat{grid-column:7/13;grid-row:3;margin-top:28px}
   .meta{grid-column:7/13;grid-row:4}
+  .closing{padding-top:48px;padding-bottom:96px}
   .cl-h{margin:72px 0 40px}
   .closing .inner{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
   .closing .cl-h{grid-column:1/10}
@@ -171,15 +186,16 @@ footer{border-top:1px solid var(--ink)}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 
-<header class="mast">
+<header class="mast band">
   <div class="wrap mast-in">
-    <a class="home" href="#"><span class="logo">Tumbuhkan</span></a>
+    <a class="home" href="#"><span class="logo"><span class="brandword">Tumbuhkan</span></span></a>
     <nav class="nav"><a href="#produk">Produk</a><a href="#">Harga</a><a href="#">Masuk</a></nav>
-    <a class="btn btn-s" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
+    <a class="btn btn-s pop" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
   </div>
 </header>
 
 <main>
+<div class="band">
 <section class="wrap cover">
   <div class="folio sc"><span>Untuk toko online di Indonesia</span><span>by Samurai Style</span></div>
   <h1 class="hl"><span class="ln"><span>Tumbuhkan</span></span><span class="ln"><span><em>tokomu.</em></span></span></h1>
@@ -192,38 +208,40 @@ footer{border-top:1px solid var(--ink)}
   <div class="dek">
     <p>Chat, pesanan, pembayaran, pengiriman, stok sampai pembukuan, semuanya dalam satu tempat untuk satu tim.</p>
     <div class="ctas">
-      <a class="btn" href="https://tumbuhkan.com/chat">Coba Tumbuhkan Chat gratis 7 hari <span class="arrow">→</span></a>
+      <a class="btn pop" href="https://tumbuhkan.com/chat"><span>Coba <span class="brandword">Tumbuhkan</span><span class="prodword"> Chat</span> gratis 7 hari</span> <span class="arrow">→</span></a>
       <a class="link" href="#produk">Lihat semua produk</a>
     </div>
   </div>
 </section>
+</div>
 
 <section class="wrap produk" id="produk">
   <div class="sec-head">
-    <div class="row sc"><span>Produk</span><span style="color:var(--mute)">01 — 04</span></div>
+    <div class="row sc"><span>Produk</span><span>01 — 04</span></div>
     <h2 class="sec-title">Satu tempat untuk <em>semua urusan toko.</em></h2>
   </div>
 
   <article class="ch" id="chat">
-    <div class="ch-top"><div class="ch-no">01</div><div><h3 class="pl">Tumbuhkan <i>Chat</i></h3><span class="tag sc">Inbox chat</span></div></div>
+    <div class="ch-top"><div class="ch-no">01</div><div><h3 class="pl"><span class="brandword">Tumbuhkan</span><i class="prodword"> Chat</i></h3><span class="tag sc">Inbox chat</span></div></div>
     <p class="ch-line">Chat WhatsApp, Instagram, TikTok Shop, Shopee dan Tokopedia masuk ke satu inbox. AI menyiapkan balasan dari katalogmu.</p>
-    <figure class="plate" aria-hidden="true">
-      <svg viewBox="0 0 400 230" fill="none" stroke="#16161D" stroke-width="1">
-        <g font-family="Inter Tight" font-size="9.5" font-weight="600" letter-spacing="1.3" fill="#16161D" stroke="none">
+    <figure class="plate p-brand" aria-hidden="true">
+      <svg viewBox="0 0 400 230" fill="none" stroke-width="1">
+        <g font-family="Inter Tight" font-size="9.5" font-weight="600" letter-spacing="1.3" fill="var(--pt)" stroke="none">
           <text x="26" y="48">WHATSAPP</text><text x="26" y="85">INSTAGRAM</text><text x="26" y="122">TIKTOK SHOP</text><text x="26" y="159">SHOPEE</text><text x="26" y="196">TOKOPEDIA</text>
         </g>
-        <g stroke-width=".9">
+        <g stroke="var(--ps)" stroke-width=".9">
           <path d="M120 45 H170 C215 45 220 111 262 111"/>
           <path d="M120 82 H170 C210 82 222 113 262 113"/>
           <path d="M120 119 H262" />
           <path d="M120 156 H170 C210 156 222 117 262 117"/>
           <path d="M120 193 H170 C215 193 220 119 262 119"/>
         </g>
-        <g fill="#16161D" stroke="none"><circle cx="120" cy="45" r="2.2"/><circle cx="120" cy="82" r="2.2"/><circle cx="120" cy="119" r="2.2"/><circle cx="120" cy="156" r="2.2"/><circle cx="120" cy="193" r="2.2"/></g>
-        <rect x="262" y="58" width="112" height="120" fill="#fff"/>
-        <path d="M262 82 H374 M262 106 H374 M262 130 H374 M262 154 H374" stroke="#DCDCE1"/>
-        <path d="M274 70 H330 M274 94 H318 M274 118 H338 M274 142 H310 M274 166 H326" stroke-width="3" stroke="#C8C8CE" stroke-linecap="round"/>
-        <path d="M274 70 H330" stroke-width="3" stroke="#16161D" stroke-linecap="round"/>
+        <g fill="var(--pa)" stroke="none"><circle cx="120" cy="45" r="2.8"/><circle cx="120" cy="82" r="2.8"/><circle cx="120" cy="119" r="2.8"/><circle cx="120" cy="156" r="2.8"/><circle cx="120" cy="193" r="2.8"/></g>
+        <rect x="262" y="58" width="112" height="120" fill="var(--pf)"/>
+        <rect x="262" y="58" width="112" height="24" fill="var(--pa2)"/>
+        <path d="M262 82 H374 M262 106 H374 M262 130 H374 M262 154 H374" stroke="var(--pm)"/>
+        <path d="M274 94 H318 M274 118 H338 M274 142 H310 M274 166 H326" stroke-width="3" stroke="var(--pm2)" stroke-linecap="round"/>
+        <path d="M274 70 H330" stroke-width="3" stroke="var(--pk)" stroke-linecap="round"/>
       </svg>
     </figure>
     <ul class="feat"><li><span>i.</span>Satu inbox untuk lima channel</li><li><span>ii.</span>Balasan AI dari katalog</li><li><span>iii.</span>Broadcast WhatsApp</li></ul>
@@ -231,90 +249,99 @@ footer{border-top:1px solid var(--ink)}
   </article>
 
   <article class="ch" id="order">
-    <div class="ch-top"><div class="ch-no">02</div><div><h3 class="pl">Tumbuhkan <i>Order</i></h3><span class="tag sc">Pesanan sampai paket</span></div></div>
+    <div class="ch-top"><div class="ch-no">02</div><div><h3 class="pl"><span class="brandword">Tumbuhkan</span><i class="prodword"> Order</i></h3><span class="tag sc">Pesanan sampai paket</span></div></div>
     <p class="ch-line">Dari chat jadi pesanan, link pembayaran, cek mutasi otomatis, kirim paket dan COD, sampai retur dan stok.</p>
-    <figure class="plate" aria-hidden="true">
-      <svg viewBox="0 0 400 230" fill="none" stroke="#16161D" stroke-width="1">
-        <defs><pattern id="h1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V5" stroke="#16161D" stroke-width=".6"/></pattern></defs>
+    <figure class="plate p-pop" aria-hidden="true">
+      <svg viewBox="0 0 400 230" fill="none" stroke="var(--pk)" stroke-width="1">
+        <defs><pattern id="h1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V5" stroke="var(--pk)" stroke-width=".7"/></pattern></defs>
         <path d="M24 192 H376" />
-        <path d="M24 196 H376" stroke="#DCDCE1"/>
+        <path d="M24 196 H376" opacity=".35"/>
         <!-- parcels -->
-        <rect x="60" y="112" width="110" height="80" fill="#fff"/><path d="M115 112 V192 M60 140 H170" stroke-width=".8"/><rect x="128" y="160" width="32" height="20" fill="url(#h1)"/>
-        <rect x="82" y="64" width="70" height="48" fill="#fff"/><path d="M117 64 V112" stroke-width=".8"/>
-        <rect x="190" y="132" width="76" height="60" fill="#fff"/><path d="M228 132 V192" stroke-width=".8"/><path d="M198 142 H218 M198 148 H212" stroke="#8B8B95"/>
+        <rect x="60" y="112" width="110" height="80" fill="var(--pf)"/><path d="M115 112 V192 M60 140 H170" stroke-width=".8"/><rect x="128" y="160" width="32" height="20" fill="url(#h1)"/>
+        <rect x="82" y="64" width="70" height="48" fill="var(--pa2)"/><path d="M117 64 V112" stroke="var(--pf)" stroke-width=".8"/>
+        <rect x="190" y="132" width="76" height="60" fill="var(--pf)"/><path d="M228 132 V192" stroke-width=".8"/><path d="M198 142 H218 M198 148 H212" stroke="var(--pm2)"/>
         <!-- kirim / retur -->
         <path d="M290 128 H366" stroke-dasharray="2 4"/><path d="M366 128 l-7 -4 M366 128 l-7 4"/>
-        <circle cx="290" cy="128" r="3.5" fill="#16161D" stroke="none"/>
+        <circle cx="290" cy="128" r="3.8" fill="var(--pa)" stroke="none"/>
         <path d="M366 160 H290"/><path d="M290 160 l7 -4 M290 160 l7 4"/>
-        <circle cx="366" cy="160" r="3.5" fill="#fff"/>
+        <circle cx="366" cy="160" r="3.8" fill="var(--pf)"/>
       </svg>
     </figure>
     <ul class="feat"><li><span>i.</span>Link pembayaran &amp; cek mutasi</li><li><span>ii.</span>Kirim paket &amp; COD</li><li><span>iii.</span>Retur dan stok semua channel</li></ul>
   </article>
 
   <article class="ch" id="untung">
-    <div class="ch-top"><div class="ch-no">03</div><div><h3 class="pl">Tumbuhkan <i>Untung</i></h3><span class="tag sc">Pembukuan &amp; pajak</span></div></div>
+    <div class="ch-top"><div class="ch-no">03</div><div><h3 class="pl"><span class="brandword">Tumbuhkan</span><i class="prodword"> Untung</i></h3><span class="tag sc">Pembukuan &amp; pajak</span></div></div>
     <p class="ch-line">Pembukuan langsung dari transaksi harian, sampai laporan untung dan pajak bulanan.</p>
-    <figure class="plate" aria-hidden="true">
-      <svg viewBox="0 0 400 230" fill="none" stroke="#16161D" stroke-width="1">
-        <rect x="56" y="28" width="288" height="176" fill="#fff"/>
-        <path d="M56 50 H344" />
-        <path d="M200 28 V204 M272 28 V204 M128 28 V204" stroke="#DCDCE1"/>
-        <g stroke="#DCDCE1"><path d="M56 70 H344 M56 90 H344 M56 110 H344 M56 130 H344 M56 150 H344 M56 170 H344"/></g>
-        <g stroke-width="3" stroke-linecap="round" stroke="#C8C8CE">
+    <figure class="plate p-tint" aria-hidden="true">
+      <svg viewBox="0 0 400 230" fill="none" stroke="var(--pk)" stroke-width="1">
+        <rect x="56" y="28" width="288" height="176" fill="var(--pf)"/>
+        <rect x="56" y="28" width="288" height="22" fill="var(--pk)"/>
+        <path d="M200 50 V204 M272 50 V204 M128 50 V204" stroke="var(--pm)"/>
+        <g stroke="var(--pm)"><path d="M56 70 H344 M56 90 H344 M56 110 H344 M56 130 H344 M56 150 H344 M56 170 H344"/></g>
+        <g stroke-width="3" stroke-linecap="round" stroke="var(--pm2)">
           <path d="M68 61 H112 M68 81 H100 M68 101 H116 M68 121 H96 M68 141 H108 M68 161 H104"/>
           <path d="M140 61 H186 M140 81 H176 M140 101 H190 M140 121 H170 M140 141 H184 M140 161 H160"/>
           <path d="M236 61 H262 M236 81 H262 M244 101 H262 M232 121 H262 M240 141 H262"/>
           <path d="M318 81 H334 M310 121 H334 M320 161 H334"/>
         </g>
-        <path d="M200 182 H344 M200 186 H344" />
-        <path d="M290 195 H334" stroke-width="3" stroke-linecap="round"/>
-        <path d="M68 39 H96 M140 39 H160 M236 39 H262 M310 39 H334" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M200 178 H344 M200 182 H344" />
+        <rect x="280" y="188" width="64" height="16" fill="var(--pa2)" stroke="none"/>
+        <path d="M290 196 H334" stroke-width="3" stroke-linecap="round"/>
+        <path d="M68 39 H96 M140 39 H160 M236 39 H262 M310 39 H334" stroke="var(--pf)" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
     </figure>
     <ul class="feat"><li><span>i.</span>Jurnal otomatis dari penjualan</li><li><span>ii.</span>Biaya &amp; nota</li><li><span>iii.</span>Pajak bulanan</li></ul>
   </article>
 
   <article class="ch" id="tim">
-    <div class="ch-top"><div class="ch-no">04</div><div><h3 class="pl">Tumbuhkan <i>Tim</i></h3><span class="tag sc">Absensi &amp; gaji</span></div></div>
+    <div class="ch-top"><div class="ch-no">04</div><div><h3 class="pl"><span class="brandword">Tumbuhkan</span><i class="prodword"> Tim</i></h3><span class="tag sc">Absensi &amp; gaji</span></div></div>
     <p class="ch-line">Absensi, shift dan gaji tim, juga untuk HP yang dipakai bersama.</p>
-    <figure class="plate" aria-hidden="true">
-      <svg viewBox="0 0 400 230" fill="none" stroke="#16161D" stroke-width="1">
-        <defs><pattern id="h2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V5" stroke="#16161D" stroke-width=".7"/></pattern></defs>
-        <rect x="40" y="36" width="320" height="160" fill="#fff"/>
-        <g stroke="#DCDCE1"><path d="M85.7 36 V196 M131.4 36 V196 M177.1 36 V196 M222.9 36 V196 M268.6 36 V196 M314.3 36 V196"/><path d="M40 76 H360 M40 116 H360 M40 156 H360"/></g>
-        <g fill="url(#h2)" stroke="#16161D" stroke-width=".8">
+    <figure class="plate p-brand" aria-hidden="true">
+      <svg viewBox="0 0 400 230" fill="none" stroke="var(--pk)" stroke-width="1">
+        <defs><pattern id="h2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V5" stroke="var(--pk)" stroke-width=".7"/></pattern></defs>
+        <rect x="40" y="36" width="320" height="160" fill="var(--pf)" stroke="none"/>
+        <g stroke="var(--pm)"><path d="M85.7 36 V196 M131.4 36 V196 M177.1 36 V196 M222.9 36 V196 M268.6 36 V196 M314.3 36 V196"/><path d="M40 76 H360 M40 116 H360 M40 156 H360"/></g>
+        <g fill="url(#h2)" stroke="var(--pk)" stroke-width=".8">
           <rect x="44" y="40" width="37.7" height="32"/><rect x="89.7" y="40" width="37.7" height="32"/><rect x="181.1" y="40" width="37.7" height="32"/><rect x="272.6" y="40" width="37.7" height="32"/>
           <rect x="135.4" y="80" width="37.7" height="32"/><rect x="226.9" y="80" width="37.7" height="32"/><rect x="318.3" y="80" width="37.7" height="32"/>
           <rect x="44" y="120" width="37.7" height="32"/><rect x="181.1" y="120" width="37.7" height="32"/><rect x="226.9" y="120" width="37.7" height="32"/>
           <rect x="89.7" y="160" width="37.7" height="32"/><rect x="135.4" y="160" width="37.7" height="32"/><rect x="318.3" y="160" width="37.7" height="32"/>
         </g>
-        <rect x="272.6" y="160" width="37.7" height="32" fill="#16161D"/>
+        <rect x="272.6" y="160" width="37.7" height="32" fill="var(--pa2)" stroke="var(--pk)" stroke-width="1.6"/>
       </svg>
     </figure>
     <ul class="feat"><li><span>i.</span>Absen dari HP bersama</li><li><span>ii.</span>Shift &amp; lembur</li><li><span>iii.</span>Slip gaji</li></ul>
   </article>
 </section>
 
+<div class="back">
 <section class="wrap closing">
   <div class="rule2"></div>
   <div class="inner">
     <h2 class="cl-h">Mulai dari chat. <em>Tumbuh dari sana.</em></h2>
     <div class="side">
-      <p class="cl-sub">Tumbuhkan Chat bisa dicoba gratis 7 hari.</p>
+      <p class="cl-sub"><span class="brandword">Tumbuhkan</span><span class="prodword"> Chat</span> bisa dicoba gratis 7 hari.</p>
       <a class="btn" href="https://tumbuhkan.com/chat">Coba gratis 7 hari <span class="arrow">→</span></a>
     </div>
   </div>
 </section>
+</div>
 </main>
 
 <footer>
   <div class="wrap ft">
-    <div><span class="logo">Tumbuhkan</span><div class="by">by Samurai Style</div></div>
+    <div><span class="logo"><span class="brandword">Tumbuhkan</span></span><div class="by">by Samurai Style</div></div>
     <span></span>
     <nav><a href="#produk">Produk</a><a href="#">Harga</a><a href="#">Masuk</a></nav>
     <small>© 2026 Samurai Style</small>
   </div>
 </footer>
+<script>
+/* 墨の組み合わせ（pop が brand と同じ色）の時だけ、brand の上の pop を白に替える */
+(function(){var d=document.documentElement;function c(){var s=getComputedStyle(d);d.classList.toggle('mono',s.getPropertyValue('--pop').trim().toLowerCase()===s.getPropertyValue('--brand').trim().toLowerCase())}
+new MutationObserver(c).observe(d,{attributes:true,attributeFilter:['style']});c();})();
+</script>
+<script src="../switch.js"></script>
 </body>
 </html>

@@ -4,23 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Tumbuhkan</title>
+<title>Tumbuh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
+  /* 色の組み合わせ（switch.js が差し替える5つ） */
+  --brand:#14532D; --brand-ink:#FFFFFF; --tint:#ECF4EE; --pop:#B8E62E; --on-pop:#14532D;
+  /* brand の上に置く pop（墨の時は pop＝brand で消えるので白にする） */
+  --pp:var(--pop); --on-pp:var(--on-pop);
   --ink:#16161D;
-  --accent:#16161D;          /* 差し色：ここ1行で差し替え（スタンプ・ボタン・ランプ） */
   --paper:#FFFFFF;
-  --counter:#EAEAE7;
-  --counter2:#E1E1DD;
-  --print:#24242C;
-  --rule:#DADADE;
-  --soft:rgba(22,22,29,.64);
+  --rule:color-mix(in srgb,var(--brand) 16%,transparent);
+  --dash:color-mix(in srgb,var(--brand) 50%,transparent);
+  --soft:rgba(22,22,29,.66);
   --mono:'IBM Plex Mono',ui-monospace,monospace;
-  --shadow:0 1px 1px rgba(22,22,29,.06),0 10px 18px -10px rgba(22,22,29,.16),0 30px 50px -30px rgba(22,22,29,.24);
+  --shadow:0 1px 1px rgba(0,0,0,.08),0 12px 20px -10px rgba(0,0,0,.28),0 34px 54px -30px rgba(0,0,0,.4);
 }
+html.mono{--pp:#FFFFFF;--on-pp:#16161D}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -30,136 +32,140 @@ svg{display:block}
 .wrap{max-width:1376px;margin:0 auto;padding:0 48px}
 
 /* ── header ── */
-.hd{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.hd{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--tint) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
 .hd .wrap{height:72px;display:flex;align-items:center;gap:40px}
-.logo{font-family:'Inter Tight',sans-serif;font-weight:750;font-size:23px;letter-spacing:-.03em;line-height:1}
+.logo{font-family:'Inter Tight',sans-serif;font-weight:750;font-size:23px;letter-spacing:-.03em;line-height:1;color:var(--brand)}
 .hd nav{display:flex;align-items:center;gap:34px;margin-left:auto}
 .hd nav .n{font-size:15.5px;font-weight:550}
 .hd nav .n:hover{opacity:.6}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 20px;border-radius:8px;font-weight:650;font-size:15.5px;white-space:nowrap;transition:transform .15s,box-shadow .15s}
-.btn-acc{background:var(--accent);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 2px 4px rgba(22,22,29,.18)}
-.btn-acc:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 14px rgba(22,22,29,.22)}
-.btn-line{box-shadow:inset 0 0 0 1.5px var(--ink);background:#fff}
+.btn-brand{background:var(--brand);color:var(--brand-ink);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 2px 4px rgba(0,0,0,.18)}
+.btn-brand:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 6px 14px rgba(0,0,0,.22)}
+.btn-line{box-shadow:inset 0 0 0 1.5px var(--brand);background:var(--paper);color:var(--brand)}
 .btn svg{width:17px;height:17px}
-.menu{display:none;width:42px;height:42px;border-radius:8px;border:1px solid var(--rule);background:#fff;align-items:center;justify-content:center;cursor:pointer;flex:none}
-.menu i{display:block;width:15px;height:1.6px;background:var(--ink);box-shadow:0 -5px 0 var(--ink),0 5px 0 var(--ink)}
+.menu{display:none;width:42px;height:42px;border-radius:8px;border:1px solid var(--rule);background:var(--paper);align-items:center;justify-content:center;cursor:pointer;flex:none}
+.menu i{display:block;width:15px;height:1.6px;background:var(--brand);box-shadow:0 -5px 0 var(--brand),0 5px 0 var(--brand)}
 .sheet{display:none}
 
 /* ── FV ── */
-.fv{padding:56px 0 72px}
+.fv{padding:56px 0 72px;background:var(--tint)}
 .fv .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
-.eyebrow{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.02em;display:flex;align-items:center;gap:12px}
-.eyebrow::before{content:"";width:22px;height:0;border-top:1.5px dashed var(--ink)}
-h1{font-weight:700;font-size:clamp(58px,7.4vw,112px);line-height:.94;letter-spacing:-.052em;margin:24px 0 26px}
+.eyebrow{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.02em;display:flex;align-items:center;gap:12px;color:var(--brand)}
+.eyebrow::before{content:"";width:22px;height:0;border-top:1.5px dashed var(--brand)}
+h1{font-weight:700;font-size:clamp(58px,7.4vw,112px);line-height:.94;letter-spacing:-.052em;margin:24px 0 26px;color:var(--brand)}
 .sub{font-size:20px;line-height:1.55;color:var(--soft);max-width:27em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
 .ctas .btn{height:56px;padding:0 26px;font-size:17px}
 
-/* counter with the printer */
-.desk{position:relative;height:660px;border-radius:32px;background:var(--counter);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(22,22,29,.04)}
-.desk::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 100%,rgba(255,255,255,.55),transparent 60%)}
+/* counter (濃い色の台) with the printer (差し色) */
+.desk{position:relative;height:660px;border-radius:32px;background:var(--brand);overflow:hidden}
+.desk::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 100%,rgba(255,255,255,.16),transparent 60%)}
 .printer{position:absolute;left:50%;bottom:64px;width:420px;margin-left:-210px;height:110px;z-index:3}
-.printer .body{position:absolute;inset:18px 0 0;border-radius:22px 22px 26px 26px;background:linear-gradient(#2B2B33,#1A1A20 60%,#141419);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 24px 40px -18px rgba(22,22,29,.55),0 4px 8px rgba(22,22,29,.25)}
-.printer .lid{position:absolute;left:0;right:0;top:0;height:40px;border-radius:20px 20px 6px 6px;background:linear-gradient(#3A3A44,#26262E);box-shadow:0 1px 0 rgba(255,255,255,.12) inset}
-.printer .slot{position:absolute;left:30px;right:30px;top:14px;height:6px;border-radius:3px;background:#0B0B0E;box-shadow:0 1px 0 rgba(255,255,255,.1)}
-.printer .led{position:absolute;right:34px;bottom:24px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px rgba(255,255,255,.14)}
-.printer .led{background:#fff;opacity:.85}
-.printer .grill{position:absolute;left:34px;bottom:26px;width:64px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 3px,transparent 3px 7px)}
+.printer .body{position:absolute;inset:18px 0 0;border-radius:22px 22px 26px 26px;background:linear-gradient(var(--pp),color-mix(in srgb,var(--pp) 84%,#000));box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 24px 40px -18px rgba(0,0,0,.55),0 4px 8px rgba(0,0,0,.25)}
+.printer .lid{position:absolute;left:0;right:0;top:0;height:40px;border-radius:20px 20px 6px 6px;background:linear-gradient(color-mix(in srgb,var(--pp) 80%,#fff),var(--pp));box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 2px 0 color-mix(in srgb,var(--pp) 70%,#000)}
+.printer .slot{position:absolute;left:30px;right:30px;top:14px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--on-pp) 85%,#000);box-shadow:0 1px 0 rgba(255,255,255,.3)}
+.printer .led{position:absolute;right:34px;bottom:24px;width:9px;height:9px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+.printer .grill{position:absolute;left:34px;bottom:26px;width:64px;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--on-pp) 38%,transparent) 0 3px,transparent 3px 7px)}
 .out{position:absolute;left:50%;bottom:calc(64px + 110px - 17px);width:340px;margin-left:-170px;height:520px;overflow:hidden;z-index:2;display:flex;align-items:flex-end;padding:0 10px}
-.rcpt{width:100%;background:var(--paper);color:var(--print);font-family:var(--mono);font-size:14px;line-height:1.6;padding:30px 26px 22px;box-shadow:0 0 0 1px rgba(22,22,29,.04),0 18px 30px -16px rgba(22,22,29,.25);
+.rcpt{width:100%;background:var(--paper);color:var(--brand);font-family:var(--mono);font-size:14px;line-height:1.6;padding:30px 26px 22px;box-shadow:0 18px 30px -16px rgba(0,0,0,.4);
   -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 51% repeat-x,linear-gradient(#000 0 0) bottom/100% 50% no-repeat;
   mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/12px 51% repeat-x,linear-gradient(#000 0 0) bottom/100% 50% no-repeat;
   transform:translateY(102%);animation:feed 2.7s steps(22,end) .5s forwards}
 @keyframes feed{to{transform:none}}
-.rcpt .logo{display:block;text-align:center;font-size:26px;color:var(--ink)}
+.rcpt .logo{display:block;text-align:center;font-size:26px}
 .rcpt .c{text-align:center}
 .rcpt .by{font-size:13px;margin-top:6px}
-.rcpt .ey{font-size:13px;margin-top:2px}
-.rcpt hr{border:0;border-top:1.5px dashed #9A9AA2;margin:16px 0}
+.rcpt hr{border:0;border-top:1.5px dashed var(--dash);margin:16px 0}
 .rcpt li{display:flex;justify-content:space-between;align-items:center;font-weight:500}
-.rcpt li::after{content:"";width:13px;height:8px;border-left:2px solid var(--print);border-bottom:2px solid var(--print);transform:rotate(-45deg) translate(1px,-2px)}
-.rcpt .tot{font-weight:600;font-size:14.5px;line-height:1.5}
+.rcpt li::after{content:"";width:13px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translate(1px,-2px)}
+.rcpt .tot{font-weight:600;font-size:14.5px;line-height:1.75}
+.rcpt .tot span{background:var(--pop);color:var(--on-pop);padding:2px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .bars{height:46px;margin-top:16px;display:flex;justify-content:center;gap:0}
-.bars i{height:100%;background:var(--print)}
+.bars i{height:100%;background:currentColor}
 
-/* ── products ── */
-.produk{background:var(--counter);padding:120px 0 136px;position:relative}
-.produk h2{font-weight:700;font-size:clamp(38px,5vw,76px);line-height:.98;letter-spacing:-.048em;max-width:12em}
+/* ── products：濃い色の台に、紙の道具 ── */
+.produk{background:var(--brand);color:var(--ink);padding:120px 0 136px;position:relative}
+.produk h2{font-weight:700;font-size:clamp(38px,5vw,76px);line-height:.98;letter-spacing:-.048em;max-width:12em;color:var(--brand-ink)}
 .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 48px;margin-top:72px;align-items:start}
 .tool{position:relative;background:var(--paper);box-shadow:var(--shadow)}
-.tool .lock{font-size:clamp(30px,2.9vw,40px);line-height:1;letter-spacing:-.04em;font-weight:300;white-space:nowrap}
+.tool .lock{font-size:clamp(30px,2.9vw,40px);line-height:1;letter-spacing:-.04em;font-weight:300;white-space:nowrap;color:var(--brand)}
 .tool .lock b{font-weight:750}
-.tool .tg{font-family:var(--mono);font-size:13.5px;font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.tool .tg{font-family:var(--mono);font-size:13.5px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;color:var(--brand)}
 .tool .line{font-size:17px;line-height:1.55;color:var(--soft)}
 .chk{display:grid;gap:0}
 .chk li{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:600;letter-spacing:-.01em;padding:13px 0;border-top:1px solid var(--rule)}
-.chk li::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--ink);border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) center/8px 8px no-repeat}
+.chk li::before{content:"";flex:none;width:18px;height:18px;border:1.5px solid var(--brand);border-radius:3px;background:linear-gradient(var(--brand),var(--brand)) center/8px 8px no-repeat}
 
-/* chat: index dividers, one card for five channels */
+/* chat: index dividers in colours, one card for five channels */
 .t-chat{transform:rotate(-.6deg);border-radius:4px 4px 6px 6px;margin-top:44px}
 .tabs{position:absolute;left:0;right:0;bottom:100%;height:44px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 14px}
-.tabs span{display:flex;align-items:center;justify-content:center;border-radius:8px 8px 0 0;background:#fff;font-size:12.5px;font-weight:650;white-space:nowrap;box-shadow:0 -1px 0 rgba(22,22,29,.04);position:relative}
-.tabs span:nth-child(odd){background:#F4F4F2;transform:translateY(10px)}
+.tabs span{display:flex;align-items:center;justify-content:center;border-radius:8px 8px 0 0;background:var(--paper);color:var(--brand);font-size:12.5px;font-weight:650;white-space:nowrap;position:relative}
+.tabs span:nth-child(odd){transform:translateY(10px)}
+.tabs span:nth-child(1),.tabs span:nth-child(4){background:var(--pp);color:var(--on-pp)}
+.tabs span:nth-child(3){background:var(--tint)}
 .t-chat .in{padding:34px 34px 0}
 .t-chat .lock{margin-top:14px}
 .t-chat .line{margin-top:14px}
 .t-chat .chk{margin-top:22px}
-.stub{margin-top:24px;padding:22px 34px 28px;border-top:1.5px dashed #A6A6AE;position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.stub::before,.stub::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--counter)}
+.stub{margin-top:24px;padding:22px 34px 28px;border-top:1.5px dashed var(--dash);position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.stub::before,.stub::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--brand)}
 .stub::before{left:-10px}.stub::after{right:-10px}
-.stub strong{font-family:var(--mono);font-size:19px;font-weight:600;letter-spacing:-.01em}
+.stub strong{font-family:var(--mono);font-size:19px;font-weight:600;letter-spacing:-.01em;color:var(--brand)}
 
-/* order: shipping label */
+/* order: shipping label with a coloured head */
 .t-order{transform:rotate(.5deg);border-radius:10px;padding:14px;margin-top:96px}
-.lbl{border:2px solid var(--ink);border-radius:6px;display:grid;grid-template-columns:1fr auto}
+.lbl{border:2px solid var(--brand);border-radius:6px;display:grid;grid-template-columns:1fr auto;overflow:hidden;color:var(--ink)}
 .lbl > div{padding:20px 22px}
-.lbl .a{border-bottom:2px solid var(--ink)}
-.lbl .b{border-bottom:2px solid var(--ink);border-left:2px solid var(--ink);display:flex;align-items:center;justify-content:center;padding:14px 18px}
+.lbl .a{border-bottom:2px solid var(--brand);background:var(--pop);color:var(--on-pop)}
+.lbl .a .tg,.lbl .a .lock{color:inherit}
+.lbl .b{border-bottom:2px solid var(--brand);border-left:2px solid var(--brand);display:flex;align-items:center;justify-content:center;padding:14px 18px;color:var(--brand)}
 .lbl .b .bars{height:58px;margin:0;width:110px}
-.lbl .c{grid-column:1/-1;border-bottom:2px solid var(--ink)}
-.lbl .c .line{margin-top:10px}
+.lbl .c{grid-column:1/-1;border-bottom:2px solid var(--brand)}
+.lbl .c .line{margin-top:0}
 .lbl .d{grid-column:1/-1;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
 .lbl .d span{padding:18px 18px 20px;font-weight:650;font-size:16.5px;line-height:1.3;letter-spacing:-.01em}
-.lbl .d span+span{border-left:2px solid var(--ink)}
-.lbl .d span::before{content:"";display:block;width:16px;height:16px;border:2px solid var(--ink);border-radius:50%;margin-bottom:12px;background:radial-gradient(var(--ink) 0 3px,transparent 3.5px)}
+.lbl .d span+span{border-left:2px solid var(--brand)}
+.lbl .d span::before{content:"";display:block;width:16px;height:16px;border:2px solid var(--brand);border-radius:50%;margin-bottom:12px;background:radial-gradient(var(--brand) 0 3px,transparent 3.5px)}
 
-/* untung: ledger page with a stamp */
+/* untung: ledger page with a pop stamp */
 .t-untung{transform:rotate(.4deg);border-radius:3px;padding:36px 34px 30px 64px;
-  background:linear-gradient(90deg,transparent 40px,#C9C9CF 40px 41px,transparent 41px 44px,#C9C9CF 44px 45px,transparent 45px),repeating-linear-gradient(transparent 0 33px,#ECECEE 33px 34px),var(--paper)}
+  background:linear-gradient(90deg,transparent 40px,color-mix(in srgb,var(--brand) 45%,transparent) 40px 41px,transparent 41px 44px,color-mix(in srgb,var(--brand) 45%,transparent) 44px 45px,transparent 45px),repeating-linear-gradient(transparent 0 33px,color-mix(in srgb,var(--brand) 11%,transparent) 33px 34px),var(--paper)}
 .t-untung .lock{margin-top:14px}
 .t-untung .line{margin-top:14px;max-width:22em}
 .t-untung .chk{margin-top:22px}
-.stamp{position:absolute;right:26px;top:22px;width:132px;height:132px;color:var(--accent);transform:rotate(-14deg);opacity:.9}
-.stamp text{font-family:var(--mono);font-weight:600;fill:currentColor}
+.stamp{position:absolute;right:26px;top:22px;width:132px;height:132px;color:var(--on-pop);transform:rotate(-14deg)}
+.stamp .disc{fill:var(--pop)}
+.stamp text{font-family:var(--mono);font-weight:600;fill:currentColor;text-transform:uppercase}
 
 /* tim: time card */
-.t-tim{transform:rotate(-.5deg);background:#FAFAF8;border-radius:6px;padding:52px 34px 30px;margin-top:-20px}
-.t-tim::before{content:"";position:absolute;left:50%;top:16px;width:46px;height:14px;margin-left:-23px;border-radius:7px;background:var(--counter);box-shadow:inset 0 2px 3px rgba(22,22,29,.18)}
-.t-tim::after{content:"";position:absolute;right:-1px;top:50%;width:16px;height:32px;margin-top:-16px;border-radius:16px 0 0 16px;background:var(--counter)}
-.t-tim .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.t-tim{transform:rotate(-.5deg);background:var(--paper);border-radius:6px;padding:52px 34px 30px;margin-top:-20px}
+.t-tim::before{content:"";position:absolute;left:50%;top:16px;width:46px;height:14px;margin-left:-23px;border-radius:7px;background:var(--brand);box-shadow:inset 0 2px 3px rgba(0,0,0,.3)}
+.t-tim::after{content:"";position:absolute;right:-1px;top:50%;width:16px;height:32px;margin-top:-16px;border-radius:16px 0 0 16px;background:var(--brand)}
+.t-tim .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:18px;border-bottom:2px solid var(--brand)}
+.t-tim .tg{display:inline-block;background:var(--pop);color:var(--on-pop);padding:5px 9px;border-radius:3px}
 .t-tim .line{margin-top:18px}
-.grid3{margin-top:22px;border:1.5px solid var(--ink);border-radius:4px}
+.grid3{margin-top:22px;border:1.5px solid var(--brand);border-radius:4px}
 .grid3 li{display:grid;grid-template-columns:1fr 58px;align-items:stretch;font-weight:650;font-size:17px;letter-spacing:-.01em}
-.grid3 li+li{border-top:1.5px solid var(--ink)}
+.grid3 li+li{border-top:1.5px solid var(--brand)}
 .grid3 li span{padding:15px 16px}
-.grid3 li i{border-left:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}
-.grid3 li i::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--counter);box-shadow:inset 0 2px 3px rgba(22,22,29,.22)}
+.grid3 li i{border-left:1.5px solid var(--brand);display:flex;align-items:center;justify-content:center;background:var(--tint)}
+.grid3 li i::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--brand);box-shadow:inset 0 2px 3px rgba(0,0,0,.3)}
 
 /* ── closing ── */
-.close{padding:128px 0 136px;background:var(--paper)}
-.strip{position:relative;max-width:820px;margin:0 auto;background:#fff;padding:72px 64px 64px;text-align:center;box-shadow:var(--shadow);
+.close{padding:128px 0 136px;background:var(--tint)}
+.strip{position:relative;max-width:820px;margin:0 auto;background:var(--paper);padding:72px 64px 64px;text-align:center;
   -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x;
   mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x}
-.closewrap{position:relative;max-width:820px;margin:0 auto;filter:drop-shadow(0 2px 2px rgba(22,22,29,.06)) drop-shadow(0 30px 40px rgba(22,22,29,.14))}
-.closewrap .strip{box-shadow:none}
-.strip h2{font-weight:700;font-size:clamp(40px,5.2vw,76px);line-height:.98;letter-spacing:-.05em}
+.closewrap{position:relative;max-width:820px;margin:0 auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.06)) drop-shadow(0 30px 40px color-mix(in srgb,var(--brand) 22%,transparent))}
+.strip h2{font-weight:700;font-size:clamp(40px,5.2vw,76px);line-height:.98;letter-spacing:-.05em;color:var(--brand)}
 .strip p{font-size:19px;color:var(--soft);margin-top:22px}
 .strip .btn{height:58px;padding:0 30px;font-size:17px;margin-top:34px}
-.strip hr{border:0;border-top:1.5px dashed #A6A6AE;margin:0 0 34px}
-.strip .stamp2{position:absolute;right:40px;bottom:46px;width:120px;height:120px;color:var(--accent);transform:rotate(12deg);opacity:.88}
+.strip .stamp2{position:absolute;right:40px;bottom:46px;width:120px;height:120px;color:var(--on-pop);transform:rotate(12deg)}
+.strip .stamp2 .disc{fill:var(--pop)}
 .strip .stamp2 text{font-family:var(--mono);font-weight:600;fill:currentColor}
+.strip .stamp2 .up{text-transform:uppercase}
 
-footer{border-top:1px solid var(--rule)}
+footer{background:var(--tint);border-top:1px solid var(--rule)}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:30px;padding-bottom:38px}
 footer .logo{font-size:20px}
 footer .by,footer small{font-size:14.5px;color:var(--soft);font-weight:500}
@@ -179,7 +185,7 @@ footer .by{margin-left:12px}
   .hd nav .n{display:none}
   .hd nav .btn{height:40px;padding:0 14px;font-size:14px}
   .menu{display:flex}
-  .sheet{display:block;position:fixed;top:62px;left:0;right:0;z-index:29;background:#fff;border-bottom:1px solid var(--rule);padding:8px 20px 16px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.2s}
+  .sheet{display:block;position:fixed;top:62px;left:0;right:0;z-index:29;background:var(--tint);border-bottom:1px solid var(--rule);padding:8px 20px 16px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:.2s}
   .sheet a{display:block;padding:15px 0;font-weight:600;font-size:19px;border-bottom:1px solid var(--rule)}
   .menu-open .sheet{opacity:1;transform:none;pointer-events:auto}
   .fv{padding:28px 0 36px}
@@ -193,13 +199,13 @@ footer .by{margin-left:12px}
   .printer .lid{height:28px;border-radius:14px 14px 4px 4px}
   .printer .slot{top:10px;height:5px;left:22px;right:22px}
   .printer .grill{left:24px;bottom:16px;width:48px}
-  .printer .led{right:24px;bottom:15px;width:7px;height:7px}
+  .printer .led{right:24px;bottom:15px;width:8px;height:8px}
   .out{bottom:calc(18px + 76px - 13px);width:262px;margin-left:-131px;height:290px;padding:0 8px}
   .rcpt{font-size:11.5px;line-height:1.55;padding:22px 18px 16px}
   .rcpt .logo{font-size:20px}
-  .rcpt .by,.rcpt .ey{font-size:10.5px}
+  .rcpt .by{font-size:10.5px}
   .rcpt hr{margin:10px 0}
-  .rcpt .tot{font-size:11.5px}
+  .rcpt .tot{font-size:11.5px;line-height:1.7}
   .rcpt li::after{width:10px;height:6px}
   .bars{height:30px;margin-top:10px}
   .ctas{order:5;flex-direction:column;gap:10px;margin-top:18px}
@@ -215,20 +221,19 @@ footer .by{margin-left:12px}
   .stub .btn{width:100%;height:52px}
   .t-order{padding:10px}
   .lbl > div{padding:16px 16px}
-  .lbl .b{padding:12px 12px}
-  .lbl .b .bars{width:64px;height:48px}
   .lbl{grid-template-columns:minmax(0,1fr)}
   .lbl .b{border-left:0;justify-content:flex-start;padding:12px 16px}
   .lbl .b .bars{width:auto;height:34px;justify-content:flex-start}
   .lbl .d{grid-template-columns:1fr}
   .lbl .d span{display:flex;align-items:center;gap:12px;padding:14px 16px}
   .lbl .d span::before{margin:0;flex:none}
-  .lbl .d span+span{border-left:0;border-top:2px solid var(--ink)}
-  .t-untung{padding:28px 20px 24px 54px;background:linear-gradient(90deg,transparent 30px,#C9C9CF 30px 31px,transparent 31px 34px,#C9C9CF 34px 35px,transparent 35px),repeating-linear-gradient(transparent 0 33px,#ECECEE 33px 34px),var(--paper)}
-  .stamp{width:92px;height:92px;right:10px;top:auto;bottom:16px}
+  .lbl .d span+span{border-left:0;border-top:2px solid var(--brand)}
+  .t-untung{padding:28px 20px 24px 54px;background:linear-gradient(90deg,transparent 30px,color-mix(in srgb,var(--brand) 45%,transparent) 30px 31px,transparent 31px 34px,color-mix(in srgb,var(--brand) 45%,transparent) 34px 35px,transparent 35px),repeating-linear-gradient(transparent 0 33px,color-mix(in srgb,var(--brand) 11%,transparent) 33px 34px),var(--paper)}
+  .stamp{width:96px;height:96px;right:10px;top:auto;bottom:16px}
   .t-untung .tg,.t-untung .lock{position:relative;z-index:1}
   .t-tim{padding:44px 22px 24px}
   .t-tim .head{display:block}
+  .t-tim .tg{margin-top:12px}
   .tool .lock{font-size:clamp(28px,8.6vw,38px)}
   .tool .line,.chk li,.grid3 li{font-size:16px}
   .close{padding:72px 0 80px}
@@ -236,8 +241,8 @@ footer .by{margin-left:12px}
   .strip h2{font-size:clamp(36px,10.6vw,60px)}
   .strip p{font-size:16.5px}
   .strip .btn{width:100%}
-  .strip{padding-top:122px}
-  .strip .stamp2{width:84px;height:84px;right:auto;left:50%;margin-left:-42px;bottom:auto;top:24px}
+  .strip{padding-top:126px}
+  .strip .stamp2{width:90px;height:90px;right:auto;left:50%;margin-left:-45px;bottom:auto;top:24px}
   footer .wrap{flex-direction:column;align-items:flex-start;gap:8px;padding-top:22px;padding-bottom:32px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -251,12 +256,12 @@ footer .by{margin-left:12px}
 
 <header class="hd" id="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Tumbuhkan">Tumbuhkan</a>
+    <a class="logo" href="#top"><span class="brandword">Tumbuhkan</span></a>
     <nav>
       <a class="n" href="#produk">Produk</a>
       <a class="n" href="#chat">Harga</a>
       <a class="n" href="https://tumbuhkan.com/chat">Masuk</a>
-      <a class="btn btn-acc" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
+      <a class="btn btn-brand" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
     </nav>
     <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('menu-open')"><i></i></button>
   </div>
@@ -273,7 +278,7 @@ footer .by{margin-left:12px}
         <h1>Tumbuhkan tokomu.</h1>
         <p class="sub">Chat, pesanan, pembayaran, pengiriman, stok sampai pembukuan, semuanya dalam satu tempat untuk satu tim.</p>
         <div class="ctas">
-          <a class="btn btn-acc" href="https://tumbuhkan.com/chat">Coba Tumbuhkan Chat gratis 7 hari
+          <a class="btn btn-brand" href="https://tumbuhkan.com/chat"><span>Coba <span class="brandword">Tumbuhkan</span><span class="prodword"> Chat</span> gratis 7 hari</span>
             <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn btn-line" href="#produk">Lihat semua produk</a>
         </div>
@@ -281,14 +286,14 @@ footer .by{margin-left:12px}
       <div class="desk" aria-hidden="true">
         <div class="out">
           <div class="rcpt">
-            <span class="logo">Tumbuhkan</span>
+            <span class="logo"><span class="brandword">Tumbuhkan</span></span>
             <p class="c by">by Samurai Style</p>
             <hr>
             <ul>
               <li>Chat</li><li>Pesanan</li><li>Pembayaran</li><li>Pengiriman</li><li>Stok</li><li>Pembukuan</li>
             </ul>
             <hr>
-            <p class="c tot">semuanya dalam satu tempat<br>untuk satu tim.</p>
+            <p class="c tot"><span>semuanya dalam satu tempat</span><br><span>untuk satu tim.</span></p>
             <div class="bars" data-bars="38"></div>
           </div>
         </div>
@@ -306,20 +311,20 @@ footer .by{margin-left:12px}
           <div class="tabs" aria-label="Channel"><span>WhatsApp</span><span>Instagram</span><span>TikTok Shop</span><span>Shopee</span><span>Tokopedia</span></div>
           <div class="in">
             <p class="tg">Inbox chat</p>
-            <h3 class="lock"><b>Tumbuhkan</b> Chat</h3>
+            <h3 class="lock"><b class="brandword">Tumbuhkan</b><span class="prodword"> Chat</span></h3>
             <p class="line">Chat WhatsApp, Instagram, TikTok Shop, Shopee dan Tokopedia masuk ke satu inbox. AI menyiapkan balasan dari katalogmu.</p>
             <ul class="chk"><li>Satu inbox untuk lima channel</li><li>Balasan AI dari katalog</li><li>Broadcast WhatsApp</li></ul>
           </div>
           <div class="stub">
             <strong>Rp 139.000 / bulan</strong>
-            <a class="btn btn-acc" href="https://tumbuhkan.com/chat">Coba gratis 7 hari
+            <a class="btn btn-brand" href="https://tumbuhkan.com/chat">Coba gratis 7 hari
               <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </article>
 
         <article class="tool t-order" id="order">
           <div class="lbl">
-            <div class="a"><p class="tg">Pesanan sampai paket</p><h3 class="lock" style="margin-top:12px"><b>Tumbuhkan</b> Order</h3></div>
+            <div class="a"><p class="tg">Pesanan sampai paket</p><h3 class="lock" style="margin-top:12px"><b class="brandword">Tumbuhkan</b><span class="prodword"> Order</span></h3></div>
             <div class="b"><div class="bars" data-bars="22"></div></div>
             <div class="c"><p class="line">Dari chat jadi pesanan, link pembayaran, cek mutasi otomatis, kirim paket dan COD, sampai retur dan stok.</p></div>
             <div class="d"><span>Link pembayaran &amp; cek mutasi</span><span>Kirim paket &amp; COD</span><span>Retur dan stok semua channel</span></div>
@@ -329,21 +334,22 @@ footer .by{margin-left:12px}
         <article class="tool t-untung" id="untung">
           <svg class="stamp" viewBox="0 0 140 140" aria-hidden="true">
             <defs><path id="sc1" d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
-            <circle cx="70" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="3"/>
+            <circle class="disc" cx="70" cy="70" r="68"/>
+            <circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="2.4"/>
             <circle cx="70" cy="70" r="38" fill="none" stroke="currentColor" stroke-width="1.6"/>
-            <text font-size="12.5"><textPath href="#sc1" textLength="306" lengthAdjust="spacing">TUMBUHKAN · UNTUNG · TUMBUHKAN · UNTUNG ·</textPath></text>
-            <text x="70" y="66" text-anchor="middle" font-size="10.5">Pembukuan</text>
-            <text x="70" y="82" text-anchor="middle" font-size="10.5">&amp; pajak</text>
+            <text font-size="12.5"><textPath href="#sc1" textLength="306" lengthAdjust="spacing"><tspan class="brandword">Tumbuhkan</tspan> · UNTUNG · <tspan class="brandword">Tumbuhkan</tspan> · UNTUNG ·</textPath></text>
+            <text x="70" y="66" text-anchor="middle" font-size="10.5" style="text-transform:none">Pembukuan</text>
+            <text x="70" y="82" text-anchor="middle" font-size="10.5" style="text-transform:none">&amp; pajak</text>
           </svg>
           <p class="tg">Pembukuan &amp; pajak</p>
-          <h3 class="lock"><b>Tumbuhkan</b> Untung</h3>
+          <h3 class="lock"><b class="brandword">Tumbuhkan</b><span class="prodword"> Untung</span></h3>
           <p class="line">Pembukuan langsung dari transaksi harian, sampai laporan untung dan pajak bulanan.</p>
           <ul class="chk"><li>Jurnal otomatis dari penjualan</li><li>Biaya &amp; nota</li><li>Pajak bulanan</li></ul>
         </article>
 
         <article class="tool t-tim" id="tim">
           <div class="head">
-            <h3 class="lock"><b>Tumbuhkan</b> Tim</h3>
+            <h3 class="lock"><b class="brandword">Tumbuhkan</b><span class="prodword"> Tim</span></h3>
             <p class="tg">Absensi &amp; gaji</p>
           </div>
           <p class="line">Absensi, shift dan gaji tim, juga untuk HP yang dipakai bersama.</p>
@@ -360,14 +366,15 @@ footer .by{margin-left:12px}
         <div class="strip">
           <svg class="stamp2" viewBox="0 0 140 140" aria-hidden="true">
             <defs><path id="sc2" d="M70 70m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
-            <circle cx="70" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="3"/>
+            <circle class="disc" cx="70" cy="70" r="68"/>
+            <circle cx="70" cy="70" r="62" fill="none" stroke="currentColor" stroke-width="2.4"/>
             <circle cx="70" cy="70" r="38" fill="none" stroke="currentColor" stroke-width="1.6"/>
-            <text font-size="12"><textPath href="#sc2" textLength="306" lengthAdjust="spacing">TUMBUHKAN · BY SAMURAI STYLE · </textPath></text>
+            <text class="up" font-size="12"><textPath href="#sc2" textLength="306" lengthAdjust="spacing"><tspan class="brandword">Tumbuhkan</tspan> · BY SAMURAI STYLE · </textPath></text>
             <text x="70" y="66" text-anchor="middle" font-size="12">gratis</text><text x="70" y="88" text-anchor="middle" style="font-family:'Inter Tight',sans-serif;font-weight:750;font-size:21px;letter-spacing:-.5px">7 hari</text>
           </svg>
           <h2>Mulai dari chat. Tumbuh dari sana.</h2>
-          <p>Tumbuhkan Chat bisa dicoba gratis 7 hari.</p>
-          <a class="btn btn-acc" href="https://tumbuhkan.com/chat">Coba gratis 7 hari
+          <p><span class="brandword">Tumbuhkan</span><span class="prodword"> Chat</span> bisa dicoba gratis 7 hari.</p>
+          <a class="btn btn-brand" href="https://tumbuhkan.com/chat">Coba gratis 7 hari
             <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h11m-4.5-5L15 10l-4.5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
@@ -377,7 +384,7 @@ footer .by{margin-left:12px}
 
 <footer>
   <div class="wrap">
-    <div><span class="logo">Tumbuhkan</span><span class="by">by Samurai Style</span></div>
+    <div><span class="logo"><span class="brandword">Tumbuhkan</span></span><span class="by">by Samurai Style</span></div>
     <small>© 2026 Samurai Style</small>
   </div>
 </footer>
@@ -393,6 +400,9 @@ document.querySelectorAll('[data-bars]').forEach(el=>{
   }
   el.innerHTML=h;
 });
+/* 墨の組み合わせ（pop＝brand）を見分けて html に .mono を付ける */
+(function(){var d=document.documentElement;function c(){var s=getComputedStyle(d);d.classList.toggle('mono',s.getPropertyValue('--pop').trim().toLowerCase()===s.getPropertyValue('--brand').trim().toLowerCase())}new MutationObserver(c).observe(d,{attributes:true,attributeFilter:['style']});c();})();
 </script>
+<script src="../switch.js"></script>
 </body>
 </html>
