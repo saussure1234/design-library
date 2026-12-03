@@ -1544,8 +1544,8 @@ def check_secrets(src):
         hit.append(f"手元のパス「{m.group(0)}」")
     for m in re.finditer(r"(sk-[A-Za-z0-9]{16,}|AIza[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,})", html):
         hit.append("APIキーらしき文字列")
-    # 金額は料金表のあるLPでは正しい。ページに「料金」があれば許す
-    if hit and all(h.startswith("金額") for h in hit) and re.search(r"料金|入会金|税込", html):
+    # 金額は料金表のあるLPでは正しい。ページに「料金」があれば許す（節見出しが「費用」の料金の節も同じ扱い：netrex-a6 12/3）
+    if hit and all(h.startswith("金額") for h in hit) and re.search(r"料金|入会金|税込|<h2[^>]*>\s*費用\s*</h2>", html):
         return ("ok", f"金額はあるが料金表のページ（{len(hit)}件）。手元のパス・鍵は無い")
     return ("ng", " / ".join(sorted(set(hit))[:5])) if hit else ("ok", "金額・手元のパス・鍵とも無い")
 
