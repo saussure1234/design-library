@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="id" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<script>document.documentElement.className='js'</script>
+<title>Tumbuh — Tumbuhkan tokomu.</title>
+<meta name="description" content="Chat, pesanan, pembayaran, pengiriman, stok sampai pembukuan, semuanya dalam satu tempat untuk satu tim.">
+<meta property="og:title" content="Tumbuh — Tumbuhkan tokomu.">
+<meta property="og:description" content="Chat, pesanan, pembayaran, pengiriman, stok sampai pembukuan, semuanya dalam satu tempat untuk satu tim.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F3A5F'/%3E%3Cpath d='M9 10h14v3.4h-5.2V24h-3.6V13.4H9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 色＝藍×ターメリック（So 12/4「青でいいね」） */
+  --brand:#1F3A5F; --brand-ink:#FFFFFF; --tint:#EDF2F8; --pop:#F2AE02; --on-pop:#16161D;
+  --accent:var(--brand);
+  --pop-b:var(--pop); --on-pop-b:var(--on-pop);   /* brand の地の上の pop */
+  --pop-w:var(--pop); --on-pop-w:var(--on-pop);   /* 白・淡い地の上で地として塗る pop */
+  --bi8:color-mix(in srgb,var(--brand-ink) 80%,transparent);
+  --iso-l:color-mix(in srgb,var(--brand) 42%,#101014);   /* 立体の輪郭 */
+  --ink:#16161D;
+  --paper:#FFFFFF;
+  --soft:#4D4D57;
+  --mute:#8E8E98;
+  --line:#E4E4E8;
+  /* 家具の三つの面（上・左・右） */
+  --g1:#FFFFFF; --g2:color-mix(in srgb,var(--brand) 10%,#fff); --g3:color-mix(in srgb,var(--brand) 23%,#fff);
+  --pad:20px;
+  /* 節見出し（全節で同じ） */
+  --h2:clamp(34px,8.6vw,64px); --h2-lh:1.03; --h2-ls:-.04em;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1344px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.logo{font-family:'Inter Tight',sans-serif;font-weight:750;font-size:20px;letter-spacing:-.025em;line-height:1}
+.pl{font-weight:750;letter-spacing:-.02em}
+.pl i{font-style:normal;font-weight:300}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:8px;background:var(--brand);color:var(--brand-ink);font-weight:600;font-size:16px;white-space:nowrap}
+.btn-s{height:38px;padding:0 14px;font-size:14px;border-radius:7px}
+.btn.pop{background:var(--pop-b);color:var(--on-pop-b)}
+.ghost{display:inline-flex;align-items:center;gap:8px;height:52px;font-weight:600;font-size:16px;color:var(--brand);white-space:nowrap}
+.ghost::after{content:"→";transition:transform .25s}
+.ghost:hover::after{transform:translateX(3px)}
+
+/* header（固定） */
+.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .25s}
+.hd.scrolled{border-bottom-color:var(--line)}
+.hd-in{height:60px;display:flex;align-items:center;gap:10px}
+.hd .home{margin-right:auto}
+.hd nav{display:none}
+.burger{width:38px;height:38px;border:1px solid var(--line);border-radius:7px;display:grid;place-items:center}
+.burger i{display:block;width:14px;height:1.5px;background:var(--ink);box-shadow:0 4.5px 0 var(--ink),0 -4.5px 0 var(--ink)}
+.menu{display:none;padding:4px var(--pad) 12px}
+.menu a{display:block;padding:12px 0;font-weight:500;border-top:1px solid var(--line)}
+.menu.open{display:block}
+
+/* FV */
+.fv{padding-top:20px;padding-bottom:48px}
+.eyebrow{font-size:14px;font-weight:500;color:var(--soft)}
+h1{font-size:clamp(46px,13vw,96px);font-weight:750;letter-spacing:-.045em;line-height:.98;margin-top:10px}
+h1 .hl{color:var(--brand);background:linear-gradient(transparent 80%,var(--pop) 80%,var(--pop) 92%,transparent 92%);padding:0 .02em}
+.sub{font-size:17px;line-height:1.55;color:var(--soft);margin-top:4px;max-width:30em}
+.ctas{display:flex;flex-direction:column;gap:2px;margin-top:22px}
+.ctas .btn{width:100%}
+
+/* diorama */
+.dio{position:relative;margin:34px -12px 20px}
+.dio svg{display:block;width:100%;height:auto;overflow:visible}
+.iso polygon,.iso path,.iso line{vector-effect:non-scaling-stroke;stroke:var(--iso-l);stroke-width:1;stroke-linejoin:round;stroke-linecap:round}
+.a1{fill:var(--g1)}.a2{fill:var(--g2)}.a3{fill:var(--g3)}
+/* 床（上＝淡い地・縁＝brand） */
+.s1{fill:var(--tint)}.s2{fill:color-mix(in srgb,var(--brand) 62%,#fff)}.s3{fill:color-mix(in srgb,var(--brand) 82%,#fff)}
+/* 奥の壁（brand） */
+.w1{fill:color-mix(in srgb,var(--brand) 48%,#fff)}.w2{fill:color-mix(in srgb,var(--brand) 74%,#fff)}.w3{fill:var(--brand)}
+/* 部屋を仕切る低い壁 */
+.m1{fill:color-mix(in srgb,var(--brand) 22%,#fff)}.m2{fill:color-mix(in srgb,var(--brand) 40%,#fff)}.m3{fill:color-mix(in srgb,var(--brand) 58%,#fff)}
+/* 紙（帳簿） */
+.p1{fill:#fff}.p2{fill:#F4F4F6}.p3{fill:#E8E8EC}
+/* pop：荷物・椅子・ベンチ */
+.k1{fill:var(--pop)}.k2{fill:color-mix(in srgb,var(--pop) 84%,#000)}.k3{fill:color-mix(in srgb,var(--pop) 68%,#000)}
+.iso .dk{fill:var(--brand)}
+.iso .wh{fill:#fff}
+.iso .gr{fill:color-mix(in srgb,var(--brand) 30%,#fff);stroke:none}
+.iso .ln{fill:none}
+.iso .lg{fill:none;stroke:color-mix(in srgb,var(--brand) 40%,#fff)}
+.tagi{position:absolute;transform:translate(-50%,calc(-100% - 26px));display:flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 5px;background:#fff;color:var(--brand);border:1.5px solid var(--brand);box-shadow:0 4px 12px -4px rgba(0,0,0,.25);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+.tagi b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--pop-w);color:var(--on-pop-w);font-size:10px;font-weight:700;letter-spacing:0}
+.tagi::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:26px;margin-left:-.75px;background:var(--brand)}
+.tagi::before{content:"";position:absolute;left:calc(50% - 3px);top:calc(100% + 23px);width:7px;height:7px;border-radius:50%;background:var(--brand);border:2px solid #fff;box-sizing:content-box;margin:-2px}
+.tagi.down{transform:translate(-50%,26px)}
+.tagi.down::after{top:auto;bottom:100%}
+.tagi.down::before{top:-28px}
+@media (prefers-reduced-motion:no-preference){
+  .ship{animation:ship 5.2s cubic-bezier(.5,0,.25,1) infinite}
+  .ship.b{animation-delay:-2.6s}
+}
+@keyframes ship{0%{transform:translate(0,0);opacity:0}10%{opacity:1}72%{transform:translate(var(--dx),var(--dy));opacity:1}86%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.still .ship{animation:none!important}.still .ship.b{display:none}
+@media (prefers-reduced-motion:reduce){.ship.b{display:none}.ship{transform:translate(calc(var(--dx)*.5),calc(var(--dy)*.5))}}
+
+/* 出る動き（JS があって、動きを止めていない時だけ） */
+@media (prefers-reduced-motion:no-preference){
+  html.js .fx{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  html.js .fx.in{opacity:1;transform:none}
+}
+
+/* produk */
+.produk{padding-top:40px;padding-bottom:32px}
+.produk h2,.cl h2{font-size:var(--h2);font-weight:750;letter-spacing:var(--h2-ls);line-height:var(--h2-lh)}
+.produk h2{max-width:13em}
+.cards{display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.card .vg{background:var(--tint);padding:18px 18px 6px;position:relative}
+.card .vg svg{display:block;width:78%;margin:0 auto;height:auto;overflow:visible}
+.card .no{position:absolute;left:16px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--pop-w);color:var(--on-pop-w);font-size:11px;font-weight:700;display:grid;place-items:center}
+.card .bd{padding:20px 20px 22px}
+.card .tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.card h3{font-size:26px;margin-top:8px;line-height:1.1;color:var(--brand)}
+.card p{font-size:16px;line-height:1.5;color:var(--soft);margin-top:10px}
+.card ul{margin-top:16px}
+.card li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px;font-weight:600;letter-spacing:-.005em}
+.card li::before{content:"";width:9px;height:9px;flex:none;background:var(--brand);transform:rotate(45deg) skew(-12deg,-12deg) scale(.85)}
+.price{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.price b{font-weight:600}
+.price a{font-weight:600;color:var(--brand);border-bottom:1.5px solid var(--brand)}
+
+/* closing */
+.closing{padding-top:24px;padding-bottom:64px}
+.cl{position:relative;border-radius:16px;background:var(--brand);color:var(--brand-ink);padding:40px 22px 26px;overflow:hidden}
+.cl svg.grid{position:absolute;inset:0;width:100%;height:100%}
+.cl .in{position:relative}
+.cl p{font-size:17px;color:var(--bi8);margin-top:16px}
+.cl .btn{margin-top:24px;width:100%}
+
+/* スマホ：1画面目のボタンが見えなくなったら下に出る（締めの帯が見えたら隠す） */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:19;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.dock.on{transform:none}
+.dock .btn{width:100%;height:48px}
+@media (max-width:899px){.hd .btn-s{display:none}}
+
+footer{border-top:1px solid var(--line)}
+.ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-top:24px;padding-bottom:32px;font-size:14px}
+.ft .by{color:var(--soft);font-size:13px;margin-left:10px}
+.ft nav{display:flex;gap:20px;color:var(--soft)}
+.ft small{color:var(--soft);font-size:12px;width:100%}
+
+@media (min-width:900px){
+  :root{--pad:48px}
+  .hd-in{height:72px}
+  .hd nav{display:flex;gap:34px;margin-right:22px;font-size:15px;font-weight:500;color:var(--soft)}
+  .burger,.menu{display:none!important}
+  .dock{display:none}
+  .logo{font-size:22px}
+  .iso polygon,.iso path,.iso line{stroke-width:1.15}
+  .fv{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center;padding-top:40px;padding-bottom:40px}
+  .fv .tx{grid-column:1/6;grid-row:1;align-self:end}
+  .fv .tx2{grid-row:2;align-self:start}
+  .dio{grid-column:6/13;grid-row:1/3;margin:40px 0 0}
+  h1{margin-top:14px}
+  .sub{margin-top:22px;font-size:18px;max-width:27em}
+  .ctas{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 28px;margin-top:30px}
+  .ctas .btn{width:auto}
+  .tagi{height:30px;font-size:14px;padding:0 13px 0 5px}
+  .tagi b{width:21px;height:21px}
+  .produk{padding-top:72px}
+  .cards{grid-template-columns:repeat(2,1fr);gap:24px;margin-top:44px}
+  .card .vg{padding:28px 28px 8px}
+  .card .vg svg{width:62%}
+  .card .bd{padding:26px 30px 28px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  .card .bd>.head{grid-column:1/-1}
+  .card p{margin-top:12px}
+  .card ul{margin-top:12px}
+  .card .price{grid-column:1/-1;margin-top:8px}
+  .closing{padding-bottom:96px}
+  .cl{padding:80px 64px 64px;border-radius:20px}
+  .cl .in{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+  .cl h2{grid-column:1/9}
+  .cl .side{grid-column:9/13}
+  .cl .btn{width:auto}
+  .ft small{width:auto}
+}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap hd-in">
+    <a class="home" href="#"><span class="logo"><span class="brandword">Tumbuh</span></span></a>
+    <nav><a href="#produk">Produk</a><a href="#">Harga</a><a href="#">Masuk</a></nav>
+    <a class="btn btn-s" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.menu').classList.toggle('open')"><i></i></button>
+  </div>
+  <div class="menu"><a href="#produk">Produk</a><a href="#">Harga</a><a href="#">Masuk</a></div>
+</header>
+
+<main>
+<section class="wrap fv">
+  <div class="tx fx">
+    <p class="eyebrow">Untuk toko online di Indonesia</p>
+    <h1>Tumbuhkan <span class="hl">tokomu.</span></h1>
+  </div>
+  <div class="dio fx" id="dio" aria-hidden="true" style="--d:.15s">
+    <svg class="iso" id="scene"></svg>
+  </div>
+  <div class="tx tx2 fx" style="--d:.08s">
+    <p class="sub">Chat, pesanan, pembayaran, pengiriman, stok sampai pembukuan, semuanya dalam satu tempat untuk satu tim.</p>
+    <div class="ctas">
+      <a class="btn" href="https://tumbuhkan.com/chat"><span>Coba <span class="brandword">Tumbuh</span><span class="prodword">Chat</span> gratis 7 hari</span></a>
+      <a class="ghost" href="#produk">Lihat semua produk</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap produk" id="produk">
+  <h2 class="fx">Satu tempat untuk semua urusan toko.</h2>
+  <div class="cards">
+    <article class="card fx" id="chat" style="--d:0.00s">
+      <div class="vg"><span class="no">01</span><svg class="iso" data-room="A"></svg></div>
+      <div class="bd">
+        <div class="head"><span class="tag">Inbox chat</span><h3 class="pl"><span class="brandword">Tumbuh</span><i class="prodword">Chat</i></h3></div>
+        <p>Chat WhatsApp, Instagram, TikTok Shop, Shopee dan Tokopedia masuk ke satu inbox. AI menyiapkan balasan dari katalogmu.</p>
+        <ul><li>Satu inbox untuk lima channel</li><li>Balasan AI dari katalog</li><li>Broadcast WhatsApp</li></ul>
+        <div class="price"><b>Rp 139.000 / bulan</b><a href="https://tumbuhkan.com/chat">tumbuhkan.com/chat</a></div>
+      </div>
+    </article>
+    <article class="card fx" id="order" style="--d:0.08s">
+      <div class="vg"><span class="no">02</span><svg class="iso still" data-room="B"></svg></div>
+      <div class="bd">
+        <div class="head"><span class="tag">Pesanan sampai paket</span><h3 class="pl"><span class="brandword">Tumbuh</span><i class="prodword">Order</i></h3></div>
+        <p>Dari chat jadi pesanan, link pembayaran, cek mutasi otomatis, kirim paket dan COD, sampai retur dan stok.</p>
+        <ul><li>Link pembayaran &amp; cek mutasi</li><li>Kirim paket &amp; COD</li><li>Retur dan stok semua channel</li></ul>
+      </div>
+    </article>
+    <article class="card fx" id="untung" style="--d:0.00s">
+      <div class="vg"><span class="no">03</span><svg class="iso" data-room="D"></svg></div>
+      <div class="bd">
+        <div class="head"><span class="tag">Pembukuan &amp; pajak</span><h3 class="pl"><span class="brandword">Tumbuh</span><i class="prodword">Untung</i></h3></div>
+        <p>Pembukuan langsung dari transaksi harian, sampai laporan untung dan pajak bulanan.</p>
+        <ul><li>Jurnal otomatis dari penjualan</li><li>Biaya &amp; nota</li><li>Pajak bulanan</li></ul>
+      </div>
+    </article>
+    <article class="card fx" id="tim" style="--d:0.08s">
+      <div class="vg"><span class="no">04</span><svg class="iso" data-room="C"></svg></div>
+      <div class="bd">
+        <div class="head"><span class="tag">Absensi &amp; gaji</span><h3 class="pl"><span class="brandword">Tumbuh</span><i class="prodword">Tim</i></h3></div>
+        <p>Absensi, shift dan gaji tim, juga untuk HP yang dipakai bersama.</p>
+        <ul><li>Absen dari HP bersama</li><li>Shift &amp; lembur</li><li>Slip gaji</li></ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap closing">
+  <div class="cl fx">
+    <svg class="grid" aria-hidden="true"><defs><pattern id="isog" width="34.64" height="20" patternUnits="userSpaceOnUse"><path d="M0 0 L34.64 20 M34.64 0 L0 20" style="stroke:color-mix(in srgb,var(--brand-ink) 22%,transparent)" stroke-width="1" fill="none"/></pattern><linearGradient id="gf" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--brand)"/><stop offset=".45" style="stop-color:var(--brand);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--brand);stop-opacity:0"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#isog)"/><rect width="100%" height="100%" fill="url(#gf)"/></svg>
+    <div class="in">
+      <h2>Mulai dari chat. Tumbuh dari sana.</h2>
+      <div class="side">
+        <p><span class="brandword">Tumbuh</span><span class="prodword">Chat</span> bisa dicoba gratis 7 hari.</p>
+        <a class="btn pop" href="https://tumbuhkan.com/chat">Coba gratis 7 hari</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="dock" id="dock"><a class="btn" href="https://tumbuhkan.com/chat"><span>Coba <span class="brandword">Tumbuh</span><span class="prodword">Chat</span> gratis 7 hari</span></a></div>
+
+<footer>
+  <div class="wrap ft">
+    <div><span class="logo"><span class="brandword">Tumbuh</span></span><span class="by">by Samurai Style</span></div>
+    <nav><a href="#produk">Produk</a><a href="#">Harga</a><a href="#">Masuk</a></nav>
+    <small>© 2026 Samurai Style</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ── 等角投影（30°）── */
+  var C=Math.cos(Math.PI/6), U=20;
+  function P(x,y,z){return [(x-y)*C*U, ((x+y)*.5-z)*U]}
+  function r2(n){return Math.round(n*100)/100}
+  function pts(a){return a.map(function(p){var q=P(p[0],p[1],p[2]);return r2(q[0])+','+r2(q[1])}).join(' ')}
+  function poly(a,cls){return '<polygon class="'+cls+'" points="'+pts(a)+'"/>'}
+  function line(a,b,cls){var p=P(a[0],a[1],a[2]),q=P(b[0],b[1],b[2]);return '<line class="'+(cls||'ln')+'" x1="'+r2(p[0])+'" y1="'+r2(p[1])+'" x2="'+r2(q[0])+'" y2="'+r2(q[1])+'"/>'}
+  // 面の上の四角
+  function topQ(x0,y0,x1,y1,z,c){return poly([[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]],c)}
+  function xQ(x,y0,z0,y1,z1,c){return poly([[x,y0,z0],[x,y1,z0],[x,y1,z1],[x,y0,z1]],c)}
+  function yQ(y,x0,z0,x1,z1,c){return poly([[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]],c)}
+  function xCircle(x,yc,zc,r,c){var a=[];for(var i=0;i<36;i++){var t=i/36*Math.PI*2;a.push([x,yc+r*Math.cos(t),zc+r*Math.sin(t)])}return poly(a,c)}
+
+  function B(x,y,z,w,d,h,o){return {x0:x,y0:y,z0:z,x1:x+w,y1:y+d,z1:z+h,o:o||{}}}
+  function face(b){
+    var o=b.o, t=o.t||'a', x0=b.x0,y0=b.y0,z0=b.z0,x1=b.x1,y1=b.y1,z1=b.z1;
+    if(o.custom)return o.custom(b);
+    var s=poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],t+'2')
+         +poly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],t+'3')
+         +poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],t+'1');
+    if(o.deco)s+=o.deco(b);
+    return s;
+  }
+  function shift(list,dx,dy){return list.map(function(b){return {x0:b.x0+dx,y0:b.y0+dy,z0:b.z0,x1:b.x1+dx,y1:b.y1+dy,z1:b.z1,o:b.o}})}
+  // 奥から手前へ並べる（軸で離れている物どうしの前後で並べ替え）
+  function order(list){
+    var n=list.length,adj=[],deg=[],i,j,E=1e-6;
+    for(i=0;i<n;i++){adj.push([]);deg.push(0)}
+    function bh(a,b){return a.x1<=b.x0+E||a.y1<=b.y0+E||a.z1<=b.z0+E}
+    for(i=0;i<n;i++)for(j=i+1;j<n;j++){var A=list[i],Bb=list[j],ab=bh(A,Bb),ba=bh(Bb,A);
+      if(ab&&!ba){adj[i].push(j);deg[j]++}else if(ba&&!ab){adj[j].push(i);deg[i]++}}
+    var key=function(k){var b=list[k];return b.x0+b.y0+b.z0+b.x1+b.y1+b.z1};
+    var ready=[],out=[];for(i=0;i<n;i++)if(!deg[i])ready.push(i);
+    while(ready.length){ready.sort(function(a,b){return key(a)-key(b)});var k=ready.shift();out.push(list[k]);adj[k].forEach(function(m){if(!--deg[m])ready.push(m)})}
+    if(out.length<n)list.forEach(function(b){if(out.indexOf(b)<0)out.push(b)});
+    return out;
+  }
+
+  /* ── 飾り ── */
+  var tape=function(b){var yc=(b.y0+b.y1)/2;return line([b.x0,yc,b.z1],[b.x1,yc,b.z1])+line([b.x1,yc,b.z1],[b.x1,yc,b.z1-(b.z1-b.z0)*.45])};
+  var screen=function(b){var x=b.x1,y0=b.y0+.18,y1=b.y1-.18,z0=b.z0+.22,z1=b.z1-.16,s=xQ(x,y0,z0,y1,z1,'wh');
+    s+=xQ(x,y0+.25,z1-.55,y0+1.6,z1-.3,'gr');
+    s+=xQ(x,y1-1.9,z1-1.05,y1-.25,z1-.8,'dk');
+    s+=xQ(x,y0+.25,z1-1.55,y0+1.3,z1-1.3,'gr');
+    s+=xQ(x,y1-1.4,z0+.2,y1-.25,z0+.45,'dk');return s};
+  var keys=function(b){var s='';for(var i=0;i<2;i++)for(var j=0;j<7;j++){var x=b.x0+.12+i*.27,y=b.y0+.15+j*.34;s+=topQ(x,y,x+.2,y+.26,b.z1,'gr')}return s};
+  var phone=function(b){return topQ(b.x0+.08,b.y0+.1,b.x1-.08,b.y1-.1,b.z1,'dk')};
+  var vents=function(b){var x=b.x1,s='';for(var k=0;k<3;k++){var z=b.z1-.6-k*.22;s+=line([x,b.y0+.45,z],[x,b.y1-.75,z])}
+    s+=line([x,b.y1-.35,b.z0+2.7],[x,b.y1-.35,b.z0+3.4]);s+=xQ(x,b.y0+.45,b.z1-1.65,b.y0+1.0,b.z1-1.35,'wh');return s};
+  var clock=function(b){var x=b.x1,yc=(b.y0+b.y1)/2,zc=b.z1-.85,s=xCircle(x,yc,zc,.55,'wh');
+    s+=line([x,yc,zc],[x,yc+.3,zc-.15]);s+=line([x,yc,zc],[x,yc,zc+.4]);
+    s+=xQ(x,b.y0+.35,b.z0+.3,b.y1-.35,b.z0+.5,'dk');return s};
+  var cards=function(b){var x=b.x1,s='';for(var k=0;k<4;k++){var y=b.y0+.2+k*.3;s+=xQ(x,y,b.z1-.75,y+.18,b.z1+.12,'wh')}return s};
+  var drawers=function(b){var y=b.y1,h=(b.z1-b.z0)/3,s='';for(var k=1;k<3;k++)s+=line([b.x0,y,b.z0+h*k],[b.x1,y,b.z0+h*k]);
+    for(k=0;k<3;k++){var z=b.z0+h*k+h*.62;s+=line([b.x0+.55,y,z],[b.x1-.55,y,z])}return s};
+  var rollers=function(b){var s='';for(var x=b.x0+.25;x<b.x1-.1;x+=.42)s+=line([x,b.y0+.12,b.z1],[x,b.y1-.12,b.z1],'lg');return s};
+  var pages=function(b){var s='';for(var k=0;k<5;k++){var y=b.y0+.35+k*.32;s+=line([b.x0+.2,y,b.z1],[b.x1-.2,y,b.z1],'lg')}return s};
+
+  /* ── 部屋：Chat の机 ── */
+  var roomA=[
+    B(.6,2,0,3.2,.25,2.5), B(.6,7.75,0,3.2,.25,2.5), B(.6,2,2.5,3.2,6,.3),
+    B(.9,4.3,2.8,1,1.4,.12), B(1,3,2.92,.25,4,2.3,{deco:screen}),
+    B(2.3,3.6,2.8,.7,2.6,.08,{deco:keys}), B(2.6,6.4,2.8,.55,1,.07,{deco:phone}),
+    B(4.8,4.4,0,1.2,1.2,.3), B(5.25,4.85,.3,.3,.3,1.2), B(4.6,4.2,1.5,1.6,1.6,.3,{t:'k'}), B(6,4.2,1.8,.25,1.6,1.8,{t:'k'})
+  ];
+  /* Order の梱包場（ローカル座標） */
+  var roomB=[
+    B(1,.2,0,.25,2.2,6.5), B(9.25,.2,0,.25,2.2,6.5),
+    B(1.25,.2,.3,8,2.2,.2), B(1.25,.2,2.4,8,2.2,.2), B(1.25,.2,4.5,8,2.2,.2),
+    B(1.6,.5,.5,1.8,1.6,1.3,{deco:tape}), B(3.8,.6,.5,1.4,1.4,1), B(5.6,.5,.5,2,1.6,1.4,{deco:tape}), B(7.9,.7,.5,1.1,1.2,.9),
+    B(1.5,.6,2.6,1.4,1.3,1.1), B(3.3,.5,2.6,2.2,1.6,1.5,{deco:tape}), B(6.2,.6,2.6,1.6,1.4,1.2),
+    B(2,.6,4.7,1.6,1.4,1), B(4.6,.5,4.7,1.2,1.5,1.3,{deco:tape}), B(7.2,.6,4.7,1.8,1.4,1.1),
+    B(1.6,5.1,0,.3,.3,2.4), B(5.1,5.1,0,.3,.3,2.4), B(1.6,7.2,0,.3,.3,2.4), B(5.1,7.2,0,.3,.3,2.4),
+    B(1.5,5,2.4,4,2.6,.3),
+    B(2.1,5.5,2.7,1.8,1.5,1,{deco:tape}), B(4.3,6.5,2.7,.7,.5,.4),
+    B(5.7,5.4,0,.25,.25,1.9), B(9.3,5.4,0,.25,.25,1.9), B(5.7,6.85,0,.25,.25,1.9), B(9.3,6.85,0,.25,.25,1.9),
+    B(5.5,5.3,1.9,4.2,1.8,.5,{deco:rollers})
+  ];
+  /* Tim のロッカーと打刻機 */
+  var roomC=[
+    B(0,.6,0,2.2,2,6.2,{deco:vents}), B(0,2.6,0,2.2,2,6.2,{deco:vents}), B(0,4.6,0,2.2,2,6.2,{deco:vents}),
+    B(0,7.4,3.2,.55,1.6,2,{deco:clock}), B(0,7.5,1.2,.3,1.4,1.3,{deco:cards}),
+    B(4.35,3.2,0,.9,.3,1.1), B(4.35,6.7,0,.9,.3,1.1), B(4.2,3,1.1,1.2,4.2,.25,{t:'k'})
+  ];
+  /* Untung の机 */
+  var roomD=[
+    B(2,2.5,0,.3,2.8,2.5), B(6.7,2.5,0,.3,2.8,2.5), B(2,2.5,2.5,5,2.8,.3),
+    B(3,3,2.8,1.5,2,.12,{t:'p',deco:pages}), B(4.55,3,2.8,1.5,2,.12,{t:'p',deco:pages}), B(5.6,4,2.8,.8,1,.15,{deco:keys}),
+    B(4,6.05,0,1.2,1.2,.3), B(4.45,6.5,.3,.3,.3,1.2), B(3.8,5.9,1.5,1.6,1.5,.3,{t:'k'}), B(3.8,7.25,1.8,1.6,.25,1.8,{t:'k'}),
+    B(8.2,.8,0,1.5,2.4,4.2,{deco:drawers})
+  ];
+  // 動く荷物（Order の台の上）
+  var DX=2.7;
+  function parcels(dx,dy){return {custom:function(){
+    var one=function(cls){var x=5.65+dx,y=5.6+dy,z=2.4,w=1.2,d=1.2,h=.85;
+      return '<g class="ship '+cls+'" style="--dx:'+r2(DX*C*U)+'px;--dy:'+r2(DX*.5*U)+'px">'
+        +poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],'k2')
+        +poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],'k3')
+        +poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],'k1')
+        +'<line class="ln" style="stroke:var(--on-pop);opacity:.55" x1="'+r2(P(x,y+d/2,z+h)[0])+'" y1="'+r2(P(x,y+d/2,z+h)[1])+'" x2="'+r2(P(x+w,y+d/2,z+h)[0])+'" y2="'+r2(P(x+w,y+d/2,z+h)[1])+'"/></g>'};
+    return one('a')+one('b');
+  }}}
+
+  function shell(n,h){ // 床と奥の壁2枚
+    return [B(-.5,-.5,-.9,n+1,n+1,.9,{t:'s'}), B(-.5,-.5,0,n+1,.5,h,{t:'w'}), B(-.5,0,0,.5,n+.5,h,{t:'w'})];
+  }
+  function draw(svg,list,pad){
+    var sorted=order(list),html='',minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+    sorted.forEach(function(b){html+=face(b);
+      [[b.x0,b.y0,b.z0],[b.x1,b.y1,b.z0],[b.x1,b.y0,b.z0],[b.x0,b.y1,b.z0],[b.x0,b.y0,b.z1],[b.x1,b.y0,b.z1],[b.x0,b.y1,b.z1]].forEach(function(p){var q=P(p[0],p[1],p[2]);minX=Math.min(minX,q[0]);maxX=Math.max(maxX,q[0]);minY=Math.min(minY,q[1]);maxY=Math.max(maxY,q[1])})});
+    pad=pad||4;
+    var vb=[minX-pad,minY-pad,maxX-minX+pad*2,maxY-minY+pad*2];
+    svg.setAttribute('viewBox',vb.map(r2).join(' '));
+    svg.innerHTML=html;
+    return vb;
+  }
+
+  /* ── 店全体 ── */
+  var M={t:'m'};
+  var parts=[B(9.85,0,0,.3,3.6,1.2,M),B(9.85,7,0,.3,2.85,1.2,M),B(9.85,9.85,0,.3,.3,1.2,M),
+    B(0,9.85,0,3.8,.3,1.2,M),B(7,9.85,0,2.85,.3,1.2,M),B(10.15,9.85,0,3,.3,1.2,M),B(16.6,9.85,0,3.4,.3,1.2,M),
+    B(9.85,10.15,0,.3,3.2,1.2,M),B(9.85,16.4,0,.3,3.6,1.2,M)];
+  var world=shell(20,7.5).concat(parts,roomA,shift(roomB,10,0),shift(roomC,0,10),shift(roomD,10,10),
+    [B(15.65,5.6,2.4,4,1.2,.85,parcels(10,0))]);
+  var scene=document.getElementById('scene'), vb=draw(scene,world,6);
+
+  // 名札（HTML。文字の大きさを画面に合わせて保つ）
+  var dio=document.getElementById('dio');
+  [['01','Chat',1.1,5,5.25],['02','Order',15.3,1.4,6.75],['03','Untung',14.5,15.3,1.5,1],['04','Tim',1.1,13.6,6.2]].forEach(function(t){
+    var q=P(t[2],t[3],t[4]),el=document.createElement('span');el.className='tagi'+(t[5]?' down':'');
+    el.innerHTML='<b>'+t[0]+'</b>'+t[1];
+    el.style.left=((q[0]-vb[0])/vb[2]*100)+'%';el.style.top=((q[1]-vb[1])/vb[3]*100)+'%';dio.appendChild(el)});
+
+  /* ── 製品カードの部屋 ── */
+  var rooms={A:roomA,B:roomB.concat([B(5.65,5.6,2.4,4,1.2,.85,parcels(0,0))]),C:roomC,D:roomD};
+  document.querySelectorAll('svg[data-room]').forEach(function(s){draw(s,shell(10,6.6).concat(rooms[s.getAttribute('data-room')]),4)});
+})();
+</script>
+<script>
+(function(){
+  var d=document.documentElement;
+  /* 開いたらいちばん上から */
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  if(!location.hash)window.scrollTo(0,0);
+  /* 名前：既定は Tumbuh。?n=tumbuhkan の時だけ Tumbuhkan ＋ 空白つきの製品名 */
+  if(new URLSearchParams(location.search).get('n')==='tumbuhkan'){
+    document.querySelectorAll('.brandword').forEach(function(e){e.textContent='Tumbuhkan'});
+    document.querySelectorAll('.prodword').forEach(function(e){e.textContent=' '+e.textContent.trim()});
+    document.title=document.title.replace(/^Tumbuh /,'Tumbuhkan ');
+  }
+  /* ヘッダー：少し送ったら下に線 */
+  var hd=document.querySelector('.hd');
+  var onS=function(){hd.classList.toggle('scrolled',window.scrollY>8)};onS();
+  window.addEventListener('scroll',onS,{passive:true});
+  /* スマホの下のボタン：1画面目のボタンが画面の上へ抜けたら出し、締めの帯が見えたら隠す */
+  var dock=document.getElementById('dock'),fvb=document.querySelector('.fv .ctas'),cl=document.querySelector('.closing');
+  var onD=function(){var a=fvb.getBoundingClientRect(),c=cl.getBoundingClientRect();dock.classList.toggle('on',a.bottom<0&&c.top>innerHeight*.85)};onD();
+  window.addEventListener('scroll',onD,{passive:true});window.addEventListener('resize',onD);
+  /* 出る動き：1画面目は読み込んだら順に、ほかはスクロールで */
+  d.classList.remove('nojs');d.classList.add('js');
+  var els=[].slice.call(document.querySelectorAll('.fx'));
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  requestAnimationFrame(function(){els.forEach(function(e){if(e.closest('.fv'))e.classList.add('in');else io.observe(e)})});
+})();
+</script>
+</body>
+</html>
