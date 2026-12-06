@@ -19,7 +19,7 @@ a{color:inherit;text-decoration:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 /* 読み込み */
 .ld{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--bg);transition:opacity .7s ease}
-.ld p{font:400 12px/1 var(--mono);letter-spacing:.12em;color:rgba(190,204,228,.78);white-space:pre}
+.ld .ldsky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ld p{position:relative;font:400 12px/1 var(--mono);letter-spacing:.12em;color:rgba(190,204,228,.78);white-space:pre}
 .ld.out{opacity:0;pointer-events:none}
 /* ヘッダー（本線と同じ項目） */
 .hd{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);mix-blend-mode:normal}
@@ -403,7 +403,25 @@ html[lang=en] .lbl .jp2{visibility:hidden}
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="gate" id="gate"><div class="gin"><div class="gb"><button class="main" type="button" data-s="1">ENTER WITH SOUND（音あり）</button><button type="button" data-s="0">ENTER WITHOUT SOUND（音なし）</button></div></div></div>
 <a class="skip3" id="skip3" href="#paper"><span>STORYをスキップ</span><i aria-hidden="true"></i></a>
-<div class="ld" id="ld"><p id="ldt">[······················] 000</p></div>
+<div class="ld" id="ld"><canvas class="ldsky" id="ldsky" aria-hidden="true"></canvas><p id="ldt">[······················] 000</p></div>
+<script>
+(function(){
+var ld=document.getElementById('ld'),cv=document.getElementById('ldsky');if(!ld||!cv)return;
+var V='b';
+var g=cv.getContext('2d'),W,H,DPR=Math.min(devicePixelRatio||1,2),S=[],M=[],t0=performance.now(),last=t0,nx=2,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function R(a,b){return a+Math.random()*(b-a)}
+function size(){W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);g.setTransform(DPR,0,0,DPR,0,0);S=[];var n=Math.round(W*H/1500);for(var i=0;i<n;i++){var z=Math.random();S.push({x:Math.random()*W,y:Math.random()*H,z:z,r:.4+z*z*1.6,a:.35+z*.6,tw:R(0,6.28),ts:R(.4,1.4),an:R(0,6.28),d:Math.random()})}}
+function dot(x,y,r,a){g.globalAlpha=a;g.beginPath();g.arc(x,y,r,0,6.283);g.fill()}
+function fr(now){var dt=RM?0:Math.min(.05,(now-last)/1000),T=(now-t0)/1000;last=now;g.clearRect(0,0,W,H);g.fillStyle='#e9f1ff';
+ if(V==='b'){var cx=W/2,cy=H/2,L=Math.hypot(W,H)*.55;S.forEach(function(s){s.d+=dt*(.018+s.z*.03);if(s.d>1){s.d=.02;s.an=R(0,6.28);s.z=Math.random()}var k=s.d*s.d,ln=k*18*s.z+.5;g.globalAlpha=Math.min(1,s.d*2.2)*(.35+s.z*.6);g.strokeStyle='#e9f1ff';g.lineWidth=.4+k*1.6*s.z;g.beginPath();g.moveTo(cx+Math.cos(s.an)*(k*L-ln),cy+Math.sin(s.an)*(k*L-ln));g.lineTo(cx+Math.cos(s.an)*k*L,cy+Math.sin(s.an)*k*L);g.stroke()})}
+
+ g.globalAlpha=1;
+ if(!document.body.contains(ld)||(ld.classList.contains('out')&&performance.now()-outAt>900))return;
+ requestAnimationFrame(fr)}
+var outAt=1e12;new MutationObserver(function(){if(ld.classList.contains('out')&&outAt>1e11)outAt=performance.now()}).observe(ld,{attributes:true,attributeFilter:['class']});
+addEventListener('resize',size);size();requestAnimationFrame(fr);
+})();
+</script>
 
 <div class="hud" id="hud" aria-hidden="true">
   <div class="grid"></div>
