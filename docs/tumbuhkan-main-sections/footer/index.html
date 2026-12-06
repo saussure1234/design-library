@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tumbuhkan メイン 節の候補：会社紹介とフッター</title>
+<script>if(/[?&]shot=1(&|$)/.test(location.search))document.documentElement.classList.add('shot')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== 比べるための枠（ここは全節で同じ。触らない） ===== */
+:root{--sh-bg:#111;--sh-ink:#eee;--sh-mute:#9a9aa3;--sh-line:#2a2a30;--sh-sig:#ffb547}
+*,::before,::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--sh-bg);color:var(--sh-ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.sh-top{padding:28px clamp(16px,3.4vw,52px) 22px}
+.sh-top a.back{font-size:13px;color:var(--sh-mute);text-decoration:none}
+.sh-top h1{margin:10px 0 6px;font:700 22px/1.4 "Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-top p{margin:0;font-size:14px;line-height:1.8;color:#c9c9cf;font-family:"Hiragino Sans",sans-serif}
+.sh-top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sh-top nav a{font-size:13px;padding:7px 14px;border:1px solid #3a3a40;border-radius:99px;color:#ddd;text-decoration:none}
+.sh-now{padding:0 clamp(16px,3.4vw,52px) 28px}
+.sh-now details{border:1px solid var(--sh-line);border-radius:10px;padding:12px 16px}
+.sh-now summary{cursor:pointer;font-size:13px;color:var(--sh-mute)}
+.sh-now img{display:block;width:100%;max-width:1100px;margin-top:12px;border-radius:6px}
+.sh-lab{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:10px clamp(16px,3.4vw,52px);background:#000;border-top:1px solid var(--sh-line);font-size:13px;line-height:1.6;font-family:"Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-lab b{font:700 17px "Inter Tight";color:var(--sh-sig)}
+.sh-lab .nm{font-weight:700;color:#fff}
+.sh-lab .ref{color:var(--sh-mute)}
+.sh-lab .ref a{color:#cfcfd6}
+.sh-lab .how{color:#bdbdc4;flex-basis:100%}
+.sh-end{padding:40px clamp(16px,3.4vw,52px);color:var(--sh-mute);font-size:13px}
+
+/* ===== Tumbuhkan の見た目（kit.css と同じ値。候補の中で使う） ===== */
+.cand{--p:#2563eb;--p-ink:#1a4ab4;--c-chat:#5b4fd6;--c-order:#0891b2;--c-untung:#16a34a;--c-tim:#e11d48;--p-soft:color-mix(in srgb,var(--p) 11%,#fff);--p-wash:color-mix(in srgb,var(--p) 6%,#fff);--p-line:color-mix(in srgb,var(--p) 15%,#fff);--p-dark:color-mix(in srgb,var(--p) 22%,#0e0c1c);
+  --act:#ffb547;--act-ink:#1f1a0e;--ink:#16161d;--ink-2:#4a4a55;--ink-3:#686873;--line:#e7e7ec;--bg:#fff;--bg-2:#fafafb;
+  --f:"Plus Jakarta Sans",system-ui,sans-serif;--f-logo:"Inter Tight","Plus Jakarta Sans",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.65;position:relative;overflow:clip}
+.cand *{margin:0;padding:0}
+/* 候補ごとの CSS は .cA / .cB / .cC の下に書く（他の案に漏らさない） */
+@media (prefers-reduced-motion:reduce){.cand *,.cand *::before,.cand *::after{animation:none!important;transition:none!important}}
+
+/* ---- 3案で共通 ---- */
+html.shot .cand *,html.shot .cand *::before,html.shot .cand *::after{animation:none!important;transition:none!important}
+.cand .w{position:relative;width:min(1280px,100% - 40px);margin-inline:auto}
+.cand a{color:inherit;text-decoration:none}
+.cand h2{font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.cand .ci{display:block;flex:none;width:20px;height:20px}
+.cand .bw{font-family:var(--f-logo);font-weight:750;letter-spacing:-.025em;white-space:nowrap}
+.cand .bw b{font-weight:inherit;color:var(--pt,inherit)}
+.cand p .bw{font-weight:700;letter-spacing:-.015em}
+.cand .nb{white-space:nowrap}
+/* 製品の印（--pc＝印の色、--pt＝白地に置く文字の濃さ）。メインは青 */
+.cand [data-p=main]{--pc:var(--p);--pt:var(--p-ink)}
+.cand [data-p=chat]{--pc:var(--c-chat);--pt:#5b4fd6}
+.cand [data-p=order]{--pc:var(--c-order);--pt:#046e88}
+.cand [data-p=untung]{--pc:var(--c-untung);--pt:#0e7c37}
+.cand [data-p=tim]{--pc:var(--c-tim);--pt:#e11d48}
+.cand .lang{display:inline-flex;gap:2px;padding:3px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:700}
+.cand .lang a{padding:4px 10px;border-radius:7px;color:var(--ink-3)}
+.cand .lang a[aria-current]{background:var(--ink);color:#fff}
+
+/* ===== 案A：特大の社名で締める（文は2段、下にメイン＋4製品の一列） ===== */
+.cA{padding:112px 0 0;border-top:1px solid var(--line)}
+.cA .fa-about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
+.cA .fa-about h2{font-size:30px;letter-spacing:-.025em}
+.cA .fa-about h2 .bw{font-weight:800}
+.cA .fa-paras{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cA .fa-paras p{font-size:15.5px;line-height:1.78;color:var(--ink-2)}
+.cA .fa-paras p .bw{color:var(--ink)}
+.cA .fa-paras p .ld{display:block;margin-bottom:8px;font-size:17px;color:var(--ink)}
+.cA .fa-fam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:80px;border-top:1.5px solid var(--ink)}
+.cA .fa-fam a{display:grid;gap:4px;align-content:start;padding:22px 20px;border-right:1px solid var(--line);transition:background .2s}
+.cA .fa-fam a:first-child{padding-left:0}
+.cA .fa-fam a:last-child{border-right:0}
+.cA .fa-fam a:hover{background:#f6f6f8}
+.cA .fa-fam .bw{font-size:20px;color:var(--ink)}
+.cA .fa-fam .bw::before{content:'';display:inline-block;width:10px;height:10px;margin-right:10px;border-radius:3px;background:var(--pc);vertical-align:2px}
+.cA .fa-fam small{padding-left:20px;font-size:14px;color:var(--ink-3)}
+.cA .fa-fam a[aria-current] .bw{text-decoration:underline;text-decoration-color:var(--p-line);text-decoration-thickness:3px;text-underline-offset:6px}
+.cA .fa-legal{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:22px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink-3)}
+.cA .fa-legal a:hover{color:var(--ink)}
+.cA .fa-legal .sp{flex:1}
+.cA .fa-word{display:block;overflow:hidden;height:.74em;margin-top:8px;font:800 min(244px,calc((100vw - 40px) / 5.3))/1 var(--f-logo);letter-spacing:-.06em;color:var(--ink);white-space:nowrap;transition:color .3s}
+.cA .fa-word span{display:inline-block}
+.cA .fa-word:hover{color:var(--p)}
+.cA.pre .fa-word span{transform:translateY(105%)}
+.cA.pre.in .fa-word span{transform:none;transition:transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 45ms)}
+@media (max-width:1080px){
+  .cA .fa-fam{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cA .fa-fam a{padding:18px 16px 18px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .cA .fa-fam a:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .cA .fa-fam a:first-child{grid-column:1/-1}
+  .cA .fa-fam a:first-child ~ a:nth-child(even){padding-left:0;border-left:0}
+  .cA .fa-fam a:first-child ~ a:nth-child(odd){padding-left:16px;border-left:1px solid var(--line)}
+}
+@media (max-width:980px){.cA .fa-about{grid-template-columns:1fr;gap:24px}}
+@media (max-width:640px){
+  .cA{padding:72px 0 0}
+  .cA .fa-about h2{font-size:26px}
+  .cA .fa-paras{grid-template-columns:1fr;gap:20px}
+  .cA .fa-fam{margin-top:48px}
+  .cA .fa-fam .bw{font-size:17px}
+  .cA .fa-fam .bw::before{width:9px;height:9px;margin-right:8px}
+  .cA .fa-fam small{padding-left:17px;font-size:13px}
+  .cA .fa-legal{gap:10px 20px}
+  .cA .fa-legal .sp{flex-basis:100%;height:0}
+}
+
+/* ===== 案B：墨の2層（上＝名前と地図、下＝会社の説明）。境目は高さ違いの棒 ===== */
+.cB{--up:color-mix(in srgb,var(--p) 10%,#121218);--low:color-mix(in srgb,var(--p) 5%,#0b0b10);background:#fff;color:#fff}
+.cB .fb-steps{display:flex;align-items:flex-end;height:150px}
+.cB .fb-steps i{flex:1;height:var(--h);background:linear-gradient(#fff 0 0) 0 14px/100% 5px no-repeat,linear-gradient(#fff 0 0) 0 34px/100% 3px no-repeat,linear-gradient(#fff 0 0) 0 52px/100% 2px no-repeat,var(--up);transform-origin:bottom}
+.cB.pre .fb-steps i{transform:scaleY(0)}
+.cB.pre.in .fb-steps i{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 60ms)}
+.cB .fb-up{padding:72px 0 88px;background:var(--up)}
+.cB .fb-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+.cB .fb-logo{display:inline-flex;flex-direction:column;line-height:1}
+.cB .fb-logo .bw{font-size:44px;color:#fff}
+.cB .fb-logo small{margin-top:8px;font-size:14px;font-weight:600;color:#c4c4d0}
+.cB .fb-tag{margin-top:40px;font-size:40px;font-weight:800;line-height:1.04;letter-spacing:-.035em}
+.cB .fb-tag em{font-style:normal;color:#9db6f6}
+.cB .fb-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.cB .fb-cols h3{margin-bottom:18px;font:700 12.5px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;color:#a3a3b4}
+.cB .fb-cols a{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:16px;font-weight:600;color:#ececf3}
+.cB .fb-cols a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.cB .fb-cols a i{width:9px;height:9px;border-radius:3px;background:var(--pc)}
+.cB .fb-cols a .bw{font-weight:700;color:inherit}
+.cB .fb-cols a .bw b{color:inherit}
+.cB .fb-low{padding:56px 0 32px;background:var(--low)}
+.cB .fb-about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+.cB .fb-about h2{font-size:20px;color:#fff}
+.cB .fb-about h2 .bw{font-weight:800}
+.cB .fb-paras{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.cB .fb-paras p{font-size:15px;line-height:1.75;color:#c6c6d2}
+.cB .fb-paras p .bw,.cB .fb-paras p .bw b{color:#fff}
+.cB .fb-paras p .ld{display:block;margin-bottom:6px;font-size:16px;color:#fff}
+.cB .fb-legal{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:#b2b2c0}
+.cB .fb-legal a:hover{color:#fff}
+.cB .fb-legal .sp{flex:1}
+.cB .lang{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.cB .lang a{color:#b2b2c0}
+.cB .lang a[aria-current]{background:#fff;color:var(--ink)}
+@media (max-width:980px){.cB .fb-grid,.cB .fb-about{grid-template-columns:1fr;gap:40px}}
+@media (max-width:640px){
+  .cB .fb-steps{height:96px}
+  .cB .fb-steps i{height:calc(var(--h) * .62)}
+  .cB .fb-steps i:nth-child(n+7){display:none}
+  .cB .fb-up{padding:48px 0 56px}
+  .cB .fb-logo .bw{font-size:34px}
+  .cB .fb-tag{margin-top:28px;font-size:30px}
+  .cB .fb-cols{grid-template-columns:1fr 1fr;gap:28px 20px}
+  .cB .fb-cols > div:nth-child(2){grid-column:1/-1;order:-1}
+  .cB .fb-paras{grid-template-columns:1fr;gap:18px}
+  .cB .fb-legal .sp{flex-basis:100%;height:0}
+}
+
+/* ===== 案C：ページの紙が終わり、下の台に「メイン＋4製品の切り替え盤」 ===== */
+.cC{padding:0 0 28px;background:#efeff3}
+.cC .fc-sheet{height:88px;border-radius:0 0 40px 40px;background:#fff;box-shadow:0 18px 40px -24px rgba(20,24,60,.22)}
+.cC .fc-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:72px 0 28px}
+.cC .fc-top .logo{display:inline-flex;flex-direction:column;line-height:1.05}
+.cC .fc-top .logo .bw{font-size:clamp(26px,2.6vw,34px);color:var(--ink)}
+.cC .fc-top .logo small{margin-top:4px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.cC .fc-fam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.cC .fc-t{position:relative;display:flex;flex-direction:column;gap:6px;min-height:196px;padding:22px 22px 20px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.05);transition:transform .25s,box-shadow .25s}
+.cC .fc-t:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(20,20,40,.05),0 20px 40px -24px rgba(20,24,60,.32)}
+.cC .fc-ic{display:grid;place-items:center;width:44px;height:44px;margin-bottom:14px;border-radius:13px;background:#f3f3f6;color:var(--pc)}
+.cC .fc-ic svg{width:22px;height:22px}
+.cC .fc-t .bw{font-size:21px;color:var(--ink)}
+.cC .fc-t small{font-size:14.5px;color:var(--ink-3)}
+.cC .fc-t .ar{position:absolute;right:20px;bottom:20px;width:20px;height:20px;color:var(--ink-3);transition:transform .25s,color .25s}
+.cC .fc-t:hover .ar{transform:translateX(4px);color:var(--pt)}
+.cC .fc-main{background:var(--ink);box-shadow:none}
+.cC .fc-main .fc-ic{background:rgba(255,255,255,.1);color:#fff;font:800 22px/1 var(--f-logo)}
+.cC .fc-main .bw{color:#fff}
+.cC .fc-main small{color:#b9b9c4}
+.cC .fc-main .ar{color:#fff}
+.cC .fc-main:hover .ar{color:#fff}
+.cC .fc-main .cur{position:absolute;top:22px;right:20px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#cfd9fb}
+.cC .fc-main .cur::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--p);box-shadow:0 0 0 3px rgba(37,99,235,.3)}
+.cC .fc-about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;margin-top:12px;padding:44px 44px 40px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.05)}
+.cC .fc-about h3{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.cC .fc-about h3 .bw{font-weight:800}
+.cC .fc-links{display:grid;gap:8px;margin-top:22px;font-size:15px;font-weight:600;color:var(--p-ink)}
+.cC .fc-links a{width:max-content;border-bottom:1.5px solid var(--p-line)}
+.cC .fc-paras{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.cC .fc-paras p{font-size:15.5px;line-height:1.78;color:var(--ink-2)}
+.cC .fc-paras p .bw{color:var(--ink)}
+.cC .fc-paras p .ld{display:block;margin-bottom:8px;font-size:17px;color:var(--ink)}
+.cC .fc-legal{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:24px 4px 0;font-size:14px;color:var(--ink-3)}
+.cC .fc-legal .sp{flex:1}
+.cC .fc-legal a:hover{color:var(--ink)}
+@media (max-width:1080px){.cC .fc-fam{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.cC .fc-about{grid-template-columns:1fr;gap:24px}}
+@media (max-width:640px){
+  .cC .fc-sheet{height:56px;border-radius:0 0 28px 28px}
+  .cC .fc-top{padding:48px 0 20px}
+  .cC .fc-fam{grid-template-columns:1fr 1fr;gap:10px}
+  .cC .fc-main{grid-column:1/-1;min-height:0!important}
+  .cC .fc-t{min-height:168px;padding:18px 16px 16px}
+  .cC .fc-ic{width:38px;height:38px;margin-bottom:10px}
+  .cC .fc-t .bw{font-size:17px}
+  .cC .fc-t small{font-size:13.5px}
+  .cC .fc-t .ar{right:14px;bottom:16px}
+  .cC .fc-main .cur{top:18px;right:16px}
+  .cC .fc-about{padding:26px 20px}
+  .cC .fc-paras{grid-template-columns:1fr;gap:18px}
+  .cC .fc-legal .sp{flex-basis:100%;height:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient>
+<symbol id="ch-wa" viewBox="0 0 24 24"><path fill="#25D366" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.2 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2z"/><path fill="#fff" d="M9.2 7.3c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.2 5 4.4c2.5 1 3 .8 3.5.7s1.7-.7 1.9-1.4.2-1.2.2-1.4-.3-.2-.6-.4-1.7-.8-2-.9-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6 0a6.8 6.8 0 0 1-3.4-3c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5c-.1-.1-.5-1.4-.7-1.9z"/></symbol>
+<symbol id="ch-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g-ig)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="8" r="1" fill="#fff"/></symbol>
+<symbol id="ch-tt" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111"/><g fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#fff"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#fff"/></g></symbol>
+<symbol id="ch-sp" viewBox="0 0 24 24"><path d="M8.3 7.6a3.7 3.7 0 0 1 7.4 0" fill="none" stroke="#EE4D2D" stroke-width="1.9"/><path d="M4.2 7.4h15.6l-1 12.3a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" fill="#EE4D2D"/><text x="12" y="17.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="9.5" fill="#fff">S</text></symbol>
+<symbol id="ch-tp" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#03AC0E"/><path d="M9.6 9.6a2.4 2.4 0 0 1 4.8 0" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M6.6 9.4h10.8l-1 8.2a1.5 1.5 0 0 1-1.5 1.3H9.1a1.5 1.5 0 0 1-1.5-1.3z" fill="#fff"/><circle cx="10.3" cy="13.6" r="1.25" fill="#03AC0E"/><circle cx="13.7" cy="13.6" r="1.25" fill="#03AC0E"/></symbol>
+<symbol id="g-google" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.6 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></symbol>
+<symbol id="p-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></g></symbol>
+<symbol id="p-order" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></g></symbol>
+<symbol id="p-untung" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></g></symbol>
+<symbol id="p-tim" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
+<symbol id="ui-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="sh-top">
+  <a class="back" href="../">← 節の一覧</a>
+  <h1>会社紹介とフッター（footer）— 3案</h1>
+  <p>今の弱い所：About の文の塊と細い1行のフッターだけ。4製品へ行く道が無く、ここが「家族全体の出口」に見えない。</p>
+  <nav><a href="#A">案A 特大の社名で締める</a><a href="#B">案B 墨の2層</a><a href="#C">案C 紙の下にメイン＋4製品の切り替え盤</a></nav>
+</header>
+<div class="sh-now"><details><summary>今の節を見る</summary><img src="now.jpg" alt="今の節"></details></div>
+
+<!-- ================= 案A ================= -->
+<div class="sh-lab" id="A"><b>案A</b><span class="nm">特大の社名で締める型</span><span class="ref">お手本：<a href="https://qonto.com/" target="_blank" rel="noopener">Qonto</a>（qonto.com・大きな社名＋法的な説明文）／<a href="https://cal.com/pricing" target="_blank" rel="noopener">Cal.com</a>（cal.com/pricing・画面幅いっぱいの社名を下端で切る）</span><span class="how">効いている技法：About の2段落を「何の家族か（4製品）」「Google で何を受け取るか」の2列に分けて読ませ、太い墨の罫の下に「メイン＋4製品」を同じ幅で横一列（色は各製品の小さな四角だけ、メインは青）。最後に画面幅いっぱいの「Tumbuhkan」を下端で切って置く（押すとメインの先頭へ。文字が下から順に立ち上がる）。</span></div>
+<section class="cand cA" aria-label="案A">
+  <div class="w">
+    <div class="fa-about">
+      <h2>About <span class="bw">Tumbuhkan</span></h2>
+      <div class="fa-paras">
+        <p><span class="bw">Tumbuhkan</span>, by Samurai Style, is a family of subscription business applications for Indonesian merchants. It has four products: <span class="bw">Tumbuh<b>Chat</b></span> for customer conversations, <span class="bw">Tumbuh<b>Order</b></span> for orders through to shipping, <span class="bw">Tumbuh<b>Untung</b></span> for bookkeeping and tax, and <span class="bw">Tumbuh<b>Tim</b></span> for <span class="nb">attendance and payroll.</span></p>
+        <p><b class="ld">Sign in with Google.</b>Google Sign-In is used only to authenticate shop owners and their staff. We receive only the name, email address and profile photo, and use them solely to recognise who is signing in. We never request access to Gmail, Drive, Contacts, Calendar or any other Google service, and that data is not shared with anyone.</p>
+      </div>
+    </div>
+    <nav class="fa-fam" aria-label="Products">
+      <a href="#A" data-p="main" aria-current="page"><span class="bw">Tumbuhkan</span><small>All products</small></a>
+      <a href="../../tumbuhkan-lp1/en/chat/" data-p="chat"><span class="bw">Tumbuh<b>Chat</b></span><small>Chat inbox</small></a>
+      <a href="../../tumbuhkan-lp1/en/order/" data-p="order"><span class="bw">Tumbuh<b>Order</b></span><small>Orders to parcels</small></a>
+      <a href="../../tumbuhkan-lp1/en/untung/" data-p="untung"><span class="bw">Tumbuh<b>Untung</b></span><small>Bookkeeping &amp; tax</small></a>
+      <a href="../../tumbuhkan-lp1/en/tim/" data-p="tim"><span class="bw">Tumbuh<b>Tim</b></span><small>Attendance &amp; payroll</small></a>
+    </nav>
+    <div class="fa-legal">
+      <a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">Log in</a>
+      <span class="sp"></span>
+      <span>by Samurai Style</span><span>© 2026 Samurai Style Co.</span><nav class="lang" aria-label="Language"><a href="#" hreflang="id" lang="id">ID</a><a href="#" aria-current="true" hreflang="en" lang="en">EN</a></nav>
+    </div>
+    <a class="fa-word" href="#A" aria-label="Tumbuhkan — All products"><span style="--i:0">T</span><span style="--i:1">u</span><span style="--i:2">m</span><span style="--i:3">b</span><span style="--i:4">u</span><span style="--i:5">h</span><span style="--i:6">k</span><span style="--i:7">a</span><span style="--i:8">n</span></a>
+  </div>
+</section>
+
+<!-- ================= 案B ================= -->
+<div class="sh-lab" id="B"><b>案B</b><span class="nm">墨の2層（境目は高さ違いの棒）型</span><span class="ref">お手本：<a href="https://front.com/" target="_blank" rel="noopener">Front</a>（front.com・色の面のフッターを2層に分ける／front.com/pricing・白い横縞の棒を階段状に並べた境目）</span><span class="how">効いている技法：ページの終わりを、白い横縞の入った墨の棒を高さ違いに並べた境目で告げ、上の層に大きなロゴと FV と同じ一言「Grow your shop.」＋3列の地図（メインの節・4製品・会社）、一段暗い下の層に About を2列で置く。面は紫をやめて青みの墨、製品の色は地図の小さな四角だけ。棒は下から順に伸びる。</span></div>
+<section class="cand cB" aria-label="案B">
+  <div class="fb-steps" aria-hidden="true"><i style="--h:150px;--i:0"></i><i style="--h:128px;--i:1"></i><i style="--h:92px;--i:2"></i><i style="--h:70px;--i:3"></i><i style="--h:58px;--i:4"></i><i style="--h:70px;--i:5"></i><i style="--h:92px;--i:6"></i><i style="--h:118px;--i:7"></i><i style="--h:142px;--i:8"></i></div>
+  <div class="fb-up">
+    <div class="w fb-grid">
+      <div>
+        <a class="fb-logo" href="#B"><span class="bw">Tumbuhkan</span><small>by Samurai Style</small></a>
+        <p class="fb-tag">Grow<br><em>your shop.</em></p>
+      </div>
+      <nav class="fb-cols" aria-label="Footer">
+        <div><h3>Tumbuhkan</h3><a href="#">Products</a><a href="#">How it connects</a><a href="#">Plans</a><a href="#">FAQ</a></div>
+        <div><h3>Products</h3>
+          <a href="../../tumbuhkan-lp1/en/chat/" data-p="chat"><i aria-hidden="true"></i><span class="bw">Tumbuh<b>Chat</b></span></a>
+          <a href="../../tumbuhkan-lp1/en/order/" data-p="order"><i aria-hidden="true"></i><span class="bw">Tumbuh<b>Order</b></span></a>
+          <a href="../../tumbuhkan-lp1/en/untung/" data-p="untung"><i aria-hidden="true"></i><span class="bw">Tumbuh<b>Untung</b></span></a>
+          <a href="../../tumbuhkan-lp1/en/tim/" data-p="tim"><i aria-hidden="true"></i><span class="bw">Tumbuh<b>Tim</b></span></a></div>
+        <div><h3>Samurai Style</h3><a href="#">Log in</a><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></div>
+      </nav>
+    </div>
+  </div>
+  <div class="fb-low">
+    <div class="w">
+      <div class="fb-about">
+        <h2>About <span class="bw">Tumbuhkan</span></h2>
+        <div class="fb-paras">
+          <p><span class="bw">Tumbuhkan</span>, by Samurai Style, is a family of subscription business applications for Indonesian merchants. It has four products: <span class="bw">Tumbuh<b>Chat</b></span> for customer conversations, <span class="bw">Tumbuh<b>Order</b></span> for orders through to shipping, <span class="bw">Tumbuh<b>Untung</b></span> for bookkeeping and tax, and <span class="bw">Tumbuh<b>Tim</b></span> for <span class="nb">attendance and payroll.</span></p>
+          <p><b class="ld">Sign in with Google.</b>Google Sign-In is used only to authenticate shop owners and their staff. We receive only the name, email address and profile photo, and use them solely to recognise who is signing in. We never request access to Gmail, Drive, Contacts, Calendar or any other Google service, and that data is not shared with anyone.</p>
+        </div>
+      </div>
+      <div class="fb-legal"><span>© 2026 Samurai Style Co.</span><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><span class="sp"></span><nav class="lang" aria-label="Language"><a href="#" hreflang="id" lang="id">ID</a><a href="#" aria-current="true" hreflang="en" lang="en">EN</a></nav></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 案C ================= -->
+<div class="sh-lab" id="C"><b>案C</b><span class="nm">ページの紙が終わり、下の台に製品の切り替え盤の型</span><span class="ref">お手本：<a href="https://ramp.com/" target="_blank" rel="noopener">Ramp</a>（ramp.com・本文の白い面の下端だけを角丸にして台に載せる）／<a href="https://trengo.com/" target="_blank" rel="noopener">Trengo</a>（trengo.com・フッターを角丸の面にまとめる）</span><span class="how">効いている技法：本文の白い紙の下端を角丸で切り、灰色の台の上に「メイン＋4製品」を同じ大きさの札で並べる。いまいるメインは墨の札に青い点、4製品は白い札で、色はアイコンの線だけ。About は白い札の中で、見出しと規約のリンクを左、2段落を右に分けて読ませる。</span></div>
+<section class="cand cC" aria-label="案C">
+  <div class="fc-sheet" aria-hidden="true"></div>
+  <div class="w">
+    <div class="fc-top"><a class="logo" href="#C"><span class="bw">Tumbuhkan</span><small>by Samurai Style</small></a><nav class="lang" aria-label="Language"><a href="#" hreflang="id" lang="id">ID</a><a href="#" aria-current="true" hreflang="en" lang="en">EN</a></nav></div>
+    <nav class="fc-fam" aria-label="Products">
+      <a class="fc-t fc-main" href="#C" data-p="main" aria-current="page"><span class="fc-ic" aria-hidden="true">T</span><span class="cur" aria-hidden="true"></span><span class="bw">Tumbuhkan</span><small>All products</small><svg class="ar" aria-hidden="true"><use href="#ui-arrow"/></svg></a>
+      <a class="fc-t" href="../../tumbuhkan-lp1/en/chat/" data-p="chat"><span class="fc-ic" aria-hidden="true"><svg><use href="#p-chat"/></svg></span><span class="bw">Tumbuh<b>Chat</b></span><small>Chat inbox</small><svg class="ar" aria-hidden="true"><use href="#ui-arrow"/></svg></a>
+      <a class="fc-t" href="../../tumbuhkan-lp1/en/order/" data-p="order"><span class="fc-ic" aria-hidden="true"><svg><use href="#p-order"/></svg></span><span class="bw">Tumbuh<b>Order</b></span><small>Orders to parcels</small><svg class="ar" aria-hidden="true"><use href="#ui-arrow"/></svg></a>
+      <a class="fc-t" href="../../tumbuhkan-lp1/en/untung/" data-p="untung"><span class="fc-ic" aria-hidden="true"><svg><use href="#p-untung"/></svg></span><span class="bw">Tumbuh<b>Untung</b></span><small>Bookkeeping &amp; tax</small><svg class="ar" aria-hidden="true"><use href="#ui-arrow"/></svg></a>
+      <a class="fc-t" href="../../tumbuhkan-lp1/en/tim/" data-p="tim"><span class="fc-ic" aria-hidden="true"><svg><use href="#p-tim"/></svg></span><span class="bw">Tumbuh<b>Tim</b></span><small>Attendance &amp; payroll</small><svg class="ar" aria-hidden="true"><use href="#ui-arrow"/></svg></a>
+    </nav>
+    <div class="fc-about">
+      <div>
+        <h3>About <span class="bw">Tumbuhkan</span></h3>
+        <p class="fc-links"><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></p>
+      </div>
+      <div class="fc-paras">
+        <p><span class="bw">Tumbuhkan</span>, by Samurai Style, is a family of subscription business applications for Indonesian merchants. It has four products: <span class="bw">Tumbuh<b>Chat</b></span> for customer conversations, <span class="bw">Tumbuh<b>Order</b></span> for orders through to shipping, <span class="bw">Tumbuh<b>Untung</b></span> for bookkeeping and tax, and <span class="bw">Tumbuh<b>Tim</b></span> for <span class="nb">attendance and payroll.</span></p>
+        <p><b class="ld">Sign in with Google.</b>Google Sign-In is used only to authenticate shop owners and their staff. We receive only the name, email address and profile photo, and use them solely to recognise who is signing in. We never request access to Gmail, Drive, Contacts, Calendar or any other Google service, and that data is not shared with anyone.</p>
+      </div>
+    </div>
+    <div class="fc-legal"><span>© 2026 Samurai Style Co.</span><span class="sp"></span><a href="#">Log in</a></div>
+  </div>
+</section>
+
+<p class="sh-end">候補はメインページの英語原稿（copy/home.en.ts の about と copy/common.en.ts）で描いています。メインの色は青、4製品の色は各製品の印にだけ使います。About の2段落は Google の審査に要る文なので、文は削らず見せ方だけを変えています。製品のリンクは tumbuhkan-lp1 の英語版へ。?shot=1 と「動きを減らす」設定で動きが止まります。</p>
+<script>
+// 案A・案B：画面に入ったら動く（撮影時と「動きを減らす」設定では最初から止まった形）
+(function(){
+  var still=document.documentElement.classList.contains('shot')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still||!('IntersectionObserver' in window))return;
+  document.querySelectorAll('.cA,.cB').forEach(function(s){
+    s.classList.add('pre');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){s.classList.add('in');io.disconnect()}})},{threshold:.25});
+    io.observe(s.querySelector('.fa-word,.fb-steps'));
+  });
+})();
+</script>
+</body>
+</html>
