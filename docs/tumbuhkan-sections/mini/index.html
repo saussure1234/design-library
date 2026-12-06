@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tumbuhkan 節の候補：小さな機能（mini）</title>
+<script>if(/[?&]shot=1/.test(location.search))document.documentElement.classList.add('shot')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== 比べるための枠（ここは全節で同じ。触らない） ===== */
+:root{--sh-bg:#111;--sh-ink:#eee;--sh-mute:#9a9aa3;--sh-line:#2a2a30;--sh-sig:#ffb547}
+*,::before,::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--sh-bg);color:var(--sh-ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.sh-top{padding:28px clamp(16px,3.4vw,52px) 22px}
+.sh-top a.back{font-size:13px;color:var(--sh-mute);text-decoration:none}
+.sh-top h1{margin:10px 0 6px;font:700 22px/1.4 "Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-top p{margin:0;font-size:14px;line-height:1.8;color:#c9c9cf;font-family:"Hiragino Sans",sans-serif}
+.sh-top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sh-top nav a{font-size:13px;padding:7px 14px;border:1px solid #3a3a40;border-radius:99px;color:#ddd;text-decoration:none}
+.sh-now{padding:0 clamp(16px,3.4vw,52px) 28px}
+.sh-now details{border:1px solid var(--sh-line);border-radius:10px;padding:12px 16px}
+.sh-now summary{cursor:pointer;font-size:13px;color:var(--sh-mute)}
+.sh-now img{display:block;width:100%;max-width:1100px;margin-top:12px;border-radius:6px}
+.sh-lab{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:10px clamp(16px,3.4vw,52px);background:#000;border-top:1px solid var(--sh-line);font-size:13px;line-height:1.6;font-family:"Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-lab b{font:700 17px "Inter Tight";color:var(--sh-sig)}
+.sh-lab .nm{font-weight:700;color:#fff}
+.sh-lab .ref{color:var(--sh-mute)}
+.sh-lab .ref a{color:#cfcfd6}
+.sh-lab .how{color:#bdbdc4;flex-basis:100%}
+.sh-end{padding:40px clamp(16px,3.4vw,52px);color:var(--sh-mute);font-size:13px}
+
+/* ===== Tumbuhkan の見た目（kit.css と同じ値。候補の中で使う） ===== */
+.cand{--p:#5b4fd6;--p-ink:#443ba4;--p-soft:color-mix(in srgb,var(--p) 11%,#fff);--p-wash:color-mix(in srgb,var(--p) 6%,#fff);--p-line:color-mix(in srgb,var(--p) 15%,#fff);--p-dark:color-mix(in srgb,var(--p) 22%,#0e0c1c);
+  --act:#ffb547;--act-ink:#1f1a0e;--ink:#16161d;--ink-2:#4a4a55;--ink-3:#686873;--line:#e7e7ec;--bg:#fff;--bg-2:#fafafb;
+  --f:"Plus Jakarta Sans",system-ui,sans-serif;--f-logo:"Inter Tight","Plus Jakarta Sans",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.65;position:relative;overflow:clip}
+.cand *{margin:0;padding:0}
+/* 候補ごとの CSS は .cA / .cB / .cC の下に書く（他の案に漏らさない） */
+@media (prefers-reduced-motion:reduce){.cand *,.cand *::before,.cand *::after{animation:none!important;transition:none!important}}
+
+/* ===== 3案で共通に使う製品のかけら（kit.css の値を写した物） ===== */
+.cand{--p-tint:color-mix(in srgb,var(--p) 24%,#fff);--bad:#c2352b;--bad-bg:#fdecec;--ok:#0b7230;--ok-bg:#e6f6ec;--sh:0 1px 2px rgba(20,20,40,.04),0 12px 32px -12px rgba(30,24,90,.16)}
+.shot .cand *,.shot .cand *::before,.shot .cand *::after{animation:none!important;transition:none!important}
+.cand .ci{width:18px;height:18px;flex:none;display:block}
+.cand .av{position:relative;flex:none;display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.cand .av i{display:block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.03em;line-height:30px;text-align:center;color:#fff}
+.cand .av--a{background:linear-gradient(145deg,#f59a7f,#e2654a)}.cand .av--b{background:linear-gradient(145deg,#6cb8ee,#2f86cc)}
+.cand .av--c{background:linear-gradient(145deg,#c29bea,#9161cf)}.cand .av--d{background:linear-gradient(145deg,#f4c35e,#d9971f)}
+.cand .av--e{background:linear-gradient(145deg,#5fcb9f,#2a9a6c)}
+.cand .eyb{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--p-ink)}
+.cand .nb{white-space:nowrap}
+@media (max-width:600px){.cand .nb{white-space:normal}}
+.cand .badge{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font:800 11.5px/1 var(--f-logo);font-style:normal}
+
+/* ===== 小さな画面のかけら（kit.css の .mk-mini / .mk-tiles / .mk-bars / .mk-tpl を写した物。3案で共通） ===== */
+.cand .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cand .chip{display:inline-block;padding:1px 7px;border-radius:6px;background:#f1f1f4;font-size:10.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.cand .chip--ok{background:var(--ok-bg);color:var(--ok)}
+.cand .c-wa{background:#1faf5a}.cand .c-sp{background:#ee4d2d}.cand .c-ig{background:#e1306c}.cand .c-tt{background:#2f2f3a}.cand .c-tp{background:#e8b123}
+.cand .mk-mini{padding:16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.07),0 24px 48px -24px rgba(30,24,90,.35);font-size:12px;line-height:1.4}
+.cand .mk-mini__h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.cand .mk-mini__h b{font-size:13px}
+.cand .mk-mini__h span{padding:2px 8px;border-radius:6px;background:#f1f1f4;font-size:10.5px;font-weight:700;color:var(--ink-2)}
+.cand .mk-tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cand .mk-tile{padding:8px 10px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--line)}
+.cand .mk-tile span{display:block;font-size:10.5px;color:var(--ink-3)}
+.cand .mk-tile b{font:800 15px/1.3 var(--f-logo);letter-spacing:-.01em;white-space:nowrap}
+.cand .mk-chart{margin-top:8px;padding:9px 10px 8px;border-radius:9px;box-shadow:inset 0 0 0 1px var(--line)}
+.cand .mk-chart__t{font-size:10.5px;font-weight:700;color:var(--ink-2)}
+.cand .mk-bars{display:flex;align-items:flex-end;gap:4px;height:80px;margin-top:8px;border-bottom:1px solid var(--line)}
+.cand .mk-bar{flex:1;display:flex;flex-direction:column-reverse;gap:1px;border-radius:3px 3px 0 0;overflow:hidden;transform-origin:bottom;animation:mGrow 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*60ms)}
+.cand .mk-bar i{display:block;min-height:2px}
+@keyframes mGrow{from{transform:scaleY(0)}}
+.cand .mk-legend{display:flex;flex-wrap:wrap;gap:3px 9px;margin-top:7px;font-size:10px;color:var(--ink-3)}
+.cand .mk-legend span{display:inline-flex;align-items:center;gap:4px}
+.cand .mk-legend i{width:7px;height:7px;border-radius:2px}
+.cand .mk-tpl{padding:10px 2px;border-top:1px solid var(--line)}
+.cand .mk-tpl:first-of-type{border-top:0;padding-top:0}
+.cand .mk-tpl p:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.cand .mk-tpl p:first-child b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.cand .mk-tpl__tx{margin-top:5px;color:var(--ink-2);font-size:12.5px;line-height:1.5}
+.cand .seat{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;box-shadow:0 0 0 2.5px #fff}
+.cand .seat--r{background:linear-gradient(145deg,#c29bea,#9161cf)}
+.cand .seat--d{background:linear-gradient(145deg,#6cb8ee,#2f86cc)}
+.cand .seat--o{background:#fff;box-shadow:0 0 0 2.5px #fff,inset 0 0 0 1.5px #cfcfd8;color:var(--ink-3)}
+.cand .seat--o svg{width:16px;height:16px}
+
+/* =================================================================
+   案A 1文に部品を差し込む
+   ================================================================= */
+.mA{padding:120px 24px 128px}
+.mA .ma-in{max-width:1200px;margin:0 auto}
+.mA .ma-st{margin-top:26px;font-size:clamp(25px,3vw,42px);line-height:1.52;font-weight:700;letter-spacing:-.022em;color:#8b8b96}
+.mA .ma-st b{color:var(--ink);font-weight:800}
+.mA .in{display:inline-flex;align-items:center;gap:.6em;height:2.5em;margin:0 .2em;padding:0 .85em 0 .65em;vertical-align:.3em;border-radius:.8em;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.08),0 10px 22px -12px rgba(30,24,90,.35);font-size:.4em;line-height:1.2;letter-spacing:0;color:var(--ink);white-space:nowrap}
+.mA .in .ci{width:1.5em;height:1.5em}
+.mA .in--dash .bars{display:flex;align-items:flex-end;gap:3px;height:1.45em}
+.mA .in--dash .bars i{width:6px;border-radius:2px 2px 0 0;transform-origin:bottom;animation:mGrow 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*90ms)}
+.mA .in--dash span{display:grid;line-height:1.1}
+.mA .in--dash span small{font-size:.72em;font-weight:600;color:var(--ink-3)}
+.mA .in--dash span strong{font:800 1.05em var(--f-logo)}
+.mA .in--tpl .mono{font-size:.86em;font-weight:700}
+.mA .in--tpl .chip{font-size:.78em}
+.mA .in--stop{background:#fff;padding-right:.3em}
+.mA .in--stop .bub{padding:.2em .7em;border-radius:.9em .9em .9em .25em;box-shadow:inset 0 0 0 1px var(--line);font-weight:800}
+.mA .in--stop .arr{color:var(--ink-3)}
+.mA .in--stop .gone{padding:.18em .6em;border-radius:.5em;background:var(--ok-bg);color:var(--ok);font-weight:800;font-size:.86em}
+.mA .in--seats{gap:0;padding-left:.45em}
+.mA .in--seats .seat{width:2.1em;height:2.1em;font-size:.8em;margin-left:-.4em;animation:mPop .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*120ms)}
+.mA .in--seats .seat:first-child{margin-left:0}
+.mA .in--seats em{margin-left:.6em;font-style:normal;font:800 1em var(--f-logo)}
+@keyframes mPop{from{transform:scale(.3);opacity:0}}
+@media (max-width:759px){
+  .mA{padding:80px 20px 88px}
+  .mA .ma-st{line-height:1.5}
+  .mA .in{font-size:.5em;gap:.5em}
+  .mA .in--dash span small{font-size:.82em}
+}
+
+/* =================================================================
+   案B 罫で区切った細い帯
+   ================================================================= */
+.mB{padding:96px 24px 104px;background:var(--bg-2)}
+.mB .mb-in{max-width:1200px;margin:0 auto}
+.mB .mb-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.mB .mb-c{padding:30px 32px 32px}
+.mB .mb-c + .mb-c{border-left:1px solid var(--line)}
+.mB .mb-w{display:flex;align-items:flex-end;height:112px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px dashed var(--line)}
+.mB .mb-c p{font-size:17px;line-height:1.6;color:var(--ink-3)}
+.mB .mb-c p b{color:var(--ink);font-weight:800}
+.mB .mb-ic{display:block;width:26px;height:26px;margin-bottom:14px;color:var(--ink)}
+/* 1 ダッシュボード */
+.mB .w-dash{display:flex;align-items:flex-end;gap:22px;width:100%}
+.mB .w-dash .num small{display:block;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.mB .w-dash .num b{font:800 40px/1 var(--f-logo);letter-spacing:-.03em}
+.mB .w-dash .mk-bars{flex:1;height:70px;margin:0;border:0}
+/* 2 一斉送信 */
+.mB .w-bc{display:grid;gap:8px;width:100%}
+.mB .w-bc .tpl{display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:11px;box-shadow:inset 0 0 0 1px var(--line);font-size:12px}
+.mB .w-bc .tpl .ci{width:17px;height:17px}
+.mB .w-bc .tpl b{font-size:11.5px}
+.mB .w-bc .stop{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700}
+.mB .w-bc .stop .bub{padding:5px 12px;border-radius:12px 12px 12px 4px;box-shadow:inset 0 0 0 1px var(--line)}
+.mB .w-bc .stop .gone{padding:2px 8px;border-radius:6px;background:var(--ok-bg);color:var(--ok);font-size:11.5px;animation:mPop .5s .4s both}
+/* 3 5席 */
+.mB .w-seats{display:flex;align-items:center;gap:10px}
+.mB .w-seats .row{display:flex}
+.mB .w-seats .seat{width:46px;height:46px;font-size:14px;margin-left:-8px;animation:mPop .5s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*120ms)}
+.mB .w-seats .seat:first-child{margin-left:0}
+.mB .w-seats .seat--o svg{width:20px;height:20px}
+.mB .w-seats em{margin-left:8px;font:800 40px/1 var(--f-logo);font-style:normal;letter-spacing:-.03em}
+.mB .w-seats em small{font-size:15px;color:var(--ink-3);letter-spacing:0}
+@media (max-width:899px){
+  .mB{padding:72px 16px 80px}
+  .mB .mb-strip{grid-template-columns:1fr}
+  .mB .mb-c + .mb-c{border-left:0;border-top:1px solid var(--line)}
+  .mB .mb-c{padding:26px 24px 28px}
+  .mB .mb-c p{font-size:16px}
+}
+
+/* =================================================================
+   案C 索引
+   ================================================================= */
+.mC{padding:112px 24px 120px}
+.mC .mc-in{max-width:1200px;margin:0 auto}
+.mC .mc-top{display:flex;align-items:center;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line);font:700 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.mC .mc-top i{width:8px;height:8px;background:var(--ink)}
+.mC .mc-grid{display:grid;grid-template-columns:400px 340px minmax(0,1fr);gap:44px;align-items:start;margin-top:44px}
+.mC .mc-word{font:600 clamp(60px,7vw,100px)/.92 var(--f-logo);letter-spacing:-.05em;color:var(--ink)}
+.mC .mc-word sup{position:relative;top:-.05em;margin-left:.08em;font-size:.2em;font-weight:500;letter-spacing:0;vertical-align:top;color:var(--ink-3)}
+.mC .mc-prev{position:relative;height:380px}
+.mC .pv{position:absolute;inset:0 0 auto 0;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.mC .pv.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.mC .mc-list{display:grid}
+.mC .it{display:block;width:100%;padding:16px 0 18px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.mC .it:last-child{border-bottom:1px solid var(--line)}
+.mC .it h3{display:flex;align-items:baseline;gap:12px;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.015em;color:#8b8b96;transition:color .3s}
+.mC .it h3 small{font:700 12.5px var(--f-logo);color:var(--ink-3)}
+.mC .it p{display:none;margin-top:10px;font-size:16.5px;line-height:1.6;color:var(--ink-2)}
+.mC .it.on h3{color:var(--ink)}
+.mC .it.on h3 small{color:var(--p-ink)}
+.mC .it.on p{display:block}
+.mC .it .bar{display:block;height:2px;margin-top:14px;background:var(--line);overflow:hidden}
+.mC .it .bar i{display:block;height:100%;width:0;background:var(--ink)}
+.mC .it:not(.on) .bar{display:none}
+.mC .it.on .bar i{animation:mcBar 5s linear both}
+.shot .mC .it.on .bar i{width:100%}
+@keyframes mcBar{to{width:100%}}
+.mC .team .t-r{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line);font-size:13px}
+.mC .team .t-r:first-of-type{border-top:0}
+.mC .team .t-r b{margin-right:auto}
+.mC .team .t-r .seat{width:30px;height:30px;font-size:11px;box-shadow:none}
+.mC .team .t-r .seat--o{box-shadow:inset 0 0 0 1.5px #cfcfd8}
+.mC .team .t-r .muted{color:var(--ink-3);font-weight:600}
+.mC .team .t-r .role{padding:2px 8px;border-radius:6px;background:#f1f1f4;font-size:11px;font-weight:700;color:var(--ink-2)}
+.mC .team .t-r .inv{padding:3px 10px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--line);font-size:11.5px;font-weight:700}
+@media (max-width:1199px){
+  .mC .mc-grid{grid-template-columns:340px minmax(0,1fr);gap:36px}
+  .mC .mc-word{grid-column:1/-1}
+}
+@media (max-width:759px){
+  .mC{padding:80px 20px 88px}
+  .mC .mc-grid{grid-template-columns:1fr;gap:28px;margin-top:32px}
+  .mC .mc-prev{order:3;height:360px}
+  .mC .it h3{font-size:21px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="pbSh" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1e185a" flood-opacity=".13"/></filter>
+    <linearGradient id="g-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient>
+    <symbol id="ch-wa" viewBox="0 0 24 24"><path fill="#25D366" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.2 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2z"/><path fill="#fff" d="M9.2 7.3c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.2 5 4.4c2.5 1 3 .8 3.5.7s1.7-.7 1.9-1.4.2-1.2.2-1.4-.3-.2-.6-.4-1.7-.8-2-.9-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6 0a6.8 6.8 0 0 1-3.4-3c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5c-.1-.1-.5-1.4-.7-1.9z"/></symbol>
+    <symbol id="ch-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g-ig)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="8" r="1" fill="#fff"/></symbol>
+    <symbol id="ch-tt" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111"/><g fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#fff"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#fff"/></g></symbol>
+    <symbol id="ch-sp" viewBox="0 0 24 24"><path d="M8.3 7.6a3.7 3.7 0 0 1 7.4 0" fill="none" stroke="#EE4D2D" stroke-width="1.9"/><path d="M4.2 7.4h15.6l-1 12.3a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" fill="#EE4D2D"/><text x="12" y="17.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="9.5" fill="#fff">S</text></symbol>
+    <symbol id="ch-tp" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#03AC0E"/><path d="M9.6 9.6a2.4 2.4 0 0 1 4.8 0" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M6.6 9.4h10.8l-1 8.2a1.5 1.5 0 0 1-1.5 1.3H9.1a1.5 1.5 0 0 1-1.5-1.3z" fill="#fff"/><circle cx="10.3" cy="13.6" r="1.25" fill="#03AC0E"/><circle cx="13.7" cy="13.6" r="1.25" fill="#03AC0E"/></symbol>
+  </defs>
+</svg>
+
+<header class="sh-top">
+  <a class="back" href="../">← 節の一覧</a>
+  <h1>小さな機能（mini）— 3案</h1>
+  <p>今の弱い所：紫の淡い地に同じ形のカードが並び、主な機能3つとの差が無い（どれが主役か分からない）。</p>
+  <nav><a href="#A">案A 1文に部品を差し込む</a><a href="#B">案B 罫で区切った細い帯</a><a href="#C">案C 大きな語の索引</a></nav>
+</header>
+<div class="sh-now"><details><summary>今の節を見る</summary><img src="now.jpg" alt="今の節"></details></div>
+
+<!-- ============================== 案A ============================== -->
+<div class="sh-lab" id="A"><b>案A</b><span class="nm">1文に部品を差し込む型</span><span class="ref">お手本：<a href="https://www.pennylane.com/" target="_blank" rel="noopener">Pennylane</a>（https://www.pennylane.com/）</span><span class="how">効いている技法：カードを1枚も使わず、大きな1段落の文の中に小さな画面の部品（数字の札・承認の札・STOP の吹き出し・席の顔）を語の直後に差し込み、文そのものを製品の図解にする。名前は墨、続きは灰の2トーン。</span></div>
+<section class="cand mA">
+  <div class="ma-in">
+    <p class="eyb">Also included</p>
+    <p class="ma-st">A <b>daily dashboard</b> <span class="in in--dash" aria-hidden="true"><span class="bars"><i class="c-wa" style="--i:0;height:45%"></i><i class="c-sp" style="--i:1;height:70%"></i><i class="c-ig" style="--i:2;height:55%"></i><i class="c-wa" style="--i:3;height:85%"></i><i class="c-tt" style="--i:4;height:62%"></i><i class="c-wa" style="--i:5;height:100%"></i></span><span><small>First reply</small><strong>10 min</strong></span></span> shows first reply time, resolution rate, orders from chat and revenue per channel. <b>WhatsApp broadcast</b> <span class="in in--tpl" aria-hidden="true"><svg class="ci"><use href="#ch-wa"/></svg><span class="mono">hampers_lebaran</span><span class="chip chip--ok">Approved</span></span> sends approved templates to a group of customers — anyone who replies <span class="in in--stop" aria-hidden="true"><span class="bub">STOP</span><span class="arr">→</span><span class="gone">Removed</span></span> is removed automatically. And <b>five seats</b> <span class="in in--seats" aria-hidden="true"><span class="seat seat--r" style="--i:0">R</span><span class="seat seat--d" style="--i:1">D</span><span class="seat seat--o" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="seat seat--o" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="seat seat--o" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><em>5</em></span> let one shift work from the same inbox, with assignments and notes so handovers never lose context.</p>
+  </div>
+</section>
+
+<!-- ============================== 案B ============================== -->
+<div class="sh-lab" id="B"><b>案B</b><span class="nm">罫で区切った細い帯型</span><span class="ref">お手本：<a href="https://www.framer.com/" target="_blank" rel="noopener">Framer</a>（https://www.framer.com/）、<a href="https://stripe.com/" target="_blank" rel="noopener">Stripe</a>（https://stripe.com/）</span><span class="how">効いている技法：主な機能の大きな舞台とは逆に、高さを抑えた1本の帯を縦罫で3つに割る。各列は上に数字や部品を1つだけ、下に「太字の名前。灰色の続き」を1文でつなげ、カードの枠も見出しも増やさずに並べる。</span></div>
+<section class="cand mB">
+  <div class="mb-in">
+    <p class="eyb">Also included</p>
+    <div class="mb-strip">
+      <div class="mb-c">
+        <div class="mb-w"><div class="w-dash"><div class="num"><small>First reply</small><b>10 min</b></div>
+          <div class="mk-bars" aria-hidden="true">
+            <span class="mk-bar" style="--i:0;height:45%"><i class="c-wa" style="flex-grow:4"></i><i class="c-sp" style="flex-grow:2"></i><i class="c-ig" style="flex-grow:1"></i><i class="c-tt" style="flex-grow:1"></i><i class="c-tp" style="flex-grow:1"></i></span>
+            <span class="mk-bar" style="--i:1;height:60%"><i class="c-wa" style="flex-grow:5"></i><i class="c-sp" style="flex-grow:2"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:1"></i></span>
+            <span class="mk-bar" style="--i:2;height:40%"><i class="c-wa" style="flex-grow:3"></i><i class="c-sp" style="flex-grow:2"></i><i class="c-ig" style="flex-grow:1"></i><i class="c-tt" style="flex-grow:1"></i><i class="c-tp" style="flex-grow:1"></i></span>
+            <span class="mk-bar" style="--i:3;height:70%"><i class="c-wa" style="flex-grow:6"></i><i class="c-sp" style="flex-grow:3"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:1"></i></span>
+            <span class="mk-bar" style="--i:4;height:55%"><i class="c-wa" style="flex-grow:5"></i><i class="c-sp" style="flex-grow:2"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:1"></i><i class="c-tp" style="flex-grow:1"></i></span>
+            <span class="mk-bar" style="--i:5;height:80%"><i class="c-wa" style="flex-grow:7"></i><i class="c-sp" style="flex-grow:3"></i><i class="c-ig" style="flex-grow:3"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:1"></i></span>
+            <span class="mk-bar" style="--i:6;height:65%"><i class="c-wa" style="flex-grow:5"></i><i class="c-sp" style="flex-grow:3"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:1"></i></span>
+            <span class="mk-bar" style="--i:7;height:50%"><i class="c-wa" style="flex-grow:4"></i><i class="c-sp" style="flex-grow:2"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:1"></i><i class="c-tp" style="flex-grow:1"></i></span>
+            <span class="mk-bar" style="--i:8;height:75%"><i class="c-wa" style="flex-grow:6"></i><i class="c-sp" style="flex-grow:3"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:2"></i></span>
+            <span class="mk-bar" style="--i:9;height:90%"><i class="c-wa" style="flex-grow:7"></i><i class="c-sp" style="flex-grow:4"></i><i class="c-ig" style="flex-grow:3"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:2"></i></span>
+            <span class="mk-bar" style="--i:10;height:60%"><i class="c-wa" style="flex-grow:5"></i><i class="c-sp" style="flex-grow:2"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:1"></i></span>
+            <span class="mk-bar" style="--i:11;height:85%"><i class="c-wa" style="flex-grow:7"></i><i class="c-sp" style="flex-grow:3"></i><i class="c-ig" style="flex-grow:3"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:2"></i></span>
+          </div></div></div>
+        <p><b>Daily dashboard.</b> First reply time, resolution rate, orders from chat and revenue per channel, plus the busiest hours <span class="nb">for planning shifts.</span></p>
+      </div>
+      <div class="mb-c">
+        <div class="mb-w"><div class="w-bc">
+          <div class="tpl"><svg class="ci"><use href="#ch-wa"/></svg><b class="mono">restock_bakpia</b><span class="chip">Marketing</span><span class="chip chip--ok">Approved</span></div>
+          <div class="stop"><span class="bub">STOP</span><span style="color:var(--ink-3)">→</span><span class="gone">Removed from the list</span></div>
+        </div></div>
+        <p><b>WhatsApp broadcast.</b> Send approved templates to a group of customers. Anyone who replies STOP <span class="nb">is removed automatically.</span></p>
+      </div>
+      <div class="mb-c">
+        <div class="mb-w"><div class="w-seats"><span class="row">
+          <span class="seat seat--r" style="--i:0">R</span><span class="seat seat--d" style="--i:1">D</span>
+          <span class="seat seat--o" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="seat seat--o" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="seat seat--o" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span><em>5 <small>seats</small></em></div></div>
+        <p><b>Five seats included.</b> One shift working from the same inbox, with assignments and notes so handovers <span class="nb">never lose context.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 案C ============================== -->
+<div class="sh-lab" id="C"><b>案C</b><span class="nm">大きな語の索引型</span><span class="ref">お手本：<a href="https://squareup.com/us/en/point-of-sale" target="_blank" rel="noopener">Square</a>（https://squareup.com/us/en/point-of-sale）</span><span class="how">効いている技法：等幅の小見出しと細罫の下に、分類の語を1つだけ極端に大きく置き、肩に件数を小さく添える。横に機能名の一覧を索引のように並べ、選んだ行だけ濃くして中身と画面のかけらを出す（5秒で次へ）。</span></div>
+<section class="cand mC">
+  <div class="mc-in">
+    <p class="mc-top"><i></i>Also in every plan</p>
+    <div class="mc-grid">
+      <p class="mc-word">Included<sup>(3)</sup></p>
+      <div class="mc-prev" aria-hidden="true">
+        <div class="pv on" data-i="0">
+          <div class="mk-mini">
+            <div class="mk-mini__h"><b>Inbox analytics</b><span>30 days</span></div>
+            <div class="mk-tiles">
+              <div class="mk-tile"><span>First reply</span><b>10 min</b></div>
+              <div class="mk-tile"><span>Resolved</span><b>84%</b></div>
+              <div class="mk-tile"><span>Orders from chat</span><b>141</b></div>
+              <div class="mk-tile"><span>Revenue</span><b>Rp 15,804,000</b></div>
+            </div>
+            <div class="mk-chart"><span class="mk-chart__t">Chats per day</span>
+              <div class="mk-bars"><span class="mk-bar" style="--i:0;height:45%"><i class="c-wa" style="flex-grow:5"></i><i class="c-sp" style="flex-grow:2"></i><i class="c-ig" style="flex-grow:1"></i><i class="c-tt" style="flex-grow:1"></i><i class="c-tp" style="flex-grow:1"></i></span><span class="mk-bar" style="--i:1;height:60%"><i class="c-wa" style="flex-grow:5"></i><i class="c-sp" style="flex-grow:3"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:1"></i></span><span class="mk-bar" style="--i:2;height:40%"><i class="c-wa" style="flex-grow:3"></i><i class="c-sp" style="flex-grow:2"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:1"></i><i class="c-tp" style="flex-grow:1"></i></span><span class="mk-bar" style="--i:3;height:70%"><i class="c-wa" style="flex-grow:6"></i><i class="c-sp" style="flex-grow:3"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:3"></i><i class="c-tp" style="flex-grow:1"></i></span><span class="mk-bar" style="--i:4;height:55%"><i class="c-wa" style="flex-grow:5"></i><i class="c-sp" style="flex-grow:2"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:1"></i><i class="c-tp" style="flex-grow:1"></i></span><span class="mk-bar" style="--i:5;height:80%"><i class="c-wa" style="flex-grow:9"></i><i class="c-sp" style="flex-grow:3"></i><i class="c-ig" style="flex-grow:3"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:1"></i></span><span class="mk-bar" style="--i:6;height:65%"><i class="c-wa" style="flex-grow:5"></i><i class="c-sp" style="flex-grow:4"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:1"></i></span><span class="mk-bar" style="--i:7;height:50%"><i class="c-wa" style="flex-grow:4"></i><i class="c-sp" style="flex-grow:2"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:1"></i><i class="c-tp" style="flex-grow:1"></i></span><span class="mk-bar" style="--i:8;height:75%"><i class="c-wa" style="flex-grow:6"></i><i class="c-sp" style="flex-grow:3"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:3"></i><i class="c-tp" style="flex-grow:1"></i></span><span class="mk-bar" style="--i:9;height:90%"><i class="c-wa" style="flex-grow:8"></i><i class="c-sp" style="flex-grow:4"></i><i class="c-ig" style="flex-grow:3"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:2"></i></span><span class="mk-bar" style="--i:10;height:60%"><i class="c-wa" style="flex-grow:7"></i><i class="c-sp" style="flex-grow:2"></i><i class="c-ig" style="flex-grow:2"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:1"></i></span><span class="mk-bar" style="--i:11;height:85%"><i class="c-wa" style="flex-grow:7"></i><i class="c-sp" style="flex-grow:5"></i><i class="c-ig" style="flex-grow:3"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:2"></i></span><span class="mk-bar" style="--i:12;height:70%"><i class="c-wa" style="flex-grow:6"></i><i class="c-sp" style="flex-grow:3"></i><i class="c-ig" style="flex-grow:3"></i><i class="c-tt" style="flex-grow:2"></i><i class="c-tp" style="flex-grow:1"></i></span><span class="mk-bar" style="--i:13;height:95%"><i class="c-wa" style="flex-grow:8"></i><i class="c-sp" style="flex-grow:4"></i><i class="c-ig" style="flex-grow:3"></i><i class="c-tt" style="flex-grow:3"></i><i class="c-tp" style="flex-grow:2"></i></span></div>
+              <div class="mk-legend"><span><i class="c-wa"></i>WhatsApp</span><span><i class="c-sp"></i>Shopee</span><span><i class="c-ig"></i>Instagram</span><span><i class="c-tt"></i>TikTok Shop</span><span><i class="c-tp"></i>Tokopedia</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="pv" data-i="1">
+          <div class="mk-mini">
+            <div class="mk-mini__h"><b>WhatsApp templates</b></div>
+            <div class="mk-tpl"><p><b>hampers_lebaran</b><span class="chip">Marketing</span><span class="chip chip--ok">Approved</span></p><p class="mk-tpl__tx">Hi {{1}}, our Lebaran hampers are ready! Order before {{2}} and get free gift wrapping 🎁 Reply STOP to stop promos.</p></div>
+            <div class="mk-tpl"><p><b>restock_bakpia</b><span class="chip">Marketing</span><span class="chip chip--ok">Approved</span></p><p class="mk-tpl__tx">Hi {{1}}! Fresh cheese and chocolate bakpia are back in stock this week 🍪 Reply to this message to order, or reply STOP to stop promos.</p></div>
+          </div>
+        </div>
+        <div class="pv" data-i="2">
+          <div class="mk-mini team">
+            <div class="mk-mini__h"><b>Team</b><span>5 seats</span></div>
+            <div class="t-r"><span class="seat seat--r">R</span><b>Rina</b><span class="role">Owner</span></div>
+            <div class="t-r"><span class="seat seat--d">D</span><b>Dimas</b><span class="role">Staff</span></div>
+            <div class="t-r"><span class="seat seat--o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><b class="muted">Open seat</b><span class="inv">Invite</span></div>
+            <div class="t-r"><span class="seat seat--o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><b class="muted">Open seat</b><span class="inv">Invite</span></div>
+            <div class="t-r"><span class="seat seat--o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><b class="muted">Open seat</b><span class="inv">Invite</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mc-list" role="tablist">
+        <button class="it on" role="tab" data-i="0"><h3><small>01</small>Daily dashboard</h3><p>First reply time, resolution rate, orders from chat and revenue per channel, plus the busiest hours <span class="nb">for planning shifts.</span></p><span class="bar"><i></i></span></button>
+        <button class="it" role="tab" data-i="1"><h3><small>02</small>WhatsApp broadcast</h3><p>Send approved templates to a group of customers. Anyone who replies STOP <span class="nb">is removed automatically.</span></p><span class="bar"><i></i></span></button>
+        <button class="it" role="tab" data-i="2"><h3><small>03</small>Five seats included</h3><p>One shift working from the same inbox, with assignments and notes so handovers <span class="nb">never lose context.</span></p><span class="bar"><i></i></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<p class="sh-end">候補は Chat の英語原稿（copy/chat.en.ts）と画面の模型の文言で描いています。色は製品ごとに --p だけ差し替わります。<code>?shot=1</code> で動きを止めます（案C は1つ目の行で止まります）。<br>案A・B の「Also included」と案C の「Also in every plan」「Included」は原稿に無い見出しです（2プランの差は AI の量だけ、という料金の原稿に沿わせた言い方）。※要確認</p>
+
+<script>
+(function(){
+  var shot=document.documentElement.classList.contains('shot');
+  var its=[].slice.call(document.querySelectorAll('.mC .it')),pvs=[].slice.call(document.querySelectorAll('.mC .pv')),cur=0,t;
+  function go(i){cur=i;its.forEach(function(x,k){x.classList.toggle('on',k===i);x.setAttribute('aria-selected',k===i)});pvs.forEach(function(x,k){x.classList.toggle('on',k===i)});
+    var b=its[i].querySelector('.bar i');b.style.animation='none';void b.offsetWidth;b.style.animation='';
+    clearTimeout(t);if(!shot&&!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setTimeout(function(){go((cur+1)%3)},5000)}
+  its.forEach(function(x,k){x.addEventListener('click',function(){go(k)});x.addEventListener('mouseenter',function(){go(k)})});
+  go(0);
+})();
+</script>
+</body>
+</html>

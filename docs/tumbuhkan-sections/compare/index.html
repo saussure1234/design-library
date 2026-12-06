@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tumbuhkan 節の候補：他との比較表（compare）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>if(/[?&]shot=1/.test(location.search))document.documentElement.classList.add('shot')</script>
+<style>
+/* ===== 比べるための枠（ここは全節で同じ。触らない） ===== */
+:root{--sh-bg:#111;--sh-ink:#eee;--sh-mute:#9a9aa3;--sh-line:#2a2a30;--sh-sig:#ffb547}
+*,::before,::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--sh-bg);color:var(--sh-ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.sh-top{padding:28px clamp(16px,3.4vw,52px) 22px}
+.sh-top a.back{font-size:13px;color:var(--sh-mute);text-decoration:none}
+.sh-top h1{margin:10px 0 6px;font:700 22px/1.4 "Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-top p{margin:0;font-size:14px;line-height:1.8;color:#c9c9cf;font-family:"Hiragino Sans",sans-serif}
+.sh-top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sh-top nav a{font-size:13px;padding:7px 14px;border:1px solid #3a3a40;border-radius:99px;color:#ddd;text-decoration:none}
+.sh-now{padding:0 clamp(16px,3.4vw,52px) 28px}
+.sh-now details{border:1px solid var(--sh-line);border-radius:10px;padding:12px 16px}
+.sh-now summary{cursor:pointer;font-size:13px;color:var(--sh-mute)}
+.sh-now img{display:block;width:100%;max-width:1100px;margin-top:12px;border-radius:6px}
+.sh-lab{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:10px clamp(16px,3.4vw,52px);background:#000;border-top:1px solid var(--sh-line);font-size:13px;line-height:1.6;font-family:"Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-lab b{font:700 17px "Inter Tight";color:var(--sh-sig)}
+.sh-lab .nm{font-weight:700;color:#fff}
+.sh-lab .ref{color:var(--sh-mute)}
+.sh-lab .ref a{color:#cfcfd6}
+.sh-lab .how{color:#bdbdc4;flex-basis:100%}
+.sh-end{padding:40px clamp(16px,3.4vw,52px);color:var(--sh-mute);font-size:13px}
+
+/* ===== Tumbuhkan の見た目（kit.css と同じ値。候補の中で使う） ===== */
+.cand{--p:#5b4fd6;--p-ink:#443ba4;--p-soft:color-mix(in srgb,var(--p) 11%,#fff);--p-wash:color-mix(in srgb,var(--p) 6%,#fff);--p-line:color-mix(in srgb,var(--p) 15%,#fff);--p-dark:color-mix(in srgb,var(--p) 22%,#0e0c1c);
+  --act:#ffb547;--act-ink:#1f1a0e;--ink:#16161d;--ink-2:#4a4a55;--ink-3:#686873;--line:#e7e7ec;--bg:#fff;--bg-2:#fafafb;
+  --f:"Plus Jakarta Sans",system-ui,sans-serif;--f-logo:"Inter Tight","Plus Jakarta Sans",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.65;position:relative;overflow:clip}
+.cand *{margin:0;padding:0}
+/* 候補ごとの CSS は .cA / .cB / .cC の下に書く（他の案に漏らさない） */
+@media (prefers-reduced-motion:reduce){.cand *,.cand *::before,.cand *::after{animation:none!important;transition:none!important}}
+
+/* ===== ここから節ごと（.cand の中だけ） ===== */
+.cand .w{width:min(1180px,100% - 40px);margin-inline:auto}
+.cand .eb{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-ink)}
+.cand .eb::before{content:'';width:18px;height:2px;border-radius:2px;background:currentColor}
+.cand h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+.cand h3{font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.cand p,.cand li{text-wrap:pretty}
+.cand ol,.cand ul{list-style:none}
+.cand .nb{white-space:nowrap}
+.cand svg{display:block}
+.cand .bw{font-family:var(--f-logo);font-weight:700;letter-spacing:-.02em}
+.cand .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:14px;font:700 16px var(--f);white-space:nowrap;cursor:pointer;text-decoration:none;border:0;transition:transform .2s,box-shadow .2s,background .2s}
+.cand .btn--act{background:var(--act);color:var(--act-ink);box-shadow:0 10px 24px -12px rgba(217,142,28,.8)}
+.cand .btn--act:hover{background:#f2a12c;transform:translateY(-1px)}
+.cand .btn--ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.cand .btn--ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.cand .btn svg{width:18px;height:18px;flex:none}
+/* ?shot=1：動きを止め、最終の形にする */
+.shot .cand *,.shot .cand *::before,.shot .cand *::after{animation:none!important;transition:none!important}
+
+/* 比較の記号（3案共通）：うちの Yes だけ紫。他は灰の輪。無い所は短い灰の線（×や赤は使わない） */
+.cand .ri{width:20px;height:20px;flex:none;color:var(--p)}
+.cand .mk{position:relative;display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%}
+.cand .mk svg{width:13px;height:13px}
+.cand .mk-y{box-shadow:inset 0 0 0 1.5px #aeaeba;color:var(--ink-2)}
+.cand .mk-y.us{background:var(--p);box-shadow:none;color:#fff}
+.cand .mk-p{box-shadow:inset 0 0 0 1.5px #aeaeba;background:linear-gradient(90deg,#aeaeba 50%,transparent 50%)}
+.cand .mk-n{border-radius:0;background:linear-gradient(#c6c6ce,#c6c6ce) center/14px 2px no-repeat}
+.cand .leg{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--ink-2)}
+.cand .leg li{display:flex;align-items:center;gap:6px}
+.cand .leg .mk{width:20px;height:20px}
+.cand .leg .mk svg{width:11px;height:11px}
+.cand .leg .mk+.mk{margin-right:2px}
+.cand .note{font-size:13.5px;line-height:1.6;color:var(--ink-3)}
+.cand .hint{display:none;font-size:13.5px;font-weight:700;color:var(--p-ink)}
+.cand .pw{color:var(--p)}
+
+/* ===== 案A：列を縦長のカードにして得点を頭に（Front・Attio） ===== */
+.cA{--bgA:color-mix(in srgb,var(--ink) 4%,#fff);padding:112px 0;background:var(--bgA)}
+.cA .ca-head{max-width:860px;margin:0 auto 44px;text-align:center}
+.cA .ca-head h2{margin-top:16px}
+.cA .ca-lead{max-width:600px;margin:18px auto 0;font-size:18px;color:var(--ink-2)}
+.cA .ca-scroll{overflow-x:auto;margin:0 -8px;padding:24px 8px 28px}
+.cA .ca-g{display:grid;grid-template-columns:minmax(220px,1.3fr) minmax(170px,1.12fr) repeat(3,minmax(140px,1fr));column-gap:14px;min-width:900px}
+.cA .ca-card{position:relative;z-index:0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.07),0 2px 8px -4px rgba(20,20,40,.08)}
+.cA .ca-card.us{margin:-20px -5px;border-radius:22px;box-shadow:0 0 0 2px var(--p),0 34px 60px -28px rgba(91,79,214,.5)}
+.cA .ca-h,.cA .ca-c,.cA .ca-l,.cA .ca-end{position:relative;z-index:1}
+.cA .ca-h{padding:26px 16px 10px;text-align:center}
+.cA .ca-n{font:700 19px/1.2 var(--f-logo);letter-spacing:-.01em}
+.cA .ca-sub{min-height:38px;margin-top:5px;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.cA .ca-sc{margin-top:12px;font-family:var(--f-logo);line-height:1;color:var(--ink-3)}
+.cA .ca-sc b{font-size:56px;font-weight:700;letter-spacing:-.04em}
+.cA .ca-sc span{margin-left:3px;font-size:17px;font-weight:600}
+.cA .us .ca-sc{color:var(--p)}
+.cA .ca-seg{display:flex;justify-content:center;gap:3px;margin-top:14px}
+.cA .ca-seg i{width:10px;height:6px;border-radius:2px;background:#ebebf0}
+.cA .ca-seg i.on{background:#aeaeba}
+.cA .us .ca-seg i.on{background:var(--p)}
+.cA .ca-l{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 6px 8px 2px;border-top:1px solid #dedee4;font-size:16px;font-weight:600;line-height:1.35;background:var(--bgA)}
+.cA .ca-lh{align-items:flex-end;padding-bottom:34px;border-top:0;font-size:14px;font-weight:700;color:var(--ink-2)}
+.cA .ca-gt{align-items:flex-end;min-height:64px;padding-bottom:12px;border-top:0;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)}
+.cA .ca-c{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 14px;border-top:1px solid var(--line);font-size:15px;line-height:1.4;text-align:center;color:var(--ink-2)}
+.cA .ca-c.us{border-top-color:var(--p-line)}
+.cA .ca-gtc{border-top:0}
+.cA .ca-c .mk{width:26px;height:26px}
+.cA .ca-t.us{font-size:16.5px;font-weight:700;color:var(--ink)}
+.cA .ca-end{height:18px}
+.cA .ca-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;margin-top:6px}
+@media (max-width:920px){
+  .cA{padding:80px 0}
+  .cA .ca-head{text-align:left;margin-bottom:28px}
+  .cA .ca-lead{margin-left:0;font-size:17px}
+  .cA .hint{display:block}
+  .cA .ca-g{grid-template-columns:150px 150px repeat(3,128px);min-width:0;width:max-content}
+  .cA .ca-l{position:sticky;left:0;z-index:3;font-size:14px;gap:8px;padding-right:10px}
+  .cA .ca-lh{font-size:12.5px}
+  .cA .ca-gt{font-size:11.5px}
+  .cA .ca-c{font-size:13.5px;padding:8px 10px}
+  .cA .ca-sc b{font-size:46px}
+}
+
+/* ===== 案B：違いごとの「ふつう vs うち」対比カード（Tidio） ===== */
+.cB{padding:112px 0 104px}
+.cB .cb-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:20px 64px;align-items:end;margin-bottom:48px}
+.cB .cb-head h2{margin-top:16px}
+.cB .cb-lead{font-size:18px;color:var(--ink-2)}
+.cB .cb-rs{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:32px 72px;align-items:center;padding:56px 0;border-top:1px solid var(--line)}
+.cB .cb-no{font:600 15px var(--f-logo);letter-spacing:.06em;color:var(--p)}
+.cB .cb-l h3{margin-top:8px;font-size:clamp(24px,2.3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.cB .cb-list{display:grid;gap:2px;margin-top:22px}
+.cB .cb-list li{display:flex;align-items:center;gap:12px;min-height:40px;font-size:16px;font-weight:600;line-height:1.35;color:var(--ink-2)}
+.cB .cb-li{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.cB .cb-li .ri{width:18px;height:18px}
+.cB .cb-card{overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line),0 34px 60px -36px rgba(30,24,90,.4)}
+.cB .cb-oth{padding:10px 26px;background:var(--bg-2)}
+.cB .cb-us{position:relative;padding:12px 26px;border-top:1px solid var(--line)}
+.cB .cb-us::before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--p)}
+.cB .cb-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:22px;align-items:center;min-height:70px}
+.cB .cb-oth .cb-row+.cb-row{border-top:1px solid var(--line)}
+.cB .cb-nm{font:700 16px/1.25 var(--f-logo)}
+.cB .cb-nm small{display:block;margin-top:3px;font:500 13px/1.35 var(--f);color:var(--ink-3)}
+.cB .us .cb-nm{display:flex;align-items:center;gap:8px;font-size:19px}
+.cB .cb-spark{width:18px;height:18px;color:var(--p)}
+.cB .cb-strip{display:flex;gap:8px}
+.cB .cb-t{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line),0 4px 10px -6px rgba(30,24,90,.25)}
+.cB .cb-t svg{width:22px;height:22px;color:var(--ink-2)}
+.cB .cb-p svg{opacity:.45}
+.cB .cb-p b{position:absolute;right:-4px;bottom:-4px;width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,#9a9aa6 50%,#fff 50%);box-shadow:inset 0 0 0 1.5px #9a9aa6,0 0 0 2px #fff}
+.cB .cb-n{background:transparent;box-shadow:none;outline:1.5px dashed #cfcfd7;outline-offset:-1.5px}
+.cB .cb-n svg{opacity:.18;filter:grayscale(1)}
+.cB .cb-t.us{box-shadow:0 0 0 2px var(--p),0 8px 16px -10px rgba(91,79,214,.7)}
+.cB .cb-t.us svg{color:var(--p)}
+.cB .cb-tot{min-width:64px;font:600 15px var(--f-logo);text-align:right;color:var(--ink-3);white-space:nowrap}
+.cB .cb-tot b{font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--ink-2)}
+.cB .us .cb-tot b{color:var(--p)}
+.cB .cb-totl{padding:0 26px 14px;font-size:13px;text-align:right;color:var(--ink-3)}
+.cB .cb-pr{grid-template-columns:minmax(0,190px) minmax(0,1fr)}
+.cB .cb-pv{display:grid;gap:7px;padding:12px 0}
+.cB .cb-m{display:flex;align-items:center;gap:16px}
+.cB .cb-bar{flex:1;height:10px;border-radius:99px;background:#ececf1;overflow:hidden}
+.cB .cb-bar i{display:block;height:100%;border-radius:99px;background:#a3a3ae;transform-origin:left;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.cB .cb-bar.from i{background:linear-gradient(90deg,#a3a3ae 82%,#ececf1)}
+.cB .cb-bar.none{background:transparent;box-shadow:inset 0 0 0 1px #dedee4}
+.cB .us .cb-bar i{background:var(--p)}
+.cB .cb-m b{min-width:150px;font:700 16px var(--f-logo);text-align:right;white-space:nowrap}
+.cB .us .cb-m b{font-size:19px;color:var(--p-ink)}
+.cB .cb-py,.cB .cb-ps{display:inline-flex;align-items:center;gap:6px;margin-right:18px;font-size:13.5px;color:var(--ink-2)}
+.cB .cb-py .ri,.cB .cb-ps .ri{width:16px;height:16px;color:var(--ink-3)}
+.cB .us .cb-py,.cB .us .cb-ps{font-weight:700;color:var(--ink)}
+.cB .us .cb-py .ri,.cB .us .cb-ps .ri{color:var(--p)}
+.cB .cb-pv>p:nth-child(2),.cB .cb-pv>p:nth-child(3){display:inline-flex}
+.cB .cb-pv{grid-template-columns:auto auto 1fr}
+.cB .cb-m{grid-column:1/-1}
+.cB .cb-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:24px;border-top:1px solid var(--line)}
+@media (max-width:980px){
+  .cB{padding:80px 0}
+  .cB .cb-head{grid-template-columns:1fr;margin-bottom:24px}
+  .cB .cb-lead{font-size:17px}
+  .cB .cb-rs{grid-template-columns:1fr;padding:40px 0}
+  .cB .cb-list{grid-template-columns:1fr 1fr;gap:0 14px}
+}
+@media (max-width:620px){
+  .cB .cb-list{grid-template-columns:1fr}
+  .cB .cb-list li{font-size:15px;min-height:36px}
+  .cB .cb-oth,.cB .cb-us{padding-left:16px;padding-right:16px}
+  .cB .cb-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm tot" "st st";gap:10px 12px;padding:14px 0}
+  .cB .cb-nm{grid-area:nm}.cB .cb-strip{grid-area:st}.cB .cb-tot{grid-area:tot}
+  .cB .cb-strip{gap:7px}
+  .cB .cb-t{width:38px;height:38px;border-radius:11px}
+  .cB .cb-t svg{width:20px;height:20px}
+  .cB .cb-pr{grid-template-columns:1fr;grid-template-areas:none}
+  .cB .cb-pr>*{grid-area:auto!important}
+  .cB .cb-pv{grid-template-columns:1fr;gap:6px;padding:0}
+  .cB .cb-m{flex-wrap:wrap;gap:6px 12px}
+  .cB .cb-m b{order:-1;min-width:0;text-align:left;flex-basis:100%}
+  .cB .cb-bar{flex-basis:100%}
+  .cB .cb-py,.cB .cb-ps{margin-right:0}
+  .cB .cb-totl{padding:0 16px 12px}
+}
+
+/* ===== 案C：うちの柱 vs 他3社の柱（majoo） ===== */
+.cC{padding:112px 0}
+.cC .cc-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:72px;align-items:start}
+.cC .cc-side{position:sticky;top:96px}
+.cC .cc-side h2{margin-top:16px;font-size:clamp(28px,2.8vw,38px)}
+.cC .cc-lead{margin-top:16px;font-size:16.5px;color:var(--ink-2)}
+.cC .cc-keys{display:grid;gap:10px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.cC .cc-keys li{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.cC .cc-keys b{display:inline-block;min-width:56px;margin-right:6px;font:700 14.5px var(--f-logo);color:var(--ink)}
+.cC .cc-side .leg{flex-direction:column;gap:8px;margin-top:22px}
+.cC .cc-side .note{margin-top:14px}
+.cC .cc-main{padding-top:24px}
+.cC .cc-scroll{overflow-x:auto;margin:-30px -10px 0;padding:30px 10px 34px}
+.cC .cc-t{--us:172px;--gap:14px;--ot:336px;position:relative;min-width:640px}
+.cC .cc-pillar{position:absolute;top:-24px;bottom:-24px;z-index:0;border-radius:24px}
+.cC .cc-pillar.us{right:calc(var(--ot) + var(--gap));width:var(--us);background:#fff;box-shadow:0 0 0 2px var(--p),0 34px 60px -28px rgba(91,79,214,.5)}
+.cC .cc-pillar.ot{right:0;width:var(--ot);background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
+.cC .cc-r{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) var(--us) var(--gap) var(--ot);min-height:56px}
+.cC .cc-lab{grid-column:1;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 0;border-top:1px solid var(--line);font-size:16px;font-weight:600;line-height:1.35}
+.cC .cc-us{grid-column:2;display:flex;align-items:center;justify-content:center;margin:0 12px;border-top:1px solid var(--p-line);text-align:center}
+.cC .cc-ot{grid-column:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 10px;border-top:1px solid var(--line)}
+.cC .cc-ot>span{display:flex;align-items:center;justify-content:center;padding:8px 6px;text-align:center}
+.cC .cc-hd{min-height:72px}
+.cC .cc-hd>*{border-top:0!important}
+.cC .cc-logo{font-size:19px}
+.cC .cc-hd .cc-ot>span{font:700 14px var(--f-logo);color:var(--ink-2)}
+.cC .cc-gt{min-height:60px}
+.cC .cc-gt>*{border-top:0!important}
+.cC .cc-gt .cc-lab{align-items:flex-end;padding-bottom:10px;font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--p-ink)}
+.cC .cc-us .mk{width:32px;height:32px}
+.cC .cc-us .mk svg{width:18px;height:18px}
+.cC .cc-ot .mk{width:20px;height:20px}
+.cC .cc-ot .mk svg{width:11px;height:11px}
+.cC .cc-tot .cc-lab{font-weight:700}
+.cC .cc-tot .cc-us b{font:700 34px var(--f-logo);letter-spacing:-.03em;color:var(--p)}
+.cC .cc-tot .cc-ot b{font:700 19px var(--f-logo);color:var(--ink-3)}
+.cC .cc-pr .cc-us{font-size:15.5px;font-weight:700;line-height:1.35;padding:8px 0}
+.cC .cc-pr .cc-ot>span{font-size:12.5px;line-height:1.35;color:var(--ink-2)}
+.cC .cc-ft{min-height:4px}
+.cC .cc-ft>*{border-top:0!important}
+@media (max-width:1020px){
+  .cC .cc-grid{grid-template-columns:1fr;gap:40px}
+  .cC .cc-side{position:static}
+  .cC .cc-side .leg{flex-direction:row}
+}
+@media (max-width:700px){
+  .cC{padding:80px 0}
+  .cC .hint{display:block}
+  .cC .cc-t{--us:118px;--gap:10px;--ot:300px;min-width:0;width:max-content}
+  .cC .cc-r{grid-template-columns:150px var(--us) var(--gap) var(--ot)}
+  .cC .cc-lab{position:sticky;left:0;z-index:3;background:#fff;font-size:14px;gap:8px}
+  .cC .cc-logo{font-size:16px}
+  .cC .cc-gt .cc-lab{font-size:11.5px}
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient>
+<symbol id="ch-wa" viewBox="0 0 24 24"><path fill="#25D366" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.2 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2z"/><path fill="#fff" d="M9.2 7.3c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.2 5 4.4c2.5 1 3 .8 3.5.7s1.7-.7 1.9-1.4.2-1.2.2-1.4-.3-.2-.6-.4-1.7-.8-2-.9-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6 0a6.8 6.8 0 0 1-3.4-3c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5c-.1-.1-.5-1.4-.7-1.9z"/></symbol>
+<symbol id="ch-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g-ig)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="8" r="1" fill="#fff"/></symbol>
+<symbol id="ch-tt" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111"/><g fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#fff"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#fff"/></g></symbol>
+<symbol id="ch-sp" viewBox="0 0 24 24"><path d="M8.3 7.6a3.7 3.7 0 0 1 7.4 0" fill="none" stroke="#EE4D2D" stroke-width="1.9"/><path d="M4.2 7.4h15.6l-1 12.3a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" fill="#EE4D2D"/><text x="12" y="17.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="9.5" fill="#fff">S</text></symbol>
+<symbol id="ch-tp" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#03AC0E"/><path d="M9.6 9.6a2.4 2.4 0 0 1 4.8 0" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M6.6 9.4h10.8l-1 8.2a1.5 1.5 0 0 1-1.5 1.3H9.1a1.5 1.5 0 0 1-1.5-1.3z" fill="#fff"/><circle cx="10.3" cy="13.6" r="1.25" fill="#03AC0E"/><circle cx="13.7" cy="13.6" r="1.25" fill="#03AC0E"/></symbol>
+<symbol id="l-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7z"/><path d="M18 3.5v3M16.5 5h3M18.5 16v3M17 17.5h3"/></g></symbol>
+<symbol id="l-order" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2"/><rect x="9" y="2.8" width="6" height="3.4" rx="1"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></g></symbol>
+<symbol id="l-photo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.2"/><path d="M8 7l1.6-2.6h4.8L16 7"/><circle cx="12" cy="13.5" r="3.4"/></g></symbol>
+<symbol id="l-bc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4.5v-13L7 10z"/><path d="M18.5 9.2a3.6 3.6 0 010 5.6"/></g></symbol>
+<symbol id="l-dash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="5.5" rx=".8"/><rect x="10.5" y="8" width="3" height="9.5" rx=".8"/><rect x="15.5" y="4.5" width="3" height="13" rx=".8"/></g></symbol>
+<symbol id="l-month" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8.5 14h2M13.5 14h2M8.5 17h2"/></g></symbol>
+<symbol id="l-year" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M9 15l2 2 4-4"/></g></symbol>
+<symbol id="l-seats" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0111 0"/><circle cx="16.5" cy="10" r="2.4"/><path d="M15.5 14.6a4.5 4.5 0 015 4.9h-3.5"/></g></symbol>
+<symbol id="ui-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ui-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4L18.5 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ui-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+<symbol id="ui-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="p-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="sh-top">
+  <a class="back" href="../">← 節の一覧</a>
+  <h1>他との比較表（compare）— 3案</h1>
+  <p>今の弱い所：記号の点が並ぶ密な表で、うちの列は色で目立つが、どこで勝っているか（チャネル数・注文化・振込写真・値段）が一目で分からない。</p>
+  <nav><a href="#A">案A 縦長カード＋得点</a><a href="#B">案B 違いごとの対比カード</a><a href="#C">案C うちの柱 vs 他3社の柱</a></nav>
+</header>
+<div class="sh-now"><details><summary>今の節を見る</summary><img src="now.jpg" alt="今の節"></details></div>
+
+<div class="sh-lab" id="A"><b>案A</b><span class="nm">列を縦長のカードにして得点を頭に置く比較表型</span><span class="ref">お手本：<a href="https://front.com/pricing" target="_blank" rel="noopener">Front</a>（列そのものを白い縦長カードに）・<a href="https://attio.com/pricing" target="_blank" rel="noopener">Attio</a>（罫は横だけ・推しの列を縦に通す）</span><span class="how">効いている技法：比べる相手を1枚ずつの縦長カードにして、カードの頭に「10項目中いくつ」を大きな数字＋10コマの目盛りで置く。うちのカードだけ紫の枠で上下にはみ出させ、記号もうちだけ紫で塗る。</span></div>
+<section class="cand cA">
+  <div class="w">
+    <div class="ca-head"><p class="eb">Compare</p><h2>Five channels in one inbox,<br> and chats that turn into orders.</h2><p class="ca-lead">Chat features compared with three tools sold in Indonesia, based on <span class="nb">their websites and pricing pages.</span></p></div>
+    <p class="hint">Swipe to compare →</p>
+    <div class="ca-scroll"><div class="ca-g"><i class="ca-card us" style="grid-area:1/2/span 18/span 1"></i><i class="ca-card" style="grid-area:1/3/span 18/span 1"></i><i class="ca-card" style="grid-area:1/4/span 18/span 1"></i><i class="ca-card" style="grid-area:1/5/span 18/span 1"></i><div class="ca-l ca-lh" style="grid-area:1/1"><span>Features available (out of 10)</span></div><div class="ca-h us" style="grid-area:1/2"><p class="ca-n"><span class="bw">Tumbuh<span class="pw">Chat</span></span></p><p class="ca-sub">&nbsp;</p><p class="ca-sc"><b>10</b><span>/10</span></p><p class="ca-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p></div><div class="ca-h" style="grid-area:1/3"><p class="ca-n">Tool A</p><p class="ca-sub">Chat &amp; AI built on WhatsApp</p><p class="ca-sc"><b>5</b><span>/10</span></p><p class="ca-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></p></div><div class="ca-h" style="grid-area:1/4"><p class="ca-n">Tool B</p><p class="ca-sub">CRM with a chat inbox</p><p class="ca-sc"><b>8</b><span>/10</span></p><p class="ca-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></p></div><div class="ca-h" style="grid-area:1/5"><p class="ca-n">Tool C</p><p class="ca-sub">Selling through WhatsApp</p><p class="ca-sc"><b>3</b><span>/10</span></p><p class="ca-seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></p></div><div class="ca-l ca-gt" style="grid-area:2/1">One inbox for five channels</div><div class="ca-c ca-gtc" style="grid-area:2/2"></div><div class="ca-c ca-gtc" style="grid-area:2/3"></div><div class="ca-c ca-gtc" style="grid-area:2/4"></div><div class="ca-c ca-gtc" style="grid-area:2/5"></div><div class="ca-l" style="grid-area:3/1"><svg class="ri"><use href="#ch-wa"/></svg>WhatsApp</div><div class="ca-c us" style="grid-area:3/2"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:3/3"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:3/4"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:3/5"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-l" style="grid-area:4/1"><svg class="ri"><use href="#ch-ig"/></svg>Instagram</div><div class="ca-c us" style="grid-area:4/2"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:4/3"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:4/4"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:4/5"><i class="mk mk-p" role="img" aria-label="Partly"></i></div><div class="ca-l" style="grid-area:5/1"><svg class="ri"><use href="#ch-tt"/></svg>TikTok Shop chat</div><div class="ca-c us" style="grid-area:5/2"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:5/3"><i class="mk mk-p" role="img" aria-label="Partly"></i></div><div class="ca-c" style="grid-area:5/4"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:5/5"><i class="mk mk-p" role="img" aria-label="Partly"></i></div><div class="ca-l" style="grid-area:6/1"><svg class="ri"><use href="#ch-sp"/></svg>Shopee chat</div><div class="ca-c us" style="grid-area:6/2"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:6/3"><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></div><div class="ca-c" style="grid-area:6/4"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:6/5"><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></div><div class="ca-l" style="grid-area:7/1"><svg class="ri"><use href="#ch-tp"/></svg>Tokopedia chat</div><div class="ca-c us" style="grid-area:7/2"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:7/3"><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></div><div class="ca-c" style="grid-area:7/4"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:7/5"><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></div><div class="ca-l ca-gt" style="grid-area:8/1">Replies, orders and broadcasts</div><div class="ca-c ca-gtc" style="grid-area:8/2"></div><div class="ca-c ca-gtc" style="grid-area:8/3"></div><div class="ca-c ca-gtc" style="grid-area:8/4"></div><div class="ca-c ca-gtc" style="grid-area:8/5"></div><div class="ca-l" style="grid-area:9/1"><svg class="ri"><use href="#l-ai"/></svg>AI drafts and sends replies</div><div class="ca-c us" style="grid-area:9/2"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:9/3"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:9/4"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:9/5"><i class="mk mk-p" role="img" aria-label="Partly"></i></div><div class="ca-l" style="grid-area:10/1"><svg class="ri"><use href="#l-order"/></svg>Draft orders from chat</div><div class="ca-c us" style="grid-area:10/2"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:10/3"><i class="mk mk-p" role="img" aria-label="Partly"></i></div><div class="ca-c" style="grid-area:10/4"><i class="mk mk-p" role="img" aria-label="Partly"></i></div><div class="ca-c" style="grid-area:10/5"><i class="mk mk-p" role="img" aria-label="Partly"></i></div><div class="ca-l" style="grid-area:11/1"><svg class="ri"><use href="#l-photo"/></svg>Reads the amount from a transfer photo</div><div class="ca-c us" style="grid-area:11/2"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:11/3"><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></div><div class="ca-c" style="grid-area:11/4"><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></div><div class="ca-c" style="grid-area:11/5"><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></div><div class="ca-l" style="grid-area:12/1"><svg class="ri"><use href="#l-bc"/></svg>WhatsApp broadcast</div><div class="ca-c us" style="grid-area:12/2"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:12/3"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:12/4"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:12/5"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-l" style="grid-area:13/1"><svg class="ri"><use href="#l-dash"/></svg>Daily dashboard</div><div class="ca-c us" style="grid-area:13/2"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:13/3"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:13/4"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-c" style="grid-area:13/5"><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></div><div class="ca-l ca-gt" style="grid-area:14/1">Pricing</div><div class="ca-c ca-gtc" style="grid-area:14/2"></div><div class="ca-c ca-gtc" style="grid-area:14/3"></div><div class="ca-c ca-gtc" style="grid-area:14/4"></div><div class="ca-c ca-gtc" style="grid-area:14/5"></div><div class="ca-l" style="grid-area:15/1"><svg class="ri"><use href="#l-month"/></svg>Monthly payment</div><div class="ca-c ca-t us" style="grid-area:15/2">Rp&nbsp;139,000</div><div class="ca-c ca-t" style="grid-area:15/3">from Rp&nbsp;930,000</div><div class="ca-c ca-t" style="grid-area:15/4">Annual only</div><div class="ca-c ca-t" style="grid-area:15/5">from Rp&nbsp;850,000</div><div class="ca-l" style="grid-area:16/1"><svg class="ri"><use href="#l-year"/></svg>Annual plan, per month</div><div class="ca-c ca-t us" style="grid-area:16/2">Rp&nbsp;111,200</div><div class="ca-c ca-t" style="grid-area:16/3">from Rp&nbsp;740,000</div><div class="ca-c ca-t" style="grid-area:16/4">Rp&nbsp;1,800,000</div><div class="ca-c ca-t" style="grid-area:16/5">Not listed</div><div class="ca-l" style="grid-area:17/1"><svg class="ri"><use href="#l-seats"/></svg>Seats &amp; cancellation</div><div class="ca-c ca-t us" style="grid-area:17/2">5 seats · cancel any time</div><div class="ca-c ca-t" style="grid-area:17/3">3+ seats · no refunds</div><div class="ca-c ca-t" style="grid-area:17/4">3 seats · 1-year minimum</div><div class="ca-c ca-t" style="grid-area:17/5">3+ seats · 6-month minimum</div><div class="ca-end" style="grid-area:18/2"></div><div class="ca-end" style="grid-area:18/3"></div><div class="ca-end" style="grid-area:18/4"></div><div class="ca-end" style="grid-area:18/5"></div></div></div>
+    <div class="ca-foot"><ul class="leg"><li><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i>Yes</li><li><i class="mk mk-p" role="img" aria-label="Partly"></i>Partly</li><li><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i>Not found on public pages</li></ul><p class="note">Checked against public websites and pricing pages, November 2026. Prices exclude VAT (PPN).</p></div>
+  </div>
+</section>
+
+<div class="sh-lab" id="B"><b>案B</b><span class="nm">違いごとの「ふつう vs うち」対比カード型</span><span class="ref">お手本：<a href="https://www.tidio.com/" target="_blank" rel="noopener">Tidio</a>（ふつうのAIと自社をカードの上下で対比、左に番号つきの理由）</span><span class="how">効いている技法：表を3つの「違い」に割り、左に番号と項目の一覧（＝凡例）、右のカードを細罫で上下に分けて上に Tool A/B/C、下にうち。項目は同じ順のアイコンの列で並べ、無い所は薄い点線の枠だけにする。料金は月額の長さの棒。</span></div>
+<section class="cand cB">
+  <div class="w">
+    <div class="cb-head"><div><p class="eb">Compare</p><h2>Five channels in one inbox,<br> and chats that turn into orders.</h2></div><p class="cb-lead">Chat features compared with three tools sold in Indonesia, based on <span class="nb">their websites and pricing pages.</span></p></div>
+    <div class="cb-rs">
+      <div class="cb-l"><p class="cb-no">01</p><h3>One inbox for five channels</h3><ul class="cb-list"><li><span class="cb-li"><svg class="ri"><use href="#ch-wa"/></svg></span>WhatsApp</li><li><span class="cb-li"><svg class="ri"><use href="#ch-ig"/></svg></span>Instagram</li><li><span class="cb-li"><svg class="ri"><use href="#ch-tt"/></svg></span>TikTok Shop chat</li><li><span class="cb-li"><svg class="ri"><use href="#ch-sp"/></svg></span>Shopee chat</li><li><span class="cb-li"><svg class="ri"><use href="#ch-tp"/></svg></span>Tokopedia chat</li></ul></div>
+      <div class="cb-card"><div class="cb-oth"><div class="cb-row"><p class="cb-nm">Tool A<small>Chat &amp; AI built on WhatsApp</small></p><span class="cb-strip"><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#ch-wa"/></svg></span><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#ch-ig"/></svg></span><span class="cb-t cb-p" role="img" aria-label="Partly"><svg><use href="#ch-tt"/></svg><b></b></span><span class="cb-t cb-n" role="img" aria-label="Not found on public pages"><svg><use href="#ch-sp"/></svg></span><span class="cb-t cb-n" role="img" aria-label="Not found on public pages"><svg><use href="#ch-tp"/></svg></span></span></div><div class="cb-row"><p class="cb-nm">Tool B<small>CRM with a chat inbox</small></p><span class="cb-strip"><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#ch-wa"/></svg></span><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#ch-ig"/></svg></span><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#ch-tt"/></svg></span><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#ch-sp"/></svg></span><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#ch-tp"/></svg></span></span></div><div class="cb-row"><p class="cb-nm">Tool C<small>Selling through WhatsApp</small></p><span class="cb-strip"><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#ch-wa"/></svg></span><span class="cb-t cb-p" role="img" aria-label="Partly"><svg><use href="#ch-ig"/></svg><b></b></span><span class="cb-t cb-p" role="img" aria-label="Partly"><svg><use href="#ch-tt"/></svg><b></b></span><span class="cb-t cb-n" role="img" aria-label="Not found on public pages"><svg><use href="#ch-sp"/></svg></span><span class="cb-t cb-n" role="img" aria-label="Not found on public pages"><svg><use href="#ch-tp"/></svg></span></span></div></div><div class="cb-us"><div class="cb-row us"><p class="cb-nm"><svg class="cb-spark"><use href="#l-ai"/></svg><span class="bw">Tumbuh<span class="pw">Chat</span></span></p><span class="cb-strip"><span class="cb-t cb-y us" role="img" aria-label="Yes"><svg><use href="#ch-wa"/></svg></span><span class="cb-t cb-y us" role="img" aria-label="Yes"><svg><use href="#ch-ig"/></svg></span><span class="cb-t cb-y us" role="img" aria-label="Yes"><svg><use href="#ch-tt"/></svg></span><span class="cb-t cb-y us" role="img" aria-label="Yes"><svg><use href="#ch-sp"/></svg></span><span class="cb-t cb-y us" role="img" aria-label="Yes"><svg><use href="#ch-tp"/></svg></span></span></div></div></div>
+    </div><div class="cb-rs">
+      <div class="cb-l"><p class="cb-no">02</p><h3>Replies, orders and broadcasts</h3><ul class="cb-list"><li><span class="cb-li"><svg class="ri"><use href="#l-ai"/></svg></span>AI drafts and sends replies</li><li><span class="cb-li"><svg class="ri"><use href="#l-order"/></svg></span>Draft orders from chat</li><li><span class="cb-li"><svg class="ri"><use href="#l-photo"/></svg></span>Reads the amount from a transfer photo</li><li><span class="cb-li"><svg class="ri"><use href="#l-bc"/></svg></span>WhatsApp broadcast</li><li><span class="cb-li"><svg class="ri"><use href="#l-dash"/></svg></span>Daily dashboard</li></ul></div>
+      <div class="cb-card"><div class="cb-oth"><div class="cb-row"><p class="cb-nm">Tool A<small>Chat &amp; AI built on WhatsApp</small></p><span class="cb-strip"><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#l-ai"/></svg></span><span class="cb-t cb-p" role="img" aria-label="Partly"><svg><use href="#l-order"/></svg><b></b></span><span class="cb-t cb-n" role="img" aria-label="Not found on public pages"><svg><use href="#l-photo"/></svg></span><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#l-bc"/></svg></span><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#l-dash"/></svg></span></span><span class="cb-tot"><b>5</b>/10</span></div><div class="cb-row"><p class="cb-nm">Tool B<small>CRM with a chat inbox</small></p><span class="cb-strip"><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#l-ai"/></svg></span><span class="cb-t cb-p" role="img" aria-label="Partly"><svg><use href="#l-order"/></svg><b></b></span><span class="cb-t cb-n" role="img" aria-label="Not found on public pages"><svg><use href="#l-photo"/></svg></span><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#l-bc"/></svg></span><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#l-dash"/></svg></span></span><span class="cb-tot"><b>8</b>/10</span></div><div class="cb-row"><p class="cb-nm">Tool C<small>Selling through WhatsApp</small></p><span class="cb-strip"><span class="cb-t cb-p" role="img" aria-label="Partly"><svg><use href="#l-ai"/></svg><b></b></span><span class="cb-t cb-p" role="img" aria-label="Partly"><svg><use href="#l-order"/></svg><b></b></span><span class="cb-t cb-n" role="img" aria-label="Not found on public pages"><svg><use href="#l-photo"/></svg></span><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#l-bc"/></svg></span><span class="cb-t cb-y" role="img" aria-label="Yes"><svg><use href="#l-dash"/></svg></span></span><span class="cb-tot"><b>3</b>/10</span></div></div><div class="cb-us"><div class="cb-row us"><p class="cb-nm"><svg class="cb-spark"><use href="#l-ai"/></svg><span class="bw">Tumbuh<span class="pw">Chat</span></span></p><span class="cb-strip"><span class="cb-t cb-y us" role="img" aria-label="Yes"><svg><use href="#l-ai"/></svg></span><span class="cb-t cb-y us" role="img" aria-label="Yes"><svg><use href="#l-order"/></svg></span><span class="cb-t cb-y us" role="img" aria-label="Yes"><svg><use href="#l-photo"/></svg></span><span class="cb-t cb-y us" role="img" aria-label="Yes"><svg><use href="#l-bc"/></svg></span><span class="cb-t cb-y us" role="img" aria-label="Yes"><svg><use href="#l-dash"/></svg></span></span><span class="cb-tot"><b>10</b>/10</span></div></div><p class="cb-totl">Features available (out of 10)</p></div>
+    </div><div class="cb-rs">
+      <div class="cb-l"><p class="cb-no">03</p><h3>Pricing</h3><ul class="cb-list"><li><span class="cb-li"><svg class="ri"><use href="#l-month"/></svg></span>Monthly payment</li><li><span class="cb-li"><svg class="ri"><use href="#l-year"/></svg></span>Annual plan, per month</li><li><span class="cb-li"><svg class="ri"><use href="#l-seats"/></svg></span>Seats &amp; cancellation</li></ul></div>
+      <div class="cb-card"><div class="cb-oth"><div class="cb-row cb-pr"><p class="cb-nm">Tool A<small>Chat &amp; AI built on WhatsApp</small></p><div class="cb-pv"><p class="cb-m"><span class="cb-bar from"><i style="width:100.0%"></i></span><b>from Rp&nbsp;930,000</b></p><p class="cb-py"><svg class="ri"><use href="#l-year"/></svg>from Rp&nbsp;740,000</p><p class="cb-ps"><svg class="ri"><use href="#l-seats"/></svg>3+ seats · no refunds</p></div></div><div class="cb-row cb-pr"><p class="cb-nm">Tool B<small>CRM with a chat inbox</small></p><div class="cb-pv"><p class="cb-m"><span class="cb-bar none"></span><b>Annual only</b></p><p class="cb-py"><svg class="ri"><use href="#l-year"/></svg>Rp&nbsp;1,800,000</p><p class="cb-ps"><svg class="ri"><use href="#l-seats"/></svg>3 seats · 1-year minimum</p></div></div><div class="cb-row cb-pr"><p class="cb-nm">Tool C<small>Selling through WhatsApp</small></p><div class="cb-pv"><p class="cb-m"><span class="cb-bar from"><i style="width:91.4%"></i></span><b>from Rp&nbsp;850,000</b></p><p class="cb-py"><svg class="ri"><use href="#l-year"/></svg>Not listed</p><p class="cb-ps"><svg class="ri"><use href="#l-seats"/></svg>3+ seats · 6-month minimum</p></div></div></div><div class="cb-us"><div class="cb-row cb-pr us"><p class="cb-nm"><svg class="cb-spark"><use href="#l-ai"/></svg><span class="bw">Tumbuh<span class="pw">Chat</span></span></p><div class="cb-pv"><p class="cb-m"><span class="cb-bar"><i style="width:14.9%"></i></span><b>Rp&nbsp;139,000</b></p><p class="cb-py"><svg class="ri"><use href="#l-year"/></svg>Rp&nbsp;111,200</p><p class="cb-ps"><svg class="ri"><use href="#l-seats"/></svg>5 seats · cancel any time</p></div></div></div></div>
+    </div>
+    <div class="cb-foot"><ul class="leg"><li><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i>Yes</li><li><i class="mk mk-p" role="img" aria-label="Partly"></i>Partly</li><li><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i>Not found on public pages</li></ul><p class="note">Checked against public websites and pricing pages, November 2026. Prices exclude VAT (PPN).</p></div>
+  </div>
+</section>
+
+<div class="sh-lab" id="C"><b>案C</b><span class="nm">うちの柱 vs 他3社の柱（見出しを左に固定）型</span><span class="ref">お手本：<a href="https://majoo.id/" target="_blank" rel="noopener">majoo</a>（自社と他社の比較表：自社の列だけ角丸の枠で縦に囲む）</span><span class="how">効いている技法：列を「うちの柱」と「他3社の柱」の2本にまとめ、うちの柱だけ白地＋紫の枠で表の上下にはみ出させる。うちの記号は大きく紫、他社は小さく灰。見出し・凡例・注記は左に寄せて固定し、表は記号だけに専念させる。</span></div>
+<section class="cand cC">
+  <div class="w cc-grid">
+    <div class="cc-side">
+      <p class="eb">Compare</p><h2>Five channels in one inbox,<br> and chats that turn into orders.</h2><p class="cc-lead">Chat features compared with three tools sold in Indonesia, based on <span class="nb">their websites and pricing pages.</span></p>
+      <ul class="cc-keys"><li><b>Tool A</b>Chat &amp; AI built on WhatsApp</li><li><b>Tool B</b>CRM with a chat inbox</li><li><b>Tool C</b>Selling through WhatsApp</li></ul>
+      <ul class="leg"><li><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i>Yes</li><li><i class="mk mk-p" role="img" aria-label="Partly"></i>Partly</li><li><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i>Not found on public pages</li></ul>
+      <p class="note">Checked against public websites and pricing pages, November 2026. Prices exclude VAT (PPN).</p>
+    </div>
+    <div class="cc-main"><p class="hint">Swipe to compare →</p><div class="cc-scroll"><div class="cc-t"><i class="cc-pillar us"></i><i class="cc-pillar ot"></i><div class="cc-r cc-hd"><span class="cc-lab"></span><span class="cc-us"><span class="cc-logo"><span class="bw">Tumbuh<span class="pw">Chat</span></span></span></span><span class="cc-ot"><span>Tool A</span><span>Tool B</span><span>Tool C</span></span></div><div class="cc-r cc-gt"><span class="cc-lab">One inbox for five channels</span><span class="cc-us"></span><span class="cc-ot"></span></div><div class="cc-r"><span class="cc-lab"><svg class="ri"><use href="#ch-wa"/></svg>WhatsApp</span><span class="cc-us"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span class="cc-ot"><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span></span></div><div class="cc-r"><span class="cc-lab"><svg class="ri"><use href="#ch-ig"/></svg>Instagram</span><span class="cc-us"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span class="cc-ot"><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-p" role="img" aria-label="Partly"></i></span></span></div><div class="cc-r"><span class="cc-lab"><svg class="ri"><use href="#ch-tt"/></svg>TikTok Shop chat</span><span class="cc-us"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span class="cc-ot"><span><i class="mk mk-p" role="img" aria-label="Partly"></i></span><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-p" role="img" aria-label="Partly"></i></span></span></div><div class="cc-r"><span class="cc-lab"><svg class="ri"><use href="#ch-sp"/></svg>Shopee chat</span><span class="cc-us"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span class="cc-ot"><span><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></span><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></span></span></div><div class="cc-r"><span class="cc-lab"><svg class="ri"><use href="#ch-tp"/></svg>Tokopedia chat</span><span class="cc-us"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span class="cc-ot"><span><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></span><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></span></span></div><div class="cc-r cc-gt"><span class="cc-lab">Replies, orders and broadcasts</span><span class="cc-us"></span><span class="cc-ot"></span></div><div class="cc-r"><span class="cc-lab"><svg class="ri"><use href="#l-ai"/></svg>AI drafts and sends replies</span><span class="cc-us"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span class="cc-ot"><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-p" role="img" aria-label="Partly"></i></span></span></div><div class="cc-r"><span class="cc-lab"><svg class="ri"><use href="#l-order"/></svg>Draft orders from chat</span><span class="cc-us"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span class="cc-ot"><span><i class="mk mk-p" role="img" aria-label="Partly"></i></span><span><i class="mk mk-p" role="img" aria-label="Partly"></i></span><span><i class="mk mk-p" role="img" aria-label="Partly"></i></span></span></div><div class="cc-r"><span class="cc-lab"><svg class="ri"><use href="#l-photo"/></svg>Reads the amount from a transfer photo</span><span class="cc-us"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span class="cc-ot"><span><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></span><span><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></span><span><i class="mk mk-n" role="img" aria-label="Not found on public pages"></i></span></span></div><div class="cc-r"><span class="cc-lab"><svg class="ri"><use href="#l-bc"/></svg>WhatsApp broadcast</span><span class="cc-us"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span class="cc-ot"><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span></span></div><div class="cc-r"><span class="cc-lab"><svg class="ri"><use href="#l-dash"/></svg>Daily dashboard</span><span class="cc-us"><i class="mk mk-y us" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span class="cc-ot"><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span><span><i class="mk mk-y" role="img" aria-label="Yes"><svg><use href="#ui-check"/></svg></i></span></span></div><div class="cc-r cc-tot"><span class="cc-lab">Features available (out of 10)</span><span class="cc-us"><b>10</b></span><span class="cc-ot"><span><b>5</b></span><span><b>8</b></span><span><b>3</b></span></span></div><div class="cc-r cc-gt"><span class="cc-lab">Pricing</span><span class="cc-us"></span><span class="cc-ot"></span></div><div class="cc-r cc-pr"><span class="cc-lab"><svg class="ri"><use href="#l-month"/></svg>Monthly payment</span><span class="cc-us">Rp&nbsp;139,000</span><span class="cc-ot"><span>from Rp&nbsp;930,000</span><span>Annual only</span><span>from Rp&nbsp;850,000</span></span></div><div class="cc-r cc-pr"><span class="cc-lab"><svg class="ri"><use href="#l-year"/></svg>Annual plan, per month</span><span class="cc-us">Rp&nbsp;111,200</span><span class="cc-ot"><span>from Rp&nbsp;740,000</span><span>Rp&nbsp;1,800,000</span><span>Not listed</span></span></div><div class="cc-r cc-pr"><span class="cc-lab"><svg class="ri"><use href="#l-seats"/></svg>Seats &amp; cancellation</span><span class="cc-us">5 seats · cancel any time</span><span class="cc-ot"><span>3+ seats · no refunds</span><span>3 seats · 1-year minimum</span><span>3+ seats · 6-month minimum</span></span></div><div class="cc-r cc-ft"><span class="cc-lab"></span><span class="cc-us"></span><span class="cc-ot"></span></div></div></div></div>
+  </div>
+</section>
+
+<p class="sh-end">候補は Chat の英語原稿（compare）の値だけで描いています（競合は匿名の Tool A/B/C のまま）。案Bの棒は月払いの値段に比例（「from」は下限なので先を薄く）。色は製品ごとに --p だけ差し替わります。</p>
+
+<script>
+// 画面に入ったら .go を付ける（動きの開始）。?shot=1 と動きを減らす設定では最初から最終の形
+(function(){
+  var still = document.documentElement.classList.contains('shot') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.STILL = still;
+  var els = document.querySelectorAll('[data-go]');
+  if (still || !('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('go'); }); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }); }, { threshold: .25 });
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+
+</script>
+</body>
+</html>

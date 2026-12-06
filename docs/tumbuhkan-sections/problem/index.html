@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tumbuhkan 節の候補：困りごと（problem）</title>
+<script>if(/[?&]shot=1/.test(location.search))document.documentElement.classList.add('shot')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== 比べるための枠（ここは全節で同じ。触らない） ===== */
+:root{--sh-bg:#111;--sh-ink:#eee;--sh-mute:#9a9aa3;--sh-line:#2a2a30;--sh-sig:#ffb547}
+*,::before,::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--sh-bg);color:var(--sh-ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.sh-top{padding:28px clamp(16px,3.4vw,52px) 22px}
+.sh-top a.back{font-size:13px;color:var(--sh-mute);text-decoration:none}
+.sh-top h1{margin:10px 0 6px;font:700 22px/1.4 "Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-top p{margin:0;font-size:14px;line-height:1.8;color:#c9c9cf;font-family:"Hiragino Sans",sans-serif}
+.sh-top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sh-top nav a{font-size:13px;padding:7px 14px;border:1px solid #3a3a40;border-radius:99px;color:#ddd;text-decoration:none}
+.sh-now{padding:0 clamp(16px,3.4vw,52px) 28px}
+.sh-now details{border:1px solid var(--sh-line);border-radius:10px;padding:12px 16px}
+.sh-now summary{cursor:pointer;font-size:13px;color:var(--sh-mute)}
+.sh-now img{display:block;width:100%;max-width:1100px;margin-top:12px;border-radius:6px}
+.sh-lab{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:10px clamp(16px,3.4vw,52px);background:#000;border-top:1px solid var(--sh-line);font-size:13px;line-height:1.6;font-family:"Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-lab b{font:700 17px "Inter Tight";color:var(--sh-sig)}
+.sh-lab .nm{font-weight:700;color:#fff}
+.sh-lab .ref{color:var(--sh-mute)}
+.sh-lab .ref a{color:#cfcfd6}
+.sh-lab .how{color:#bdbdc4;flex-basis:100%}
+.sh-end{padding:40px clamp(16px,3.4vw,52px);color:var(--sh-mute);font-size:13px}
+
+/* ===== Tumbuhkan の見た目（kit.css と同じ値。候補の中で使う） ===== */
+.cand{--p:#5b4fd6;--p-ink:#443ba4;--p-soft:color-mix(in srgb,var(--p) 11%,#fff);--p-wash:color-mix(in srgb,var(--p) 6%,#fff);--p-line:color-mix(in srgb,var(--p) 15%,#fff);--p-dark:color-mix(in srgb,var(--p) 22%,#0e0c1c);
+  --act:#ffb547;--act-ink:#1f1a0e;--ink:#16161d;--ink-2:#4a4a55;--ink-3:#686873;--line:#e7e7ec;--bg:#fff;--bg-2:#fafafb;
+  --f:"Plus Jakarta Sans",system-ui,sans-serif;--f-logo:"Inter Tight","Plus Jakarta Sans",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.65;position:relative;overflow:clip}
+.cand *{margin:0;padding:0}
+/* 候補ごとの CSS は .cA / .cB / .cC の下に書く（他の案に漏らさない） */
+@media (prefers-reduced-motion:reduce){.cand *,.cand *::before,.cand *::after{animation:none!important;transition:none!important}}
+
+/* ===== 3案で共通に使う製品のかけら（kit.css の値を写した物） ===== */
+.cand{--p-tint:color-mix(in srgb,var(--p) 24%,#fff);--bad:#c2352b;--bad-bg:#fdecec;--ok:#0b7230;--ok-bg:#e6f6ec;--sh:0 1px 2px rgba(20,20,40,.04),0 12px 32px -12px rgba(30,24,90,.16)}
+.shot .cand *,.shot .cand *::before,.shot .cand *::after{animation:none!important;transition:none!important}
+.cand .ci{width:18px;height:18px;flex:none;display:block}
+.cand .av{position:relative;flex:none;display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.cand .av i{display:block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.03em;line-height:30px;text-align:center;color:#fff}
+.cand .av--a{background:linear-gradient(145deg,#f59a7f,#e2654a)}.cand .av--b{background:linear-gradient(145deg,#6cb8ee,#2f86cc)}
+.cand .av--c{background:linear-gradient(145deg,#c29bea,#9161cf)}.cand .av--d{background:linear-gradient(145deg,#f4c35e,#d9971f)}
+.cand .av--e{background:linear-gradient(145deg,#5fcb9f,#2a9a6c)}
+.cand .eyb{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--p-ink)}
+.cand .nb{white-space:nowrap}
+@media (max-width:600px){.cand .nb{white-space:normal}}
+.cand .badge{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font:800 11.5px/1 var(--f-logo);font-style:normal}
+
+/* =================================================================
+   案A 散らかった画面のかけら
+   ================================================================= */
+.cA{padding:120px 24px 128px}
+.cA .pa-head{max-width:1080px;margin:0 auto;text-align:center}
+.cA h2{margin-top:16px;font-size:clamp(34px,4.6vw,62px);line-height:1.06;font-weight:800;letter-spacing:-.032em}
+.cA .lead{max-width:640px;margin:22px auto 0;font-size:19px;line-height:1.6;color:var(--ink-2)}
+.cA .pa-fit{max-width:1200px;margin:72px auto 0}
+.cA .pa-desk{position:relative;width:1200px;height:660px;transform-origin:0 0}
+.cA .pa-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cA .pa-lines path{fill:none;stroke:#b9b9c6;stroke-width:1.5;stroke-dasharray:5 6;stroke-linecap:round;animation:paFlow 2.4s linear infinite}
+@keyframes paFlow{to{stroke-dashoffset:-22}}
+.cA .pa-cl{position:absolute}
+.cA .pa-c1{left:0;top:0;width:430px;height:640px}
+.cA .pa-c2{left:470px;top:0;width:300px;height:640px}
+.cA .pa-c3{left:800px;top:0;width:400px;height:640px}
+.cA .pa-it{position:absolute;left:var(--x);top:var(--y)}
+/* 5つのアプリの窓 */
+.cA .pa-app{width:262px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.07),0 14px 30px -16px rgba(30,24,90,.3);overflow:hidden}
+.cA .pa-app__bar{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#f6f6f8;border-bottom:1px solid var(--line);font-size:12.5px}
+.cA .pa-app__bar b{font-weight:700;margin-right:auto}
+.cA .pa-app__row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 10px;font-size:12.5px;line-height:1.3}
+.cA .pa-app__row p{min-width:0}
+.cA .pa-app__row b{display:block;font-size:12.5px}
+.cA .pa-app__row span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink-3)}
+.cA .pa-app__row em{font-style:normal;font-size:11px;font-weight:700;color:var(--ink-3);align-self:start}
+.cA .pa-app__row em.late{padding:1px 6px;border-radius:6px;background:var(--bad-bg);color:var(--bad)}
+.cA .pa-app .badge .n1{display:none}
+.cA .pa-app--hit .badge{animation:paHit 6s ease-in-out infinite}
+@keyframes paHit{0%,58%{transform:scale(1)}62%{transform:scale(1.3)}68%,100%{transform:scale(1)}}
+/* 同じ質問の吹き出し */
+.cA .pa-q{display:flex;align-items:center;gap:8px;padding:9px 14px 9px 9px;border-radius:16px 16px 16px 5px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.08),0 10px 22px -14px rgba(30,24,90,.3);font-size:15px;font-weight:600;white-space:nowrap;animation:paPop 7s ease-in-out infinite;animation-delay:var(--d)}
+.cA .pa-q .ci{width:20px;height:20px}
+@keyframes paPop{0%{opacity:0;transform:translateY(8px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+/* 表計算と振込の控え */
+.cA .pa-sheet{width:400px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.08),0 18px 36px -18px rgba(30,24,90,.32);overflow:hidden;font-size:11.5px}
+.cA .pa-sheet__bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#f6f6f8;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink-2)}
+.cA .pa-sheet__bar i{width:9px;height:9px;border-radius:50%;background:#dadae0}
+.cA .pa-sheet__bar span{margin-left:8px}
+.cA .pa-sheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cA .pa-sheet th,.cA .pa-sheet td{height:30px;padding:0 8px;border-right:1px solid #eeeef2;border-bottom:1px solid #eeeef2;text-align:left;white-space:nowrap;overflow:hidden}
+.cA .pa-sheet th{background:#fafafb;font-weight:700;color:var(--ink-3)}
+.cA .pa-sheet td i{display:block;height:7px;border-radius:4px;background:#ececf1}
+.cA .pa-sheet tr.typing td{background:var(--p-wash);color:var(--ink);font-weight:600}
+.cA .pa-type{display:inline-block;vertical-align:bottom;overflow:hidden;white-space:nowrap;animation:paType 6s steps(18) infinite}
+.cA .pa-caret{display:inline-block;width:1.5px;height:13px;margin-left:1px;vertical-align:-2px;background:var(--p);animation:paBlink 1s steps(1) infinite}
+@keyframes paType{0%{max-width:0}55%,100%{max-width:100%}}
+@keyframes paBlink{50%{opacity:0}}
+.cA .pa-bubble{max-width:250px;padding:10px 13px;border-radius:15px 15px 15px 5px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.08),0 12px 26px -16px rgba(30,24,90,.3);font-size:13.5px;line-height:1.45}
+.cA .pa-bubble small{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px;font-weight:700;color:var(--ink-3)}
+.cA .pa-bubble small .ci{width:14px;height:14px}
+.cA .pa-rcpt{width:168px;padding:14px 14px 12px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.08),0 18px 34px -16px rgba(30,24,90,.34);transform:rotate(0deg)}
+.cA .pa-rcpt__ok{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 8px;border-radius:50%;background:var(--ok-bg);color:var(--ok);font-weight:800}
+.cA .pa-rcpt p{text-align:center;font-size:11px;font-weight:700;color:var(--ink-3)}
+.cA .pa-rcpt b{display:block;margin:2px 0 10px;text-align:center;font:800 19px/1.2 var(--f-logo);letter-spacing:-.01em}
+.cA .pa-rcpt i{display:block;height:6px;margin-top:6px;border-radius:4px;background:#ececf1}
+.cA .pa-rcpt i:nth-of-type(2){width:72%}
+.cA .pa-rcpt__look{position:absolute;right:-16px;bottom:-14px;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:rgba(255,255,255,.5);animation:paLook 5s ease-in-out infinite}
+.cA .pa-rcpt__look::after{content:"";position:absolute;right:-13px;bottom:-9px;width:14px;height:4px;border-radius:3px;background:var(--ink);transform:rotate(42deg)}
+@keyframes paLook{0%,100%{transform:translate(0,0)}35%{transform:translate(-70px,-60px)}65%{transform:translate(-30px,-96px)}}
+/* 評価が下がる札 */
+.cA .pa-rate{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.08),0 14px 30px -16px rgba(30,24,90,.3);font-size:12.5px;white-space:nowrap}
+.cA .pa-rate p{line-height:1.3}
+.cA .pa-rate b{display:block;font-size:13px}
+.cA .pa-stars{color:#e8a317;letter-spacing:1px;font-size:14px}
+.cA .pa-stars s{text-decoration:none;color:#d8d8de}
+.cA .pa-down{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bad-bg);color:var(--bad);font-weight:800}
+.cA .pa-slow{padding:2px 8px;border-radius:6px;background:var(--bad-bg);color:var(--bad);font-weight:800;font-size:11.5px}
+/* 3つの困りごとの見出し（絵の中に置く） */
+.cA .pa-lab{max-width:300px}
+.cA .pa-lab .tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.cA .pa-lab b{display:block;margin-top:10px;font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+@media (max-width:759px){
+  .cA{padding:80px 20px 88px}
+  .cA .lead{font-size:17px}
+  .cA .pa-fit{margin-top:44px}
+  .cA .pa-desk{width:auto;height:auto;display:grid;gap:34px}
+  .cA .pa-lines{display:none}
+  .cA .pa-cl{position:relative;left:auto;top:auto;width:auto}
+  .cA .pa-c1{height:520px}.cA .pa-c2{height:440px}.cA .pa-c3{height:640px}
+  .cA .pa-c1 .pa-app{margin-top:104px}
+  .cA .pa-c3 .pa-rate{display:none}
+  .cA .pa-sheet td:first-child{font-size:11px}
+  .cA .pa-it{left:var(--mx,var(--x));top:var(--my,var(--y))}
+  .cA .pa-sheet{width:330px}
+  .cA .pa-sheet th:nth-child(4),.cA .pa-sheet td:nth-child(4){display:none}
+  .cA .pa-lab b{font-size:22px}
+}
+
+/* =================================================================
+   案B 1本の線と3つの結び目
+   ================================================================= */
+.cB{padding:112px 24px 120px;background:var(--bg-2)}
+.cB .pb-box{max-width:1200px;margin:0 auto;border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.cB .pb-head{padding:80px 40px 0;text-align:center}
+.cB h2{margin-top:16px;font-size:clamp(34px,4.6vw,62px);line-height:1.06;font-weight:800;letter-spacing:-.032em}
+.cB h2 .g{color:#8b8b96}
+.cB .pb-bandwrap{position:relative;margin-top:30px}
+.cB .pb-band{position:relative;width:1200px;height:300px;transform-origin:0 0}
+.cB .pb-band svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cB .rope-o{fill:none;stroke:#cdcdd7;stroke-width:15;stroke-linecap:round;stroke-linejoin:round}
+.cB .rope-i{fill:none;stroke:#f5f5f8;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.cB .rope-h{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transform:translate(-1.5px,-2.5px);opacity:.9}
+.cB .rope-draw{stroke-dasharray:1;stroke-dashoffset:0;animation:pbDraw 3.2s cubic-bezier(.6,.1,.3,1) both}
+@keyframes pbDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.cB .lead-line{fill:none;stroke:#c4c4ce;stroke-width:1.2}
+.cB .pb-o{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);animation:pbBob 5s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes pbBob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.cB .pb-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.06),0 10px 20px -10px rgba(30,24,90,.35)}
+.cB .pb-ic .ci{width:26px;height:26px}
+.cB .pb-ic .badge{position:absolute;right:-8px;top:-8px;min-width:20px;height:18px;font-size:10.5px}
+.cB .pb-q{padding:7px 13px;border-radius:14px 14px 14px 4px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.07),0 10px 20px -12px rgba(30,24,90,.35);font-size:14px;font-weight:700;white-space:nowrap}
+.cB .pb-cell{padding:6px 11px;border-radius:9px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.08),0 10px 20px -12px rgba(30,24,90,.35);font-size:12.5px;font-weight:700;white-space:nowrap}
+.cB .pb-cell small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.cB .pb-cell em{font-style:normal;margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--bad-bg);color:var(--bad);font-size:11px}
+.cB .pb-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:0 40px 64px}
+.cB .pb-col{position:relative;padding:4px 0 0 22px;border-left:1.2px solid #c4c4ce}
+.cB .pb-col .tag{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--p-ink)}
+.cB .pb-col h3{margin-top:10px;font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.cB .pb-col p{margin-top:12px;font-size:16.5px;line-height:1.65;color:var(--ink-2)}
+.cB .pb-win{display:none}
+.cB .pb-bar{padding:30px 40px;background:var(--ink);color:#fff;text-align:center;font-size:20px;line-height:1.55;font-weight:600;letter-spacing:-.005em}
+.cB .pb-bar p{max-width:880px;margin:0 auto}
+.cB .pb-bar .warn{color:var(--act)}
+@media (max-width:759px){
+  .cB{padding:64px 14px 72px}
+  .cB .pb-box{border-radius:22px}
+  .cB .pb-head{padding:56px 22px 0}
+  .cB .pb-bandwrap{display:none}
+  .cB .pb-cols{grid-template-columns:1fr;gap:8px;padding:12px 22px 40px}
+  .cB .pb-col{border-left:0;padding:0}
+  .cB .pb-win{display:block;position:relative;height:230px;margin:0 -22px 18px;overflow:hidden}
+  .cB .pb-win .pb-band{position:absolute;top:-20px}
+  .cB .pb-col h3{font-size:23px}
+  .cB .pb-bar{padding:26px 22px;font-size:17px;text-align:left}
+}
+
+/* =================================================================
+   案C 前と後の対照表
+   ================================================================= */
+.cC{padding:120px 24px 128px}
+.cC .pc-in{max-width:1200px;margin:0 auto}
+.cC .pc-head{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:24px 56px;align-items:end}
+.cC .pc-head > div{grid-column:1/-1}
+.cC h2{margin-top:16px;font-size:clamp(34px,4.3vw,58px);line-height:1.06;font-weight:800;letter-spacing:-.032em}
+.cC .lead{grid-column:1;max-width:640px;font-size:19px;line-height:1.6;color:var(--ink-2)}
+.cC .pc-t{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);column-gap:30px;margin-top:64px}
+.cC .pc-t > div{position:relative;padding:28px 34px}
+.cC .L{background:#f3f3f6}
+.cC .R{background:#fff;box-shadow:inset 2px 0 0 var(--p),inset -2px 0 0 var(--p)}
+.cC .hL{border-radius:22px 22px 0 0}
+.cC .hR{border-radius:22px 22px 0 0;box-shadow:inset 2px 0 0 var(--p),inset -2px 0 0 var(--p),inset 0 2px 0 var(--p)}
+.cC .L.last{border-radius:0 0 22px 22px}
+.cC .R.last{border-radius:0 0 22px 22px;box-shadow:inset 2px 0 0 var(--p),inset -2px 0 0 var(--p),inset 0 -2px 0 var(--p)}
+.cC .pc-t > .row::before{content:"";position:absolute;left:34px;right:34px;top:0;height:1px;background:#e2e2e8}
+.cC .pc-t > .R.row::before{background:var(--p-line)}
+.cC .hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:30px}
+.cC .hd h3{font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-right:auto}
+.cC .hR h3{color:var(--p-ink)}
+.cC .hR h3 .bw{letter-spacing:0;text-transform:none;font:800 18px var(--f-logo)}
+.cC .hR h3 .bw span{color:var(--p)}
+.cC .boxes{display:flex;gap:8px}
+.cC .box{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.07),0 6px 14px -8px rgba(30,24,90,.3)}
+.cC .box .ci{width:22px;height:22px}
+.cC .box .badge{position:absolute;right:-8px;top:-8px;min-width:20px;height:18px;font-size:10.5px}
+.cC .box--tick .badge{animation:pcTick 5s steps(1) infinite}
+@keyframes pcTick{0%,40%{transform:scale(1)}42%{transform:scale(1.28)}46%,100%{transform:scale(1)}}
+.cC .one{display:flex;align-items:center;gap:0;padding:7px 12px 7px 9px;border-radius:12px;background:var(--p-wash);box-shadow:inset 0 0 0 1.5px var(--p-line)}
+.cC .one .ci{width:22px;height:22px;margin-right:-5px;padding:2px;border-radius:7px;background:#fff;box-shadow:0 0 0 1.5px var(--p-wash)}
+.cC .one b{margin-left:14px;font-size:13.5px;color:var(--p-ink)}
+.cC .pc-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px}
+.cC .mk{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-weight:800;font-size:15px}
+.cC .L .mk{background:#e3e3e9;color:var(--ink-3)}
+.cC .R .mk{background:var(--p);color:#fff}
+.cC .L .tag{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--bad)}
+.cC .L h4{margin-top:6px;font-size:23px;line-height:1.22;font-weight:800;letter-spacing:-.02em}
+.cC .L p{margin-top:9px;font-size:16.5px;line-height:1.62;color:var(--ink-2)}
+.cC .R .nm{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--p-ink)}
+.cC .R h4{margin-top:6px;font-size:21px;line-height:1.3;font-weight:700;letter-spacing:-.015em}
+.cC .arr{position:absolute;left:-30px;top:50%;z-index:2;display:grid;place-items:center;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--p);color:var(--p);font-weight:800;font-size:15px;transform:translateX(-50%);animation:pcNudge 2.8s ease-in-out infinite}
+.cC .arr{left:-15px;transform:none}
+@keyframes pcNudge{0%,100%{translate:0 0}50%{translate:4px 0}}
+.cC .ui{margin-top:16px}
+.cC .ui-rows{display:grid;gap:6px;max-width:340px}
+.cC .ui-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 14px -10px rgba(30,24,90,.25);font-size:13px;line-height:1.3}
+.cC .ui-row .ci{width:16px;height:16px}
+.cC .ui-row b{margin-right:auto;font-size:13px}
+.cC .w{font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.cC .w--late{background:var(--bad-bg);color:var(--bad)}.cC .w--soon{background:#fff3dc;color:#9a6200}
+.cC .seg{display:inline-flex;padding:3px;border-radius:11px;background:#f1f1f4}
+.cC .seg span{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink-3)}
+.cC .seg .on{background:#fff;color:var(--p-ink);box-shadow:0 1px 3px rgba(20,20,40,.14),inset 0 0 0 1.5px var(--p)}
+.cC .rc{display:flex;align-items:center;gap:10px;max-width:360px;padding:7px 7px 7px 12px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 14px -10px rgba(30,24,90,.25);font-size:13px}
+.cC .rc span{margin-right:auto;color:var(--ink-2);white-space:nowrap}
+.cC .rc span b{color:var(--ink)}
+.cC .rc i{font-style:normal;padding:6px 12px;border-radius:8px;background:var(--p);color:#fff;font-weight:700;font-size:12.5px;white-space:nowrap}
+@media (max-width:899px){
+  .cC{padding:80px 18px 88px}
+  .cC .pc-head{grid-template-columns:1fr;gap:18px}
+  .cC .lead{font-size:17px}
+  .cC .pc-t{grid-template-columns:1fr;margin-top:40px}
+  .cC .pc-t > div{padding:22px 22px}
+  .cC .hR{display:none}
+  .cC .hL{padding-bottom:6px}
+  .cC .hd{padding-bottom:16px}
+  .cC .pc-t > .row::before{display:none}
+  .cC .L.row{border-radius:18px 18px 0 0;margin-top:14px}
+  .cC .R.row{border-radius:0 0 18px 18px;box-shadow:inset 0 0 0 2px var(--p)!important}
+  .cC .hL + .L.row{margin-top:0}
+  .cC .hL{border-radius:18px;background:transparent;padding:0 0 8px}
+  .cC .L.last{border-radius:18px 18px 0 0}
+  .cC .arr{left:50%;top:-15px;margin:0 0 0 -15px;transform:rotate(90deg)}
+  .cC .L h4{font-size:21px}
+  .cC .R h4{font-size:19px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="pbSh" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1e185a" flood-opacity=".13"/></filter>
+    <linearGradient id="g-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient>
+    <symbol id="ch-wa" viewBox="0 0 24 24"><path fill="#25D366" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.2 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2z"/><path fill="#fff" d="M9.2 7.3c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.2 5 4.4c2.5 1 3 .8 3.5.7s1.7-.7 1.9-1.4.2-1.2.2-1.4-.3-.2-.6-.4-1.7-.8-2-.9-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6 0a6.8 6.8 0 0 1-3.4-3c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5c-.1-.1-.5-1.4-.7-1.9z"/></symbol>
+    <symbol id="ch-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g-ig)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="8" r="1" fill="#fff"/></symbol>
+    <symbol id="ch-tt" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111"/><g fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#fff"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#fff"/></g></symbol>
+    <symbol id="ch-sp" viewBox="0 0 24 24"><path d="M8.3 7.6a3.7 3.7 0 0 1 7.4 0" fill="none" stroke="#EE4D2D" stroke-width="1.9"/><path d="M4.2 7.4h15.6l-1 12.3a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" fill="#EE4D2D"/><text x="12" y="17.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="9.5" fill="#fff">S</text></symbol>
+    <symbol id="ch-tp" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#03AC0E"/><path d="M9.6 9.6a2.4 2.4 0 0 1 4.8 0" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M6.6 9.4h10.8l-1 8.2a1.5 1.5 0 0 1-1.5 1.3H9.1a1.5 1.5 0 0 1-1.5-1.3z" fill="#fff"/><circle cx="10.3" cy="13.6" r="1.25" fill="#03AC0E"/><circle cx="13.7" cy="13.6" r="1.25" fill="#03AC0E"/></symbol>
+  </defs>
+</svg>
+
+<header class="sh-top">
+  <a class="back" href="../">← 節の一覧</a>
+  <h1>困りごと（problem）— 3案</h1>
+  <p>今の弱い所：暗い帯に同じ白いカード3枚。小さな絵と小さな文字で、困りごとの切実さが出ていない。</p>
+  <nav><a href="#A">案A 散らかった画面のかけら</a><a href="#B">案B 1本の線と3つの結び目</a><a href="#C">案C 前と後の対照表</a></nav>
+</header>
+<div class="sh-now"><details><summary>今の節を見る</summary><img src="now.jpg" alt="今の節"></details></div>
+
+<!-- ============================== 案A ============================== -->
+<div class="sh-lab" id="A"><b>案A</b><span class="nm">散らかった画面のかけら型</span><span class="ref">お手本：<a href="https://ramp.com/" target="_blank" rel="noopener">Ramp</a>（https://ramp.com/）</span><span class="how">効いている技法：別々の画面のかけらを傾けずに散らし、点線の曲線でつないで「つながっていない仕事の山」を1枚の図にする。困りごと3つの見出しは、絵の塊の角に黒い札で置く。</span></div>
+<section class="cand cA">
+  <div class="pa-head">
+    <p class="eyb">The problem</p>
+    <h2>Buyers ask in five apps.<br>The ones you miss buy elsewhere.</h2>
+    <p class="lead">Buyers message several shops at once and compare while they wait. When a reply is slow, they order from someone else — and your reply&#8209;speed badge and <span class="nb">shop rating drop too.</span></p>
+  </div>
+  <div class="pa-fit">
+    <div class="pa-desk" aria-hidden="false">
+      <svg class="pa-lines" viewBox="0 0 1200 660" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M262 58 C 380 40, 440 110, 506 146"/>
+        <path d="M380 302 C 430 300, 450 268, 478 262"/>
+        <path d="M300 404 C 360 420, 440 400, 498 382"/>
+        <path d="M748 205 C 790 170, 800 116, 828 98"/>
+        <path d="M806 232 C 760 300, 760 420, 800 432"/>
+        <path d="M1030 470 C 1040 456, 1040 448, 1040 446"/>
+      </svg>
+
+      <div class="pa-cl pa-c1">
+        <div class="pa-it pa-app" style="--x:0px;--y:24px;--mx:0px;--my:0px">
+          <div class="pa-app__bar"><svg class="ci"><use href="#ch-wa"/></svg><b>WhatsApp</b><i class="badge">19</i></div>
+          <div class="pa-app__row"><span class="av av--b"><i>AN</i></span><p><b>Andi Nugroho</b><span>OK, I’ll take 3</span></p><em>2 min</em></div>
+        </div>
+        <div class="pa-it pa-app" style="--x:96px;--y:104px;--mx:56px;--my:74px">
+          <div class="pa-app__bar"><svg class="ci"><use href="#ch-ig"/></svg><b>Instagram</b><i class="badge">10</i></div>
+          <div class="pa-app__row"><span class="av av--c"><i>VP</i></span><p><b>Vina Pratama</b><span>Can you ship to Bekasi?</span></p><em>5 min</em></div>
+        </div>
+        <div class="pa-it pa-app" style="--x:20px;--y:186px;--mx:10px;--my:150px">
+          <div class="pa-app__bar"><svg class="ci"><use href="#ch-tt"/></svg><b>TikTok Shop</b><i class="badge">9</i></div>
+          <div class="pa-app__row"><span class="av av--d"><i>RK</i></span><p><b>Rizky Kusuma</b><span>📷 Photo</span></p><em>9 min</em></div>
+        </div>
+        <div class="pa-it pa-app pa-app--hit" style="--x:118px;--y:266px;--mx:66px;--my:224px">
+          <div class="pa-app__bar"><svg class="ci"><use href="#ch-sp"/></svg><b>Shopee</b><i class="badge">11</i></div>
+          <div class="pa-app__row"><span class="av av--d"><i>HS</i></span><p><b>Hendra Susilo</b><span>The parcel came, but the box is dented</span></p><em class="late">21 min</em></div>
+        </div>
+        <div class="pa-it pa-app" style="--x:38px;--y:348px;--mx:22px;--my:300px">
+          <div class="pa-app__bar"><svg class="ci"><use href="#ch-tp"/></svg><b>Tokopedia</b><i class="badge">7</i></div>
+          <div class="pa-app__row"><span class="av av--e"><i>MU</i></span><p><b>Maya Utami</b><span>Any gift boxes?</span></p><em>12 min</em></div>
+        </div>
+        <div class="pa-it pa-lab" style="--x:0px;--y:478px;--mx:0px;--my:0px"><span class="tag">Missed</span><b>You don’t know who is still waiting.</b></div>
+      </div>
+
+      <div class="pa-cl pa-c2">
+        <div class="pa-it pa-lab" style="--x:30px;--y:0px;--mx:0px;--my:0px"><span class="tag">Repeated</span><b>The same questions, all day long.</b></div>
+        <div class="pa-it pa-q" style="--x:40px;--y:128px;--mx:0px;--my:104px;--d:0s"><svg class="ci"><use href="#ch-wa"/></svg>How much is the cheese bakpia?</div>
+        <div class="pa-it pa-q" style="--x:110px;--y:188px;--mx:60px;--my:158px;--d:.3s"><svg class="ci"><use href="#ch-ig"/></svg>Still in stock?</div>
+        <div class="pa-it pa-q" style="--x:10px;--y:248px;--mx:0px;--my:212px;--d:.6s"><svg class="ci"><use href="#ch-sp"/></svg>Shipping to Bekasi?</div>
+        <div class="pa-it pa-q" style="--x:92px;--y:308px;--mx:72px;--my:266px;--d:.9s"><svg class="ci"><use href="#ch-tt"/></svg>How much?</div>
+        <div class="pa-it pa-q" style="--x:30px;--y:368px;--mx:10px;--my:320px;--d:1.2s"><svg class="ci"><use href="#ch-tp"/></svg>Can I pay by transfer?</div>
+        <div class="pa-it pa-q" style="--x:120px;--y:428px;--mx:96px;--my:374px;--d:1.5s"><svg class="ci"><use href="#ch-wa"/></svg>Still in stock?</div>
+        <div class="pa-it pa-rate" style="--x:56px;--y:560px;--mx:0px;--my:0px;display:none"></div>
+      </div>
+
+      <div class="pa-cl pa-c3">
+        <div class="pa-it pa-rate" style="--x:30px;--y:66px;--mx:0px;--my:0px">
+          <span class="pa-down">↓</span>
+          <p><b>Shop rating</b><span class="pa-stars">★★★★<s>★</s></span></p>
+          <p><b>Reply speed</b><span class="pa-slow">Slow</span></p>
+        </div>
+        <div class="pa-it pa-bubble" style="--x:0px;--y:184px;--mx:0px;--my:150px">
+          <small><svg class="ci"><use href="#ch-sp"/></svg>Sari Wulandari · Shopee</small>
+          Send to Jl. Kaliurang 12, Yogyakarta. Sari, 0812-0000-1234
+        </div>
+        <div class="pa-it pa-sheet" style="--x:0px;--y:290px;--mx:0px;--my:262px">
+          <div class="pa-sheet__bar"><i></i><i></i><i></i><span>Orders — spreadsheet</span></div>
+          <table><thead><tr><th style="width:26%">Name</th><th style="width:29%">Phone</th><th>Address</th><th style="width:11%">Items</th></tr></thead>
+            <tbody>
+              <tr><td><i style="width:80%"></i></td><td><i style="width:70%"></i></td><td><i style="width:86%"></i></td><td><i style="width:60%"></i></td></tr>
+              <tr><td><i style="width:64%"></i></td><td><i style="width:74%"></i></td><td><i style="width:70%"></i></td><td><i style="width:50%"></i></td></tr>
+              <tr class="typing"><td>Sari Wulandari</td><td>0812-0000-1234</td><td><span class="pa-type">Jl. Kaliurang 12, Yo</span><span class="pa-caret"></span></td><td></td></tr>
+            </tbody></table>
+        </div>
+        <div class="pa-it pa-rcpt" style="--x:232px;--y:466px;--mx:176px;--my:436px">
+          <div class="pa-rcpt__ok">✓</div>
+          <p>Transfer</p>
+          <b>Rp 188,000</b>
+          <i></i><i></i>
+          <span class="pa-rcpt__look"></span>
+        </div>
+        <div class="pa-it pa-lab" style="--x:0px;--y:486px;--mx:0px;--my:0px;max-width:214px"><span class="tag">Typed twice</span><b>Every order from chat gets typed twice.</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 案B ============================== -->
+<div class="sh-lab" id="B"><b>案B</b><span class="nm">1本の線と3つの結び目型</span><span class="ref">お手本：<a href="https://clickup.com/" target="_blank" rel="noopener">ClickUp</a>（https://clickup.com/）、<a href="https://missiveapp.com/" target="_blank" rel="noopener">Missive</a>（https://missiveapp.com/）</span><span class="how">効いている技法：画面を横切る1本の線を3か所で絡ませ、結び目に困りごとの物（5つのアプリ・同じ質問・2回打つ住所）を挟む。結び目から細線を下ろして見出しにつなぎ、最後は箱の下端を黒い帯にして結果の1文を置く。</span></div>
+<section class="cand cB">
+  <div class="pb-box">
+    <div class="pb-head">
+      <p class="eyb">The problem</p>
+      <h2><span class="g">Buyers ask in five apps.</span><br>The ones you miss buy elsewhere.</h2>
+    </div>
+    <div class="pb-bandwrap">
+      <div class="pb-band" id="pbBand">
+        <svg viewBox="0 0 1200 300" aria-hidden="true">
+                    <g filter="url(#pbSh)">
+            <path id="pbRope" class="rope-o rope-draw" pathLength="1" d="M-40 168 C 40 168, 100 166, 140 150 C 190 128, 250 74, 214 52 C 176 30, 116 74, 146 118 C 172 156, 262 190, 272 150 C 282 108, 222 92, 192 128 C 158 168, 198 222, 252 204 C 318 182, 360 160, 420 160 C 480 160, 520 172, 556 162 C 610 146, 652 90, 612 68 C 572 48, 520 96, 560 136 C 600 176, 682 182, 672 140 C 662 98, 592 108, 586 150 C 580 196, 650 216, 702 186 C 742 162, 790 150, 830 154 C 890 158, 930 172, 960 160 C 1010 136, 1062 80, 1022 60 C 982 42, 934 90, 966 130 C 996 170, 1078 184, 1070 144 C 1064 104, 994 110, 990 150 C 986 192, 1052 210, 1092 180 C 1124 158, 1170 150, 1240 150"/>
+            <path class="rope-i rope-draw" pathLength="1" d="M-40 168 C 40 168, 100 166, 140 150 C 190 128, 250 74, 214 52 C 176 30, 116 74, 146 118 C 172 156, 262 190, 272 150 C 282 108, 222 92, 192 128 C 158 168, 198 222, 252 204 C 318 182, 360 160, 420 160 C 480 160, 520 172, 556 162 C 610 146, 652 90, 612 68 C 572 48, 520 96, 560 136 C 600 176, 682 182, 672 140 C 662 98, 592 108, 586 150 C 580 196, 650 216, 702 186 C 742 162, 790 150, 830 154 C 890 158, 930 172, 960 160 C 1010 136, 1062 80, 1022 60 C 982 42, 934 90, 966 130 C 996 170, 1078 184, 1070 144 C 1064 104, 994 110, 990 150 C 986 192, 1052 210, 1092 180 C 1124 158, 1170 150, 1240 150"/>
+          </g>
+          <path class="rope-h rope-draw" pathLength="1" d="M-40 168 C 40 168, 100 166, 140 150 C 190 128, 250 74, 214 52 C 176 30, 116 74, 146 118 C 172 156, 262 190, 272 150 C 282 108, 222 92, 192 128 C 158 168, 198 222, 252 204 C 318 182, 360 160, 420 160 C 480 160, 520 172, 556 162 C 610 146, 652 90, 612 68 C 572 48, 520 96, 560 136 C 600 176, 682 182, 672 140 C 662 98, 592 108, 586 150 C 580 196, 650 216, 702 186 C 742 162, 790 150, 830 154 C 890 158, 930 172, 960 160 C 1010 136, 1062 80, 1022 60 C 982 42, 934 90, 966 130 C 996 170, 1078 184, 1070 144 C 1064 104, 994 110, 990 150 C 986 192, 1052 210, 1092 180 C 1124 158, 1170 150, 1240 150"/>
+          <path class="lead-line" d="M176 214 L 40 300"/>
+          <path class="lead-line" d="M574 214 L 427 300"/>
+          <path class="lead-line" d="M974 212 L 813 300"/>
+        </svg>
+        <!-- 結び目1：5つのアプリ -->
+        <span class="pb-o pb-ic" style="--x:118px;--y:78px;--d:0s"><svg class="ci"><use href="#ch-wa"/></svg><i class="badge">19</i></span>
+        <span class="pb-o pb-ic" style="--x:262px;--y:56px;--d:.6s"><svg class="ci"><use href="#ch-ig"/></svg><i class="badge">10</i></span>
+        <span class="pb-o pb-ic" style="--x:206px;--y:128px;--d:1.2s"><svg class="ci"><use href="#ch-tt"/></svg><i class="badge">9</i></span>
+        <span class="pb-o pb-ic" style="--x:300px;--y:186px;--d:.3s"><svg class="ci"><use href="#ch-sp"/></svg><i class="badge">11</i></span>
+        <span class="pb-o pb-ic" style="--x:120px;--y:196px;--d:.9s"><svg class="ci"><use href="#ch-tp"/></svg><i class="badge">7</i></span>
+        <!-- 結び目2：同じ質問 -->
+        <span class="pb-o pb-q" style="--x:520px;--y:52px;--d:.2s">How much?</span>
+        <span class="pb-o pb-q" style="--x:700px;--y:92px;--d:.8s">Still in stock?</span>
+        <span class="pb-o pb-q" style="--x:500px;--y:206px;--d:1.4s">Shipping to Bekasi?</span>
+        <span class="pb-o pb-q" style="--x:690px;--y:232px;--d:.5s">How much?</span>
+        <!-- 結び目3：2回打つ住所 -->
+        <span class="pb-o pb-cell" style="--x:930px;--y:50px;--d:.4s"><small>In the chat</small>Jl. Kaliurang 12, Yogyakarta</span>
+        <span class="pb-o pb-cell" style="--x:1072px;--y:112px;--d:1s"><small>Retyped</small>Jl. Kaliurang 12, Yogyakarta</span>
+        <span class="pb-o pb-cell" style="--x:1062px;--y:228px;--d:.7s"><small>Receipt</small>Rp 188,000<em>check</em></span>
+      </div>
+    </div>
+    <div class="pb-cols">
+      <div class="pb-col" data-k="200">
+        <div class="pb-win"></div>
+        <p class="tag">Missed</p>
+        <h3>You don’t know who is still waiting.</h3>
+        <p>WhatsApp, Instagram, TikTok Shop, Shopee and Tokopedia each have their own inbox. By the time someone opens the right app, the buyer <span class="nb">has ordered elsewhere.</span></p>
+      </div>
+      <div class="pb-col" data-k="600">
+        <div class="pb-win"></div>
+        <p class="tag">Repeated</p>
+        <h3>The same questions, all day long.</h3>
+        <p>Price, stock, shipping, payment. During Ramadan, Lebaran and year-end sales they multiply, and <span class="nb">replies fall behind.</span></p>
+      </div>
+      <div class="pb-col" data-k="1010">
+        <div class="pb-win"></div>
+        <p class="tag">Typed twice</p>
+        <h3>Every order from chat gets typed twice.</h3>
+        <p>Scroll up for the name, number, address and items, retype them into a spreadsheet or seller center, then <span class="nb">check each transfer receipt one by one.</span></p>
+      </div>
+    </div>
+    <div class="pb-bar"><p>Buyers message several shops at once and compare while they wait. When a reply is slow, they order from someone else — <span class="warn">and your reply&#8209;speed badge and shop rating drop too.</span></p></div>
+  </div>
+</section>
+
+<!-- ============================== 案C ============================== -->
+<div class="sh-lab" id="C"><b>案C</b><span class="nm">前と後の対照表型</span><span class="ref">お手本：<a href="https://www.usemotion.com/" target="_blank" rel="noopener">Motion</a>（https://www.usemotion.com/）</span><span class="how">効いている技法：左の灰色の面に困りごとを×で、右の色枠の面に答えの名前を✓で、同じ高さの行で並べる。行の間に矢印を挟み、1行ずつ「困りごと→答え」と照らし合わせて読ませる。</span></div>
+<section class="cand cC">
+  <div class="pc-in">
+    <div class="pc-head">
+      <div>
+        <p class="eyb">The problem</p>
+        <h2>Buyers ask in five apps.<br>The ones you miss buy elsewhere.</h2>
+      </div>
+      <p class="lead">Buyers message several shops at once and compare while they wait. When a reply is slow, they order from someone else — and your reply&#8209;speed badge and <span class="nb">shop rating drop too.</span></p>
+    </div>
+    <div class="pc-t">
+      <div class="L hL">
+        <div class="hd"><h3>Today</h3>
+          <div class="boxes">
+            <span class="box"><svg class="ci"><use href="#ch-wa"/></svg><i class="badge">19</i></span>
+            <span class="box"><svg class="ci"><use href="#ch-ig"/></svg><i class="badge">10</i></span>
+            <span class="box"><svg class="ci"><use href="#ch-tt"/></svg><i class="badge">9</i></span>
+            <span class="box box--tick"><svg class="ci"><use href="#ch-sp"/></svg><i class="badge">11</i></span>
+            <span class="box"><svg class="ci"><use href="#ch-tp"/></svg><i class="badge">7</i></span>
+          </div>
+        </div>
+      </div>
+      <div class="R hR">
+        <div class="hd"><h3>With <span class="bw">Tumbuh<span>Chat</span></span></h3>
+          <span class="one"><svg class="ci"><use href="#ch-wa"/></svg><svg class="ci"><use href="#ch-ig"/></svg><svg class="ci"><use href="#ch-tt"/></svg><svg class="ci"><use href="#ch-sp"/></svg><svg class="ci"><use href="#ch-tp"/></svg><b>One inbox</b></span>
+        </div>
+      </div>
+
+      <div class="L row"><div class="pc-row"><span class="mk">✕</span><div><p class="tag">Missed</p><h4>You don’t know who is still waiting.</h4><p>WhatsApp, Instagram, TikTok Shop, Shopee and Tokopedia each have their own inbox. By the time someone opens the right app, the buyer <span class="nb">has ordered elsewhere.</span></p></div></div></div>
+      <div class="R row"><span class="arr">→</span><div class="pc-row"><span class="mk">✓</span><div><p class="nm">Single inbox</p><h4>Five channels, one list, nothing slips through.</h4><div class="ui ui-rows"><p class="ui-row"><svg class="ci"><use href="#ch-sp"/></svg><b>Hendra Susilo</b><span class="w w--late">21 min</span></p><p class="ui-row"><svg class="ci"><use href="#ch-wa"/></svg><b>Maya Utami</b><span class="w w--soon">12 min</span></p></div></div></div></div>
+
+      <div class="L row"><div class="pc-row"><span class="mk">✕</span><div><p class="tag">Repeated</p><h4>The same questions, all day long.</h4><p>Price, stock, shipping, payment. During Ramadan, Lebaran and year-end sales they multiply, and <span class="nb">replies fall behind.</span></p></div></div></div>
+      <div class="R row"><span class="arr">→</span><div class="pc-row"><span class="mk">✓</span><div><p class="nm">AI replies, your way</p><h4>Decide how far the AI goes, per channel.</h4><div class="ui"><span class="seg"><span>Off</span><span class="on">Suggest</span><span>Auto</span></span></div></div></div></div>
+
+      <div class="L row last"><div class="pc-row"><span class="mk">✕</span><div><p class="tag">Typed twice</p><h4>Every order from chat gets typed twice.</h4><p>Scroll up for the name, number, address and items, retype them into a spreadsheet or seller center, then <span class="nb">check each transfer receipt one by one.</span></p></div></div></div>
+      <div class="R row last"><span class="arr">→</span><div class="pc-row"><span class="mk">✓</span><div><p class="nm">Chat to order</p><h4>Turn a conversation into an order in one click.</h4><div class="ui"><p class="rc"><span><b>Order recap</b> · Rp 188,000</span><i>Save order</i></p></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<p class="sh-end">候補は Chat の英語原稿（copy/chat.en.ts）と画面の模型の文言で描いています。色は製品ごとに --p だけ差し替わります。<code>?shot=1</code> で動きを止めます。</p>
+
+<script>
+(function(){
+  // 案A：机の絵は 1200×660 で組んである。760〜1200px の幅では丸ごと縮める（スマホは縦に積む）
+  var fitA=document.querySelector('.cA .pa-fit'),deskA=document.querySelector('.cA .pa-desk');
+  // 案B：線の帯は 1200×300 で組んである。幅に合わせて縮め、スマホでは結び目ごとに窓で切り出す
+  var bandWrap=document.querySelector('.cB .pb-bandwrap'),band=document.getElementById('pbBand');
+  var wins=[].slice.call(document.querySelectorAll('.cB .pb-col'));
+  function fit(){
+    var w=fitA.clientWidth;
+    if(innerWidth>=760){var s=Math.min(1,w/1200);deskA.style.transform='scale('+s+')';fitA.style.height=(660*s)+'px'}
+    else{deskA.style.transform='';fitA.style.height=''}
+    var bw=bandWrap.clientWidth;
+    if(innerWidth>=760){var s2=Math.min(1,bw/1200);band.style.transform='scale('+s2+')';bandWrap.style.height=(300*s2)+'px';
+      band.style.marginLeft=Math.max(0,(bw-1200)/2)+'px'}
+    wins.forEach(function(c){
+      var win=c.querySelector('.pb-win');
+      if(innerWidth<760){
+        if(!win.firstChild){var cl=band.cloneNode(true);cl.removeAttribute('id');cl.querySelectorAll('.lead-line').forEach(function(l){l.remove()});win.appendChild(cl)}
+        var b=win.firstChild,k=+c.dataset.k,s3=0.82;
+        b.style.transform='scale('+s3+')';b.style.left=(win.clientWidth/2-k*s3)+'px';
+      }
+    });
+  }
+  addEventListener('resize',fit);fit();
+  if(document.fonts)document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>

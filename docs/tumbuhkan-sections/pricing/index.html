@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tumbuhkan 節の候補：料金（pricing）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>if(/[?&]shot=1/.test(location.search))document.documentElement.classList.add('shot')</script>
+<style>
+/* ===== 比べるための枠（ここは全節で同じ。触らない） ===== */
+:root{--sh-bg:#111;--sh-ink:#eee;--sh-mute:#9a9aa3;--sh-line:#2a2a30;--sh-sig:#ffb547}
+*,::before,::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--sh-bg);color:var(--sh-ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.sh-top{padding:28px clamp(16px,3.4vw,52px) 22px}
+.sh-top a.back{font-size:13px;color:var(--sh-mute);text-decoration:none}
+.sh-top h1{margin:10px 0 6px;font:700 22px/1.4 "Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-top p{margin:0;font-size:14px;line-height:1.8;color:#c9c9cf;font-family:"Hiragino Sans",sans-serif}
+.sh-top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sh-top nav a{font-size:13px;padding:7px 14px;border:1px solid #3a3a40;border-radius:99px;color:#ddd;text-decoration:none}
+.sh-now{padding:0 clamp(16px,3.4vw,52px) 28px}
+.sh-now details{border:1px solid var(--sh-line);border-radius:10px;padding:12px 16px}
+.sh-now summary{cursor:pointer;font-size:13px;color:var(--sh-mute)}
+.sh-now img{display:block;width:100%;max-width:1100px;margin-top:12px;border-radius:6px}
+.sh-lab{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:10px clamp(16px,3.4vw,52px);background:#000;border-top:1px solid var(--sh-line);font-size:13px;line-height:1.6;font-family:"Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-lab b{font:700 17px "Inter Tight";color:var(--sh-sig)}
+.sh-lab .nm{font-weight:700;color:#fff}
+.sh-lab .ref{color:var(--sh-mute)}
+.sh-lab .ref a{color:#cfcfd6}
+.sh-lab .how{color:#bdbdc4;flex-basis:100%}
+.sh-end{padding:40px clamp(16px,3.4vw,52px);color:var(--sh-mute);font-size:13px}
+
+/* ===== Tumbuhkan の見た目（kit.css と同じ値。候補の中で使う） ===== */
+.cand{--p:#5b4fd6;--p-ink:#443ba4;--p-soft:color-mix(in srgb,var(--p) 11%,#fff);--p-wash:color-mix(in srgb,var(--p) 6%,#fff);--p-line:color-mix(in srgb,var(--p) 15%,#fff);--p-dark:color-mix(in srgb,var(--p) 22%,#0e0c1c);
+  --act:#ffb547;--act-ink:#1f1a0e;--ink:#16161d;--ink-2:#4a4a55;--ink-3:#686873;--line:#e7e7ec;--bg:#fff;--bg-2:#fafafb;
+  --f:"Plus Jakarta Sans",system-ui,sans-serif;--f-logo:"Inter Tight","Plus Jakarta Sans",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.65;position:relative;overflow:clip}
+.cand *{margin:0;padding:0}
+/* 候補ごとの CSS は .cA / .cB / .cC の下に書く（他の案に漏らさない） */
+@media (prefers-reduced-motion:reduce){.cand *,.cand *::before,.cand *::after{animation:none!important;transition:none!important}}
+
+/* ===== ここから節ごと（.cand の中だけ） ===== */
+.cand .w{width:min(1180px,100% - 40px);margin-inline:auto}
+.cand .eb{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-ink)}
+.cand .eb::before{content:'';width:18px;height:2px;border-radius:2px;background:currentColor}
+.cand h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+.cand h3{font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.cand p,.cand li{text-wrap:pretty}
+.cand ol,.cand ul{list-style:none}
+.cand .nb{white-space:nowrap}
+.cand svg{display:block}
+.cand .bw{font-family:var(--f-logo);font-weight:700;letter-spacing:-.02em}
+.cand .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:14px;font:700 16px var(--f);white-space:nowrap;cursor:pointer;text-decoration:none;border:0;transition:transform .2s,box-shadow .2s,background .2s}
+.cand .btn--act{background:var(--act);color:var(--act-ink);box-shadow:0 10px 24px -12px rgba(217,142,28,.8)}
+.cand .btn--act:hover{background:#f2a12c;transform:translateY(-1px)}
+.cand .btn--ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.cand .btn--ghost:hover{box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.cand .btn svg{width:18px;height:18px;flex:none}
+/* ?shot=1：動きを止め、最終の形にする */
+.shot .cand *,.shot .cand *::before,.shot .cand *::after{animation:none!important;transition:none!important}
+
+.cand .tnum{font-variant-numeric:tabular-nums}
+
+/* ===== 案A：見出しを表の1列目にした料金表（Front・Intercom） ===== */
+.cA{padding:112px 0}
+.cA .pa-g{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr) minmax(0,1fr)}
+.cA .pa-frame{grid-area:1/2/5/4;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 34px 70px -40px rgba(30,24,90,.35)}
+.cA .pa-advbg{grid-area:1/3/4/4;border-radius:0 24px 0 0;background:var(--p-wash);box-shadow:inset 1px 0 0 var(--line),inset 0 3px 0 var(--p)}
+.cA .pa-title{grid-area:1/1;align-self:end;padding:0 56px 34px 0}
+.cA .pa-title h2{margin-top:16px;font-size:clamp(28px,2.75vw,38px)}
+.cA .pa-lead{margin-top:16px;font-size:16.5px;color:var(--ink-2)}
+.cA .pa-tg{display:inline-flex;align-items:center;gap:4px;margin-top:26px;padding:4px;border-radius:12px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
+.cA .pa-tg button{height:38px;padding:0 16px;border:0;border-radius:9px;background:transparent;font:700 14.5px var(--f);color:var(--ink-3);cursor:pointer}
+.cA .pa-tg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,20,40,.08),0 0 0 1px var(--line)}
+.cA .pa-save{margin:0 8px 0 6px;padding:3px 9px;border-radius:99px;background:var(--p-soft);font-size:12.5px;font-weight:800;color:var(--p-ink)}
+.cA .pa-h{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:40px 40px 34px}
+.cA .pa-pro.pa-h{grid-area:1/2}
+.cA .pa-adv.pa-h{grid-area:1/3}
+.cA .pa-nm{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:700 22px var(--f-logo);letter-spacing:-.01em}
+.cA .pa-tag{padding:4px 11px;border-radius:99px;background:var(--p);font:800 12.5px var(--f);letter-spacing:0;color:#fff}
+.cA .pa-pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin-top:24px;font-family:var(--f-logo);line-height:1}
+.cA .pa-pr small{margin-right:4px;font-size:22px;font-weight:600}
+.cA .pa-pr b{font-size:56px;font-weight:700;letter-spacing:-.035em}
+.cA .pa-pr em{font:500 15px var(--f);color:var(--ink-3)}
+.cA .pa-pr s{flex-basis:100%;margin-bottom:8px;font:600 15px var(--f);color:var(--ink-3)}
+.cA .pa-y{display:none}
+.cA.yr .pa-y{display:contents}
+.cA.yr .pa-m{display:none}
+.cA .pa-yl{min-height:22px;margin-top:10px;font-size:14.5px;color:var(--ink-2)}
+.cA.yr .pa-yl{visibility:hidden}
+.cA .pa-h .btn{align-self:stretch;margin-top:auto}
+.cA .pa-yl{margin-bottom:28px}
+.cA .pa-l{display:flex;align-items:center;gap:12px;padding:0 24px 0 0;border-top:1px solid var(--line);font-size:18px;font-weight:700}
+.cA .pa-ic{width:22px;height:22px;color:var(--p)}
+.cA .pa-v{position:relative;z-index:1;display:flex;align-items:baseline;gap:8px;padding:26px 40px;border-top:1px solid var(--line);font-family:var(--f-logo);line-height:1}
+.cA .pa-v b{font-size:44px;font-weight:700;letter-spacing:-.03em}
+.cA .pa-v em{font:500 15px var(--f);color:var(--ink-3)}
+.cA .pa-v.pa-adv b{color:var(--p)}
+.cA .pa-adv.pa-v{border-top-color:var(--p-line)}
+.cA .pa-il{display:none}
+.cA .pa-fine{position:relative;z-index:1;grid-area:4/2/5/4;padding:16px 40px 18px;border-top:1px solid var(--line);border-radius:0 0 24px 24px;background:var(--bg-2);font-size:13.5px;line-height:1.55;color:var(--ink-3)}
+@media (max-width:1060px){
+  .cA .pa-g{grid-template-columns:1fr 1fr}
+  .cA .pa-frame{grid-area:2/1/6/3}
+  .cA .pa-advbg{grid-area:2/2/5/3}
+  .cA .pa-title{grid-area:1/1/2/3;padding:0 0 36px}
+  .cA .pa-pro.pa-h{grid-area:2/1}.cA .pa-adv.pa-h{grid-area:2/2}
+  .cA .pa-l{display:none}
+  .cA .pa-v[style*="2/2"]{grid-area:3/1!important}.cA .pa-v[style*="2/3"]{grid-area:3/2!important}
+  .cA .pa-v[style*="3/2"]{grid-area:4/1!important}.cA .pa-v[style*="3/3"]{grid-area:4/2!important}
+  .cA .pa-il{display:block;flex-basis:100%;margin-top:6px;font:600 14px var(--f);color:var(--ink-2)}
+  .cA .pa-v{flex-wrap:wrap}
+  .cA .pa-fine{grid-area:5/1/6/3}
+}
+@media (max-width:640px){
+  .cA{padding:80px 0}
+  .cA .pa-g{grid-template-columns:1fr}
+  .cA .pa-frame,.cA .pa-advbg{display:none}
+  .cA .pa-title{grid-area:auto}
+  .cA .pa-pro.pa-h,.cA .pa-adv.pa-h{grid-area:auto}
+  .cA .pa-h{padding:28px 22px 22px;border-radius:20px 20px 0 0;background:#fff;box-shadow:0 0 0 1px var(--line)}
+  .cA .pa-adv.pa-h{margin-top:16px;background:var(--p-wash);box-shadow:0 0 0 1px var(--p-line),inset 0 3px 0 var(--p)}
+  .cA .pa-g>[style]{grid-area:auto!important}
+  .cA .pa-v{padding:16px 22px;background:#fff;box-shadow:0 0 0 1px var(--line);border-top:0}
+  .cA .pa-v.pa-adv{background:var(--p-wash);box-shadow:0 0 0 1px var(--p-line)}
+  .cA .pa-v b{font-size:34px}
+  .cA .pa-pr b{font-size:42px}
+  .cA .pa-fine{grid-area:auto;margin-top:16px;border:0;border-radius:14px;padding:14px 16px}
+  /* 並び：Pro の頭→量2つ→Advance の頭→量2つ */
+  .cA .pa-g>.pa-pro.pa-h{order:1}
+  .cA .pa-g>.pa-v.pa-pro{order:2}
+  .cA .pa-g>.pa-v.pa-pro:last-of-type{border-radius:0 0 20px 20px}
+  .cA .pa-g>.pa-adv.pa-h{order:3}
+  .cA .pa-g>.pa-v.pa-adv{order:4}
+  .cA .pa-g>.pa-fine{order:5}
+}
+
+/* ===== 案B：量を棒で見せる横長の2行（Resend・Linear） ===== */
+.cB{padding:112px 0;background:var(--bg-2)}
+.cB .pb-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:20px 64px;align-items:end}
+.cB .pb-head h2{margin-top:16px}
+.cB .pb-lead{font-size:18px;color:var(--ink-2)}
+.cB .pb-sheet{margin-top:52px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 34px 70px -44px rgba(30,24,90,.35);overflow:hidden}
+.cB .pb-r{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr) 290px;gap:48px;align-items:center;padding:34px 40px}
+.cB .pb-th{padding:22px 40px 0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.cB .pb-th span{display:flex;align-items:center;gap:8px}
+.cB .pb-ic{width:18px;height:18px;color:var(--p)}
+.cB .pb-th+.pb-r{padding-top:22px}
+.cB .pb-r+.pb-r:not(.pb-th+.pb-r){border-top:1px solid var(--line)}
+.cB .pb-r.hi{position:relative;background:var(--p-wash)}
+.cB .pb-r.hi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--p)}
+.cB .pb-nm{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font:700 30px/1 var(--f-logo);letter-spacing:-.02em}
+.cB .pb-tag{padding:4px 11px;border-radius:99px;background:var(--p);font:800 12.5px var(--f);letter-spacing:0;color:#fff;white-space:nowrap}
+.cB .pb-q p{display:flex;align-items:baseline;gap:8px;font-family:var(--f-logo);line-height:1}
+.cB .pb-q b{font-size:40px;font-weight:700;letter-spacing:-.03em}
+.cB .hi .pb-q b{color:var(--p)}
+.cB .pb-q em{font:500 14.5px var(--f);color:var(--ink-3)}
+.cB .pb-bar{display:flex;gap:3px;height:14px;margin-top:14px;padding:0;border-radius:99px;background:#efeff3;overflow:hidden}
+.cB .pb-bar i{display:block;width:0;height:100%;transition:width 1s cubic-bezier(.3,.7,.2,1)}
+.cB .pb-bar i.a{border-radius:99px 0 0 99px;background:color-mix(in srgb,var(--p) 38%,#fff)}
+.cB .pb-r:not(.hi) .pb-bar i.a{border-radius:99px}
+.cB .pb-bar i.b{border-radius:0 99px 99px 0;background:var(--p);transition-delay:.5s}
+.cB .go .pb-bar i{width:var(--w)}
+.cB .go .pb-bar i.b{width:calc(var(--w) - 3px)}
+.cB .pb-pc{display:flex;flex-direction:column;align-items:stretch}
+.cB .pb-pr{display:flex;align-items:baseline;gap:6px;font-family:var(--f-logo);line-height:1}
+.cB .pb-pr small{font-size:19px;font-weight:600}
+.cB .pb-pr b{font-size:38px;font-weight:700;letter-spacing:-.03em}
+.cB .pb-pr em{font:500 14.5px var(--f);color:var(--ink-3)}
+.cB .pb-yl{margin-top:8px;font-size:14.5px;color:var(--ink-2)}
+.cB .pb-pc .btn{margin-top:18px;height:50px;padding:0 18px;font-size:15px}
+.cB .pb-fine{margin-top:18px;font-size:13.5px;color:var(--ink-3)}
+@media (max-width:1100px){
+  .cB .pb-r{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) 260px;gap:32px;padding-left:28px;padding-right:28px}
+  .cB .pb-th{padding-left:28px;padding-right:28px}
+}
+@media (max-width:860px){
+  .cB{padding:80px 0}
+  .cB .pb-head{grid-template-columns:1fr}
+  .cB .pb-lead{font-size:17px}
+  .cB .pb-sheet{margin-top:32px}
+  .cB .pb-th{display:none}
+  .cB .pb-r{grid-template-columns:1fr 1fr;gap:22px 20px;padding:26px 22px}
+  .cB .pb-th+.pb-r{padding-top:26px}
+  .cB .pb-nm{grid-column:1/-1;flex-direction:row;align-items:center;font-size:26px}
+  .cB .pb-pc{grid-column:1/-1}
+  .cB .pb-q b{font-size:28px}
+  .cB .pb-q em{font-size:13px;white-space:nowrap}
+  .cB .pb-q::before{display:block;margin-bottom:6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+  .cB .pb-q:nth-of-type(1)::before{content:'AI replies'}
+  .cB .pb-q:nth-of-type(2)::before{content:'Order recaps'}
+}
+
+/* ===== 案C：1枚を明暗で2つに割る（Cal.com・Intercom） ===== */
+.cC{padding:112px 0}
+.cC .pc-head{max-width:860px;margin:0 auto 60px;text-align:center}
+.cC .pc-head h2{margin-top:16px}
+.cC .pc-lead{margin-top:18px;font-size:18px;color:var(--ink-2)}
+.cC .pc-duo{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:1120px;margin:0 auto}
+.cC .pc-h{display:flex;flex-direction:column;align-items:center;padding:46px 56px 48px;text-align:center}
+.cC .pc-pro{border-radius:30px 0 0 30px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.cC .pc-adv{border-radius:0 30px 30px 0;background:var(--p-dark);color:#fff;box-shadow:0 40px 80px -40px rgba(31,27,69,.7)}
+.cC .pc-nm{font:700 24px var(--f-logo);letter-spacing:-.01em}
+.cC .pc-ev{margin-top:30px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.cC .pc-adv .pc-ev{color:#b9b4ea}
+.cC .pc-q1,.cC .pc-q2{display:flex;align-items:baseline;justify-content:center;gap:12px;font-family:var(--f-logo);line-height:.95}
+.cC .pc-q1{flex-direction:column;align-items:center;gap:6px}
+.cC .pc-q1{margin-top:12px}
+.cC .pc-q1 b{font-size:clamp(64px,8.2vw,116px);font-weight:700;letter-spacing:-.05em}
+.cC .pc-q2{margin-top:22px}
+.cC .pc-q2 b{font-size:clamp(36px,4vw,54px);font-weight:700;letter-spacing:-.04em}
+.cC .pc-q1 span,.cC .pc-q2 span{font:700 18px var(--f);letter-spacing:0;color:var(--ink-2)}
+.cC .pc-adv .pc-q1 span,.cC .pc-adv .pc-q2 span{color:#dcd9f7}
+.cC .pc-adv .pc-q1 b{color:#fff}
+.cC .pc-pro .pc-q1 b,.cC .pc-pro .pc-q2 b{color:var(--ink)}
+.cC .pc-pb{align-self:stretch;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.cC .pc-adv .pc-pb{border-top-color:rgba(255,255,255,.16)}
+.cC .pc-pr{display:flex;align-items:baseline;justify-content:center;gap:6px;font-family:var(--f-logo);line-height:1}
+.cC .pc-pr small{font-size:20px;font-weight:600}
+.cC .pc-pr b{font-size:40px;font-weight:700;letter-spacing:-.03em}
+.cC .pc-pr em{font:500 15px var(--f);color:var(--ink-3)}
+.cC .pc-adv .pc-pr em{color:#c9c5ef}
+.cC .pc-yl{margin-top:8px;font-size:14.5px;color:var(--ink-2)}
+.cC .pc-adv .pc-yl{color:#dcd9f7}
+.cC .pc-pb .btn{width:100%;margin-top:22px}
+.cC .pc-badge{position:absolute;left:50%;top:206px;z-index:2;display:flex;align-items:center;gap:8px;padding:11px 16px 11px 18px;border-radius:99px;background:#fff;box-shadow:0 0 0 2px var(--p),0 14px 30px -12px rgba(31,27,69,.55);font-size:14.5px;font-weight:800;color:var(--p-ink);white-space:nowrap;transform:translate(-50%,-50%)}
+.cC .pc-badge svg{width:18px;height:18px;color:var(--p);animation:pcNudge 1.6s ease-in-out infinite}
+@keyframes pcNudge{50%{transform:translateX(4px)}}
+.cC .pc-fine{max-width:1120px;margin:22px auto 0;font-size:13.5px;text-align:center;color:var(--ink-3)}
+@media (max-width:860px){
+  .cC{padding:80px 0}
+  .cC .pc-head{margin-bottom:36px}
+  .cC .pc-lead{font-size:17px}
+  .cC .pc-duo{grid-template-columns:1fr}
+  .cC .pc-h{padding:30px 24px 30px}
+  .cC .pc-pro{border-radius:24px 24px 0 0}
+  .cC .pc-adv{border-radius:0 0 24px 24px;padding-top:40px}
+  .cC .pc-badge{position:relative;left:auto;top:auto;justify-self:center;margin:-22px 0;transform:none}
+  .cC .pc-badge svg{transform:rotate(90deg);animation:none}
+  .cC .pc-q1 b{font-size:76px}
+}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient>
+<symbol id="ch-wa" viewBox="0 0 24 24"><path fill="#25D366" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.2 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2z"/><path fill="#fff" d="M9.2 7.3c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.2 5 4.4c2.5 1 3 .8 3.5.7s1.7-.7 1.9-1.4.2-1.2.2-1.4-.3-.2-.6-.4-1.7-.8-2-.9-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6 0a6.8 6.8 0 0 1-3.4-3c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5c-.1-.1-.5-1.4-.7-1.9z"/></symbol>
+<symbol id="ch-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g-ig)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="8" r="1" fill="#fff"/></symbol>
+<symbol id="ch-tt" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111"/><g fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#fff"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#fff"/></g></symbol>
+<symbol id="ch-sp" viewBox="0 0 24 24"><path d="M8.3 7.6a3.7 3.7 0 0 1 7.4 0" fill="none" stroke="#EE4D2D" stroke-width="1.9"/><path d="M4.2 7.4h15.6l-1 12.3a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" fill="#EE4D2D"/><text x="12" y="17.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="9.5" fill="#fff">S</text></symbol>
+<symbol id="ch-tp" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#03AC0E"/><path d="M9.6 9.6a2.4 2.4 0 0 1 4.8 0" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M6.6 9.4h10.8l-1 8.2a1.5 1.5 0 0 1-1.5 1.3H9.1a1.5 1.5 0 0 1-1.5-1.3z" fill="#fff"/><circle cx="10.3" cy="13.6" r="1.25" fill="#03AC0E"/><circle cx="13.7" cy="13.6" r="1.25" fill="#03AC0E"/></symbol>
+<symbol id="l-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l1.7 4.8L17.5 10.5l-4.8 1.7L11 17l-1.7-4.8L4.5 10.5l4.8-1.7z"/><path d="M18 3.5v3M16.5 5h3M18.5 16v3M17 17.5h3"/></g></symbol>
+<symbol id="l-order" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16" rx="2"/><rect x="9" y="2.8" width="6" height="3.4" rx="1"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></g></symbol>
+<symbol id="l-photo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.2"/><path d="M8 7l1.6-2.6h4.8L16 7"/><circle cx="12" cy="13.5" r="3.4"/></g></symbol>
+<symbol id="l-bc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4.5v-13L7 10z"/><path d="M18.5 9.2a3.6 3.6 0 010 5.6"/></g></symbol>
+<symbol id="l-dash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="12" width="3" height="5.5" rx=".8"/><rect x="10.5" y="8" width="3" height="9.5" rx=".8"/><rect x="15.5" y="4.5" width="3" height="13" rx=".8"/></g></symbol>
+<symbol id="l-month" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M8.5 14h2M13.5 14h2M8.5 17h2"/></g></symbol>
+<symbol id="l-year" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M9 15l2 2 4-4"/></g></symbol>
+<symbol id="l-seats" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0111 0"/><circle cx="16.5" cy="10" r="2.4"/><path d="M15.5 14.6a4.5 4.5 0 015 4.9h-3.5"/></g></symbol>
+<symbol id="ui-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ui-check" viewBox="0 0 24 24"><path d="M5.5 12.5l4 4L18.5 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ui-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+<symbol id="ui-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="p-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="sh-top">
+  <a class="back" href="../">← 節の一覧</a>
+  <h1>料金（pricing）— 3案</h1>
+  <p>今の弱い所：横に広い画面に小さなカード2枚で空きが多い。2プランの差（AIの量だけ）が小さな注記の中に埋もれている。</p>
+  <nav><a href="#A">案A 見出しを1列目にした料金表</a><a href="#B">案B 量を棒で見せる横長の2行</a><a href="#C">案C 1枚を明暗で2つに割る</a></nav>
+</header>
+<div class="sh-now"><details><summary>今の節を見る</summary><img src="now.jpg" alt="今の節"></details></div>
+
+<div class="sh-lab" id="A"><b>案A</b><span class="nm">見出しを表の1列目にした料金表型</span><span class="ref">お手本：<a href="https://front.com/pricing" target="_blank" rel="noopener">Front</a>（見出しと年額切替を表の1列目に）・<a href="https://www.intercom.com/pricing" target="_blank" rel="noopener">Intercom</a>（プランを1枚の枠で罫でつなぐ・旧価格の取り消し線・下端の全幅帯）</span><span class="how">効いている技法：左の1列目に見出し・説明・月/年の切替を置き、その下を「AI replies / Order recaps」の行見出しにする。違う行だけ横一直線に並ぶので、差が読む前に見える。年払いにすると月額に取り消し線。</span></div>
+<section class="cand cA">
+  <div class="w pa-g">
+    <i class="pa-frame"></i><i class="pa-advbg"></i>
+    <div class="pa-title">
+      <p class="eb">Pricing</p>
+      <h2>Two plans. The only difference is the AI quota.</h2>
+      <p class="pa-lead">Try every feature free for 7 days. After that, pay monthly, or yearly <span class="nb">and save 20%.</span></p>
+      <div class="pa-tg" role="group" aria-label="Billing"><button type="button" class="on" data-b="m">Monthly</button><button type="button" data-b="y">Yearly</button><span class="pa-save">save 20%</span></div>
+    </div>
+    <div class="pa-h pa-pro">
+      <p class="pa-nm">Pro</p>
+      <p class="pa-pr"><span class="pa-m"><small>Rp</small><b>139,000</b></span><span class="pa-y"><s>Rp&nbsp;139,000</s><small>Rp</small><b>111,200</b></span><em>/ month</em></p>
+      <p class="pa-yl">Yearly: Rp&nbsp;111,200 per month.</p>
+      <a class="btn btn--ghost" href="#">Start your 7-day free trial</a>
+    </div>
+    <div class="pa-h pa-adv">
+      <p class="pa-nm">Advance <span class="pa-tag">Double the AI quota</span></p>
+      <p class="pa-pr"><span class="pa-m"><small>Rp</small><b>279,000</b></span><span class="pa-y"><s>Rp&nbsp;279,000</s><small>Rp</small><b>223,200</b></span><em>/ month</em></p>
+      <p class="pa-yl">Yearly: Rp&nbsp;223,200 per month.</p>
+      <a class="btn btn--act" href="#">Start your 7-day free trial<svg><use href="#ui-arrow"/></svg></a>
+    </div>
+    <p class="pa-l" style="grid-area:2/1"><svg class="pa-ic"><use href="#l-ai"/></svg>AI replies</p>
+    <p class="pa-v pa-pro" style="grid-area:2/2"><b>1,500</b><em>/ month</em><span class="pa-il">AI replies</span></p>
+    <p class="pa-v pa-adv" style="grid-area:2/3"><b>3,000</b><em>/ month</em><span class="pa-il">AI replies</span></p>
+    <p class="pa-l" style="grid-area:3/1"><svg class="pa-ic"><use href="#l-order"/></svg>Order recaps</p>
+    <p class="pa-v pa-pro" style="grid-area:3/2"><b>1,000</b><em>/ month</em><span class="pa-il">order recaps</span></p>
+    <p class="pa-v pa-adv" style="grid-area:3/3"><b>2,000</b><em>/ month</em><span class="pa-il">order recaps</span></p>
+    <p class="pa-fine">Prices exclude 11% VAT (PPN) and an admin fee of Rp&nbsp;4,000 per invoice. AI usage is included up to the plan’s quota.</p>
+  </div>
+</section>
+
+<div class="sh-lab" id="B"><b>案B</b><span class="nm">量を棒で見せる横長の2行型</span><span class="ref">お手本：<a href="https://resend.com/pricing" target="_blank" rel="noopener">Resend</a>（量の目盛りを横一本に通してプランを量で選ばせる）・<a href="https://linear.app/pricing" target="_blank" rel="noopener">Linear</a>（カードにせず細い罫で割るだけ）</span><span class="how">効いている技法：プランを縦のカードでなく横長の行にして、AIの量を同じ物差しの棒で描く。Advance の棒は「Pro と同じ長さ＋同じだけ足した分」に塗り分け、倍であることを長さで見せる。</span></div>
+<section class="cand cB">
+  <div class="w">
+    <div class="pb-head"><div><p class="eb">Pricing</p><h2>Two plans. The only difference is the AI quota.</h2></div><p class="pb-lead">Try every feature free for 7 days. After that, pay monthly, or yearly <span class="nb">and save 20%.</span></p></div>
+    <div class="pb-sheet" data-go>
+      <div class="pb-r pb-th"><span></span><span><svg class="pb-ic"><use href="#l-ai"/></svg>AI replies</span><span><svg class="pb-ic"><use href="#l-order"/></svg>Order recaps</span><span></span></div>
+      <div class="pb-r">
+        <p class="pb-nm">Pro</p>
+        <div class="pb-q"><p><b>1,500</b><em>/ month</em></p><span class="pb-bar"><i class="a" style="--w:50%"></i></span></div>
+        <div class="pb-q"><p><b>1,000</b><em>/ month</em></p><span class="pb-bar"><i class="a" style="--w:50%"></i></span></div>
+        <div class="pb-pc"><p class="pb-pr"><small>Rp</small><b>139,000</b><em>/ month</em></p><p class="pb-yl">Yearly: Rp&nbsp;111,200 per month.</p><a class="btn btn--ghost" href="#">Start your 7-day free trial</a></div>
+      </div>
+      <div class="pb-r hi">
+        <p class="pb-nm">Advance<span class="pb-tag">Double the AI quota</span></p>
+        <div class="pb-q"><p><b>3,000</b><em>/ month</em></p><span class="pb-bar"><i class="a" style="--w:50%"></i><i class="b" style="--w:50%"></i></span></div>
+        <div class="pb-q"><p><b>2,000</b><em>/ month</em></p><span class="pb-bar"><i class="a" style="--w:50%"></i><i class="b" style="--w:50%"></i></span></div>
+        <div class="pb-pc"><p class="pb-pr"><small>Rp</small><b>279,000</b><em>/ month</em></p><p class="pb-yl">Yearly: Rp&nbsp;223,200 per month.</p><a class="btn btn--act" href="#">Start your 7-day free trial<svg><use href="#ui-arrow"/></svg></a></div>
+      </div>
+    </div>
+    <p class="pb-fine">Prices exclude 11% VAT (PPN) and an admin fee of Rp&nbsp;4,000 per invoice. AI usage is included up to the plan’s quota.</p>
+  </div>
+</section>
+
+<div class="sh-lab" id="C"><b>案C</b><span class="nm">1枚を明暗で2つに割り、境目に差の札を跨がせる型</span><span class="ref">お手本：<a href="https://cal.com/pricing" target="_blank" rel="noopener">Cal.com</a>（推しの1枚だけ明暗を反転して色を足さずに推す）・<a href="https://www.intercom.com/" target="_blank" rel="noopener">Intercom</a>（値段を大きな数字＋小さな単位で式のように）</span><span class="how">効いている技法：2プランを別のカードにせず1枚の面を左右に割り、Advance 側だけ暗く反転。主役を値段でなく「AIの量」の巨大な数字にして、境目に「Double the AI quota →」の札を跨がせる。</span></div>
+<section class="cand cC">
+  <div class="w">
+    <div class="pc-head"><p class="eb">Pricing</p><h2>Two plans.<br> The only difference is the AI quota.</h2><p class="pc-lead">Try every feature free for 7 days. After that, pay monthly, or yearly <span class="nb">and save 20%.</span></p></div>
+    <div class="pc-duo">
+      <div class="pc-h pc-pro">
+        <p class="pc-nm">Pro</p>
+        <p class="pc-ev">Every month</p>
+        <p class="pc-q1"><b>1,500</b><span>AI replies</span></p>
+        <p class="pc-q2"><b>1,000</b><span>order recaps</span></p>
+        <div class="pc-pb">
+          <p class="pc-pr"><small>Rp</small><b>139,000</b><em>/ month</em></p>
+          <p class="pc-yl">Yearly: Rp&nbsp;111,200 per month.</p>
+          <a class="btn btn--ghost" href="#">Start your 7-day free trial</a>
+        </div>
+      </div>
+      <p class="pc-badge"><span>Double the AI quota</span><svg><use href="#ui-arrow"/></svg></p>
+      <div class="pc-h pc-adv">
+        <p class="pc-nm">Advance</p>
+        <p class="pc-ev">Every month</p>
+        <p class="pc-q1"><b>3,000</b><span>AI replies</span></p>
+        <p class="pc-q2"><b>2,000</b><span>order recaps</span></p>
+        <div class="pc-pb">
+          <p class="pc-pr"><small>Rp</small><b>279,000</b><em>/ month</em></p>
+          <p class="pc-yl">Yearly: Rp&nbsp;223,200 per month.</p>
+          <a class="btn btn--act" href="#">Start your 7-day free trial<svg><use href="#ui-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <p class="pc-fine">Prices exclude 11% VAT (PPN) and an admin fee of Rp&nbsp;4,000 per invoice. AI usage is included up to the plan’s quota.</p>
+  </div>
+</section>
+
+<p class="sh-end">候補は Chat の英語原稿（pricing）の数字だけで描いています（Rp 139,000 / 279,000・年払い 111,200 / 223,200・7日無料・20%・注記）。棒の長さは AI の量に比例。色は製品ごとに --p だけ差し替わります。</p>
+
+<script>
+// 画面に入ったら .go を付ける（動きの開始）。?shot=1 と動きを減らす設定では最初から最終の形
+(function(){
+  var still = document.documentElement.classList.contains('shot') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.STILL = still;
+  var els = document.querySelectorAll('[data-go]');
+  if (still || !('IntersectionObserver' in window)) { els.forEach(function(e){ e.classList.add('go'); }); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('go'); io.unobserve(e.target); } }); }, { threshold: .25 });
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+// 案A：月払い／年払いの切替（年払いは月額に取り消し線）
+(function(){
+  var root = document.querySelector('.cA'); if (!root) return;
+  root.querySelectorAll('.pa-tg button').forEach(function(b){
+    b.addEventListener('click', function(){
+      root.querySelectorAll('.pa-tg button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      root.classList.toggle('yr', b.dataset.b === 'y');
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

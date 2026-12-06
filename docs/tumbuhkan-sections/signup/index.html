@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tumbuhkan 節の候補：最後の申し込み</title>
+<script>if(/[?&]shot=1/.test(location.search))document.documentElement.classList.add('shot')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== 比べるための枠（ここは全節で同じ。触らない） ===== */
+:root{--sh-bg:#111;--sh-ink:#eee;--sh-mute:#9a9aa3;--sh-line:#2a2a30;--sh-sig:#ffb547}
+*,::before,::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--sh-bg);color:var(--sh-ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.sh-top{padding:28px clamp(16px,3.4vw,52px) 22px}
+.sh-top a.back{font-size:13px;color:var(--sh-mute);text-decoration:none}
+.sh-top h1{margin:10px 0 6px;font:700 22px/1.4 "Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-top p{margin:0;font-size:14px;line-height:1.8;color:#c9c9cf;font-family:"Hiragino Sans",sans-serif}
+.sh-top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sh-top nav a{font-size:13px;padding:7px 14px;border:1px solid #3a3a40;border-radius:99px;color:#ddd;text-decoration:none}
+.sh-now{padding:0 clamp(16px,3.4vw,52px) 28px}
+.sh-now details{border:1px solid var(--sh-line);border-radius:10px;padding:12px 16px}
+.sh-now summary{cursor:pointer;font-size:13px;color:var(--sh-mute)}
+.sh-now img{display:block;width:100%;max-width:1100px;margin-top:12px;border-radius:6px}
+.sh-lab{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:10px clamp(16px,3.4vw,52px);background:#000;border-top:1px solid var(--sh-line);font-size:13px;line-height:1.6;font-family:"Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-lab b{font:700 17px "Inter Tight";color:var(--sh-sig)}
+.sh-lab .nm{font-weight:700;color:#fff}
+.sh-lab .ref{color:var(--sh-mute)}
+.sh-lab .ref a{color:#cfcfd6}
+.sh-lab .how{color:#bdbdc4;flex-basis:100%}
+.sh-end{padding:40px clamp(16px,3.4vw,52px);color:var(--sh-mute);font-size:13px}
+
+/* ===== Tumbuhkan の見た目（kit.css と同じ値。候補の中で使う） ===== */
+.cand{--p:#5b4fd6;--p-ink:#443ba4;--p-soft:color-mix(in srgb,var(--p) 11%,#fff);--p-wash:color-mix(in srgb,var(--p) 6%,#fff);--p-line:color-mix(in srgb,var(--p) 15%,#fff);--p-dark:color-mix(in srgb,var(--p) 22%,#0e0c1c);
+  --act:#ffb547;--act-ink:#1f1a0e;--ink:#16161d;--ink-2:#4a4a55;--ink-3:#686873;--line:#e7e7ec;--bg:#fff;--bg-2:#fafafb;
+  --f:"Plus Jakarta Sans",system-ui,sans-serif;--f-logo:"Inter Tight","Plus Jakarta Sans",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.65;position:relative;overflow:clip}
+.cand *{margin:0;padding:0}
+/* 候補ごとの CSS は .cA / .cB / .cC の下に書く（他の案に漏らさない） */
+@media (prefers-reduced-motion:reduce){.cand *,.cand *::before,.cand *::after{animation:none!important;transition:none!important}}
+
+/* ---- 3案で共通の部品（申し込みの項目・ボタン） ---- */
+.shot .cand *,.shot .cand *::before,.shot .cand *::after{animation:none!important;transition:none!important}
+.cand .w{position:relative;width:min(1180px,100% - 40px);margin-inline:auto}
+.cand h2{font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.cand .nb{white-space:nowrap}
+.cand .ci{display:block;flex:none;width:20px;height:20px}
+.cand .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border:0;border-radius:14px;font:700 16px/1 var(--f);white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.cand .btn svg{flex:none;width:18px;height:18px}
+.cand .btn--act{background:var(--act);color:var(--act-ink);box-shadow:0 10px 24px -12px rgba(217,142,28,.8)}
+.cand .btn--act:hover{background:#f2a12c;transform:translateY(-1px)}
+.cand .btn--g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.cand .btn--g:hover{box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.cand .fld{display:grid;gap:6px;min-width:0;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.cand .fld input{width:100%;height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:500 16px var(--f);color:var(--ink)}
+.cand .fld input:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 4px var(--p-soft)}
+.cand .or{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--ink-3)}
+.cand .or::before,.cand .or::after{content:'';flex:1;height:1px;background:var(--line)}
+.cand .msg{padding:10px 12px;border-radius:10px;background:var(--p-wash);text-align:center;font-size:14px;font-weight:600;color:var(--p-ink)}
+.cand .av{position:relative;display:block;flex:none;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.cand .av i{display:block;font:normal 800 11.5px/34px var(--f);letter-spacing:.03em;text-align:center;color:#fff}
+.cand .av u{position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;padding:2.5px;border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(20,20,40,.18)}
+.cand .av u svg{display:block;width:12px;height:12px}
+.cand .av--a{background:linear-gradient(145deg,#f59a7f,#e2654a)}
+.cand .av--b{background:linear-gradient(145deg,#6cb8ee,#2f86cc)}
+.cand .av--c{background:linear-gradient(145deg,#c29bea,#9161cf)}
+.cand .av--d{background:linear-gradient(145deg,#f4c35e,#d9971f)}
+.cand .av--e{background:linear-gradient(145deg,#5fcb9f,#2a9a6c)}
+
+/* ===== 案A：色の面から画面が立ち上がる ===== */
+.cA{padding:80px 0 96px}
+.cA .a-panel{position:relative;isolation:isolate;overflow:hidden;width:min(1320px,100% - 40px);margin-inline:auto;padding:96px 40px 0;border-radius:32px;background:var(--p);color:#fff}
+.cA .a-panel::before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,transparent 1px 96px);-webkit-mask-image:linear-gradient(#000 30%,transparent 90%);mask-image:linear-gradient(#000 30%,transparent 90%)}
+.cA .a-panel::after{content:'';position:absolute;left:50%;top:-340px;z-index:-1;width:1100px;height:760px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.26),transparent)}
+.cA .a-top{max-width:940px;margin-inline:auto;text-align:center}
+.cA h2{font-size:clamp(42px,6.3vw,88px);color:#fff}
+.cA .a-top p{max-width:640px;margin:24px auto 0;font-size:19px;line-height:1.6;color:#fff}
+.cA .a-demo{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding-bottom:3px;border-bottom:1.5px solid rgba(255,255,255,.5);font-weight:700;color:#fff;text-decoration:none}
+.cA .a-win{position:relative;overflow:hidden;width:min(1060px,100%);margin:64px auto 0;border-radius:18px 18px 0 0;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(255,255,255,.25),0 -30px 80px -20px rgba(14,12,28,.45)}
+.cA .a-bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-bottom:1px solid var(--line);background:#f3f3f6}
+.cA .a-bar i{width:10px;height:10px;border-radius:50%;background:#dadae0}
+.cA .a-bar span{margin-left:10px;padding:2px 12px;border-radius:6px;background:#fff;font-size:12px;color:var(--ink-3)}
+.cA .a-app{display:grid;grid-template-columns:172px 262px minmax(0,1fr)}
+.cA .a-side{padding:18px 10px;border-right:1px solid var(--line);background:var(--bg-2)}
+.cA .a-h{margin:0 6px 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.cA .a-ch{display:flex;align-items:center;gap:8px;padding:8px 6px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.cA .a-ch .ci{width:16px;height:16px}
+.cA .a-ch b{display:inline-grid;margin-left:auto;font-size:12px;font-weight:700;color:var(--ink-3)}
+.cA .a-ch b span{grid-area:1/1}
+.cA .a-ch--hl{background:#fff3ef}
+.cA .a-ch--hl b .n2{color:#d6421f}
+.cA .a-ch--hl b .n1{opacity:0}
+.cA .a-list{position:relative;overflow:hidden;border-right:1px solid var(--line)}
+.cA .a-list::after{content:'';position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,#fff)}
+.cA .a-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;height:64px;padding:0 14px;border-bottom:1px solid #efeff3}
+.cA .a-row p{min-width:0;line-height:1.3}
+.cA .a-row p b{display:block;font-size:13px}
+.cA .a-row p span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;color:var(--ink-3)}
+.cA .a-row em{font-size:11px;font-style:normal;color:var(--ink-3)}
+.cA .a-row--new{background:var(--p-wash);box-shadow:inset 3px 0 0 var(--p)}
+.cA .a-row--new em{font-weight:800;color:var(--p-ink)}
+.cA .a-form{display:grid;gap:12px;align-content:start;padding:36px 44px 44px}
+.cA .a-form h3{margin-bottom:6px;font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.cA .a-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cA .a-form .btn{width:100%}
+.cA .a-form .btn--act{margin-top:6px}
+.cA .a-note{text-align:center;font-size:13.5px;color:var(--ink-3)}
+/* 動き：上に新しい会話が1件届く（Shopee の数が 10→11） */
+.cA .a-rows{animation:aFeed 7s cubic-bezier(.2,.7,.2,1) infinite}
+.cA .a-row--new{animation:aNew 7s ease infinite}
+.cA .a-ch--hl{animation:aHl 7s ease infinite}
+.cA .a-ch--hl .n1{animation:aN1 7s step-end infinite}
+.cA .a-ch--hl .n2{animation:aN2 7s step-end infinite}
+@keyframes aFeed{0%,14%{transform:translateY(-64px)}24%,100%{transform:none}}
+@keyframes aNew{0%,14%{opacity:0}26%,100%{opacity:1}}
+@keyframes aHl{0%,14%{background:transparent}20%,100%{background:#fff3ef}}
+@keyframes aN1{0%{opacity:1}18%,100%{opacity:0}}
+@keyframes aN2{0%{opacity:0}18%,100%{opacity:1}}
+@media (max-width:980px){.cA .a-app{grid-template-columns:0 220px minmax(0,1fr)}.cA .a-side{display:none}}
+@media (max-width:760px){
+  .cA{padding:48px 0 56px}
+  .cA .a-panel{width:calc(100% - 24px);padding:56px 14px 0;border-radius:24px}
+  .cA h2{font-size:clamp(28px,9.4vw,40px)}
+  .cA .a-top p{font-size:17px}
+  .cA .a-win{margin-top:40px;border-radius:14px 14px 0 0}
+  .cA .a-bar span{display:none}
+  .cA .a-app{display:block}
+  .cA .a-list{display:none}
+  .cA .a-form{padding:24px 18px 28px}
+  .cA .a-2{grid-template-columns:1fr}
+}
+
+/* ===== 案B：始め方の3段の、1段目がそのまま申し込み ===== */
+.cB{padding:120px 0 128px;background:var(--ink);color:#fff}
+.cB .b-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:end}
+.cB h2{font-size:clamp(40px,5.4vw,78px);color:#fff}
+.cB h2 em{font-style:normal;color:#b8b1f2}
+.cB .b-head p{font-size:19px;line-height:1.6;color:#d4d4dc}
+.cB .b-demo{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding-bottom:3px;border-bottom:1.5px solid rgba(255,255,255,.4);font-weight:700;color:#fff;text-decoration:none}
+.cB .b-track{position:relative;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:72px;list-style:none}
+.cB .b-track::before{content:'';position:absolute;left:19px;right:0;top:19px;height:1.5px;background:linear-gradient(90deg,var(--act) 0 30%,rgba(255,255,255,.18) 30%)}
+.cB .b-st{display:flex;flex-direction:column;min-width:0}
+.cB .b-n{position:relative;display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:18px;font-weight:700}
+.cB .b-n b{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);font:700 17px/1 var(--f-logo)}
+.cB .b-n span{padding-right:14px;background:var(--ink)}
+.cB .b-st--on .b-n b{background:var(--act);box-shadow:0 0 0 6px rgba(255,181,71,.18);color:var(--act-ink)}
+.cB .b-st:not(.b-st--on) .b-n span{color:#d4d4dc}
+.cB .b-form{display:grid;gap:12px;padding:28px;border-radius:22px;background:#fff;color:var(--ink)}
+.cB .b-form .btn{width:100%}
+.cB .b-form .btn--act{margin-top:6px}
+.cB .b-note{text-align:center;font-size:13.5px;color:var(--ink-3);text-wrap:balance}
+.cB .b-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cB .b-ai{margin-top:auto;padding:12px 14px;border-radius:14px 14px 4px 14px;background:rgba(184,177,242,.14);box-shadow:inset 0 0 0 1.5px rgba(184,177,242,.35);font-size:14px;line-height:1.5;color:#ecebfb;animation:bAi 7s ease infinite backwards;animation-delay:3.4s}
+.cB .b-ai small{display:block;margin-bottom:4px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#c9c4f6}
+@keyframes bAi{0%,4%{opacity:0;transform:translateY(8px)}10%,80%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(8px)}}
+.cB .b-ghost{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:22px;border:1.5px dashed rgba(255,255,255,.2);border-radius:22px;background:rgba(255,255,255,.035)}
+.cB .b-chr{display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:12px;background:rgba(255,255,255,.05);font-size:15px;font-weight:600;color:#e9e9ee}
+.cB .b-chr .ci{width:22px;height:22px}
+.cB .tg{position:relative;flex:none;width:40px;height:24px;margin-left:auto;border-radius:99px;background:var(--p)}
+.cB .tg::after{content:'';position:absolute;top:3px;left:19px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.cB .tg{animation:bTg 7s ease infinite backwards;animation-delay:calc(var(--i) * .45s)}
+.cB .tg::after{animation:bKnob 7s ease infinite backwards;animation-delay:calc(var(--i) * .45s)}
+@keyframes bTg{0%,8%{background:rgba(255,255,255,.18)}12%,80%{background:var(--p)}86%,100%{background:rgba(255,255,255,.18)}}
+@keyframes bKnob{0%,8%{left:3px}12%,80%{left:19px}86%,100%{left:3px}}
+.cB .b-cat{display:grid;gap:2px;font-size:14px}
+.cB .b-cat > div{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr 56px;gap:12px;align-items:center;padding:13px 12px;border-radius:12px;background:rgba(255,255,255,.05);color:#e9e9ee;font-weight:600}
+.cB .b-cat > .b-th{padding:4px 12px 8px;background:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a9a9b4}
+.cB .bar{display:block;height:9px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.cB .bar i{display:block;height:100%;width:var(--w);border-radius:9px;background:#b8b1f2;transform-origin:left;animation:bBar 7s ease infinite backwards;animation-delay:calc(var(--i) * .5s + 1.6s)}
+@keyframes bBar{0%,6%{transform:scaleX(0)}16%,82%{transform:scaleX(1)}90%,100%{transform:scaleX(0)}}
+@media (max-width:980px){
+  .cB .b-head{grid-template-columns:1fr;gap:20px}
+  .cB .b-track{grid-template-columns:1fr;gap:36px;margin-top:48px}
+  .cB .b-track::before{left:19px;right:auto;top:20px;bottom:20px;width:1.5px;height:auto;background:rgba(255,255,255,.18)}
+  .cB .b-st{padding-left:0}
+  .cB .b-ghost,.cB .b-form{margin-left:54px}
+}
+@media (max-width:760px){
+  .cB{padding:72px 0 80px}
+  .cB h2{font-size:clamp(28px,9.6vw,44px)}
+  .cB .b-head p{font-size:17px}
+  .cB .b-ghost,.cB .b-form{margin-left:0}
+  .cB .b-track::before{display:none}
+  .cB .b-form{padding:22px 18px}
+  .cB .b-2{grid-template-columns:1fr}
+}
+
+/* ===== 案C：特大の文字で締めて、申し込みは横一列 ===== */
+.cC{padding:128px 0 132px;background:#fff}
+.cC::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#ecebf5 1px,transparent 0) 0 0/56px 56px,linear-gradient(90deg,#ecebf5 1px,transparent 0) 0 0/56px 56px;-webkit-mask-image:radial-gradient(60% 70% at 78% 20%,#000,transparent 75%);mask-image:radial-gradient(60% 70% at 78% 20%,#000,transparent 75%)}
+.cC .w{width:min(1280px,100% - 40px)}
+.cC .c-ticks{display:flex;gap:12px;margin-bottom:34px}
+.cC .c-tick{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.06),0 10px 22px -10px rgba(30,24,90,.35)}
+.cC .c-tick .ci{width:27px;height:27px}
+.cC .c-tick u{position:absolute;right:-6px;top:-6px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--p);box-shadow:0 0 0 2.5px #fff;color:#fff;animation:cPop 6s cubic-bezier(.3,1.6,.5,1) infinite backwards;animation-delay:calc(var(--i) * .4s + .3s)}
+.cC .c-tick u svg{width:12px;height:12px}
+@keyframes cPop{0%,4%{transform:scale(0)}10%,84%{transform:scale(1)}90%,100%{transform:scale(0)}}
+.cC h2{font-size:clamp(46px,8.6vw,132px);line-height:.95;letter-spacing:-.05em}
+.cC h2 em{font-style:normal;color:var(--p)}
+.cC .c-mid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:48px;padding-top:28px;border-top:2px solid var(--ink)}
+.cC .c-mid p{max-width:620px;font-size:20px;line-height:1.55;color:var(--ink-2)}
+.cC .c-demo{display:inline-flex;align-items:center;gap:8px;padding-bottom:3px;border-bottom:1.5px solid var(--p-line);font-weight:700;color:var(--p-ink);text-decoration:none;white-space:nowrap}
+.cC .c-form{display:grid;gap:18px;margin-top:40px;padding:28px;border-radius:24px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)}
+.cC .c-g{display:flex;align-items:center;gap:20px}
+.cC .c-g h3{font-size:19px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.cC .c-g .btn{height:50px}
+.cC .c-g .or{flex:1}
+.cC .c-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;align-items:end}
+.cC .c-row .btn{height:50px;padding:0 28px}
+.cC .c-note{font-size:14px;color:var(--ink-3)}
+@media (max-width:1080px){.cC .c-row{grid-template-columns:1fr 1fr}.cC .c-row .btn{grid-column:1/-1}}
+@media (max-width:760px){
+  .cC{padding:80px 0 88px}
+  .cC .c-ticks{gap:9px;margin-bottom:26px}
+  .cC .c-tick{width:44px;height:44px;border-radius:13px}
+  .cC .c-tick .ci{width:23px;height:23px}
+  .cC h2{font-size:clamp(30px,9.8vw,46px)}
+  .cC .c-mid{grid-template-columns:1fr;gap:16px;margin-top:32px}
+  .cC .c-mid p{font-size:17px}
+  .cC .c-form{padding:20px 16px}
+  .cC .c-g{flex-wrap:wrap;gap:14px}
+  .cC .c-g .btn{width:100%}
+  .cC .c-row{grid-template-columns:1fr}
+  .cC .c-note{text-align:center}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient>
+<symbol id="ch-wa" viewBox="0 0 24 24"><path fill="#25D366" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.2 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2z"/><path fill="#fff" d="M9.2 7.3c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.2 5 4.4c2.5 1 3 .8 3.5.7s1.7-.7 1.9-1.4.2-1.2.2-1.4-.3-.2-.6-.4-1.7-.8-2-.9-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6 0a6.8 6.8 0 0 1-3.4-3c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5c-.1-.1-.5-1.4-.7-1.9z"/></symbol>
+<symbol id="ch-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g-ig)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="8" r="1" fill="#fff"/></symbol>
+<symbol id="ch-tt" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111"/><g fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#fff"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#fff"/></g></symbol>
+<symbol id="ch-sp" viewBox="0 0 24 24"><path d="M8.3 7.6a3.7 3.7 0 0 1 7.4 0" fill="none" stroke="#EE4D2D" stroke-width="1.9"/><path d="M4.2 7.4h15.6l-1 12.3a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" fill="#EE4D2D"/><text x="12" y="17.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="9.5" fill="#fff">S</text></symbol>
+<symbol id="ch-tp" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#03AC0E"/><path d="M9.6 9.6a2.4 2.4 0 0 1 4.8 0" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M6.6 9.4h10.8l-1 8.2a1.5 1.5 0 0 1-1.5 1.3H9.1a1.5 1.5 0 0 1-1.5-1.3z" fill="#fff"/><circle cx="10.3" cy="13.6" r="1.25" fill="#03AC0E"/><circle cx="13.7" cy="13.6" r="1.25" fill="#03AC0E"/></symbol>
+<symbol id="g-google" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.6 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></symbol>
+<symbol id="ui-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ui-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="sh-top">
+  <a class="back" href="../">← 節の一覧</a>
+  <h1>最後の申し込み（signup）— 3案</h1>
+  <p>今の弱い所：濃紺の箱に見出しとフォームを並べただけで、ページの終わりの山場になっていない。</p>
+  <nav><a href="#A">案A 色の面から画面が立ち上がる</a><a href="#B">案B 3段の1段目が申し込み</a><a href="#C">案C 特大の文字＋横一列の申し込み</a></nav>
+</header>
+<div class="sh-now"><details><summary>今の節を見る</summary><img src="now.jpg" alt="今の節"></details></div>
+
+<!-- ================= 案A ================= -->
+<div class="sh-lab" id="A"><b>案A</b><span class="nm">色の面から画面が立ち上がる型</span><span class="ref">お手本：<a href="https://trengo.com/" target="_blank" rel="noopener">Trengo</a>（trengo.com・最後の申し込み）／<a href="https://attio.com/pricing" target="_blank" rel="noopener">Attio</a>（attio.com/pricing・地の縦線）</span><span class="how">効いている技法：製品の色の面に特大の見出しを置き、受信箱の窓を面の下端で切って「この先に製品がある」と見せる。申し込みは窓の中の右の欄そのもの。左では新しい会話が届き続ける。</span></div>
+<section class="cand cA" aria-label="案A">
+  <div class="a-panel">
+    <div class="a-top">
+      <h2><span class="nb">Answer every chat.</span><br>Start free for <span class="nb">7 days.</span></h2>
+      <p>Create an account, connect your channels, then fill in your product catalog. <span class="nb">Every feature is open for 7 days.</span></p>
+      <a class="a-demo" href="https://omnichat-demo-zeta.vercel.app" target="_blank" rel="noopener">Or see the demo first →</a>
+    </div>
+    <div class="a-win">
+      <div class="a-bar"><i></i><i></i><i></i><span>tumbuhkan.com/chat</span></div>
+      <div class="a-app">
+        <aside class="a-side" aria-hidden="true">
+          <p class="a-h">Channels</p>
+          <p class="a-ch"><svg class="ci"><use href="#ch-wa"/></svg>WhatsApp<b><span>19</span></b></p>
+          <p class="a-ch"><svg class="ci"><use href="#ch-ig"/></svg>Instagram<b><span>10</span></b></p>
+          <p class="a-ch"><svg class="ci"><use href="#ch-tt"/></svg>TikTok Shop<b><span>9</span></b></p>
+          <p class="a-ch a-ch--hl"><svg class="ci"><use href="#ch-sp"/></svg>Shopee<b><span class="n1">10</span><span class="n2">11</span></b></p>
+          <p class="a-ch"><svg class="ci"><use href="#ch-tp"/></svg>Tokopedia<b><span>7</span></b></p>
+        </aside>
+        <div class="a-list" aria-hidden="true">
+          <div class="a-rows">
+            <div class="a-row a-row--new"><span class="av av--a"><i>SW</i><u><svg><use href="#ch-sp"/></svg></u></span><p><b>Sari Wulandari</b><span>Hi, 4 boxes of cheese bakpia…</span></p><em>just now</em></div>
+            <div class="a-row"><span class="av av--b"><i>AN</i><u><svg><use href="#ch-wa"/></svg></u></span><p><b>Andi Nugroho</b><span>OK, I’ll take 3</span></p><em>2 min</em></div>
+            <div class="a-row"><span class="av av--c"><i>VP</i><u><svg><use href="#ch-ig"/></svg></u></span><p><b>Vina Pratama</b><span>Can you ship to Bekasi?</span></p><em>5 min</em></div>
+            <div class="a-row"><span class="av av--d"><i>RK</i><u><svg><use href="#ch-tt"/></svg></u></span><p><b>Rizky Kusuma</b><span>📷 Photo</span></p><em>9 min</em></div>
+            <div class="a-row"><span class="av av--e"><i>MU</i><u><svg><use href="#ch-tp"/></svg></u></span><p><b>Maya Utami</b><span>Any gift boxes?</span></p><em>12 min</em></div>
+            <div class="a-row"><span class="av av--d"><i>HS</i><u><svg><use href="#ch-sp"/></svg></u></span><p><b>Hendra Susilo</b><span>The parcel came, but the box is dented</span></p><em>21 min</em></div>
+            <div class="a-row"><span class="av av--b"><i>AN</i><u><svg><use href="#ch-tt"/></svg></u></span><p><b>Andi Nugroho</b><span>What’s the reseller price?</span></p><em>26 min</em></div>
+          </div>
+        </div>
+        <form class="a-form" novalidate data-soon>
+          <h3>Create your account</h3>
+          <button class="btn btn--g" type="button"><svg><use href="#g-google"/></svg>Sign up with Google</button>
+          <p class="or">or use email</p>
+          <div class="a-2">
+            <label class="fld">Your name<input name="name" type="text" autocomplete="name"></label>
+            <label class="fld">Shop name<input name="shopName" type="text" autocomplete="organization"></label>
+            <label class="fld">Email<input name="email" type="email" autocomplete="email"></label>
+            <label class="fld">Password<input name="password" type="password" autocomplete="new-password"></label>
+          </div>
+          <button class="btn btn--act" type="submit">Create free account</button>
+          <p class="a-note">7 days free with every feature. Monthly plan, cancel any time.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 案B ================= -->
+<div class="sh-lab" id="B"><b>案B</b><span class="nm">始め方の3段の、1段目がそのまま申し込みの型</span><span class="ref">お手本：<a href="https://stripe.com/" target="_blank" rel="noopener">Stripe</a>（stripe.com・最後の申し込みの横に次の行き先）／<a href="https://ramp.com/" target="_blank" rel="noopener">Ramp</a>（ramp.com・申し込みを小さな操作にする）</span><span class="how">効いている技法：申し込みの「その後」を横に並べて先が短いと見せる。①アカウント（いま書くフォーム）→②チャネルをつなぐ（スイッチが順に入る）→③商品を入れる（値と在庫の棒が埋まる）。黒の面で、ページの最後を締める。</span></div>
+<section class="cand cB" aria-label="案B">
+  <div class="w">
+    <div class="b-head">
+      <h2><span class="nb">Answer every chat.</span><br><em>Start free for <span class="nb">7 days.</span></em></h2>
+      <div>
+        <p>Create an account, connect your channels, then fill in your product catalog. <span class="nb">Every feature is open for 7 days.</span></p>
+        <a class="b-demo" href="https://omnichat-demo-zeta.vercel.app" target="_blank" rel="noopener">Or see the demo first →</a>
+      </div>
+    </div>
+    <ol class="b-track">
+      <li class="b-st b-st--on">
+        <p class="b-n"><b>1</b><span>Create your account</span></p>
+        <form class="b-form" novalidate data-soon>
+          <button class="btn btn--g" type="button"><svg><use href="#g-google"/></svg>Sign up with Google</button>
+          <p class="or">or use email</p>
+          <div class="b-2">
+            <label class="fld">Your name<input name="name" type="text" autocomplete="name"></label>
+            <label class="fld">Shop name<input name="shopName" type="text" autocomplete="organization"></label>
+            <label class="fld">Email<input name="email" type="email" autocomplete="email"></label>
+            <label class="fld">Password<input name="password" type="password" autocomplete="new-password"></label>
+          </div>
+          <button class="btn btn--act" type="submit">Create free account</button>
+          <p class="b-note">7 days free with every feature. Monthly plan, cancel any time.</p>
+        </form>
+      </li>
+      <li class="b-st" aria-hidden="true">
+        <p class="b-n"><b>2</b><span>Connect your channels</span></p>
+        <div class="b-ghost">
+          <p class="b-chr"><svg class="ci"><use href="#ch-wa"/></svg>WhatsApp<i class="tg" style="--i:0"></i></p>
+          <p class="b-chr"><svg class="ci"><use href="#ch-ig"/></svg>Instagram<i class="tg" style="--i:1"></i></p>
+          <p class="b-chr"><svg class="ci"><use href="#ch-tt"/></svg>TikTok Shop<i class="tg" style="--i:2"></i></p>
+          <p class="b-chr"><svg class="ci"><use href="#ch-sp"/></svg>Shopee<i class="tg" style="--i:3"></i></p>
+          <p class="b-chr"><svg class="ci"><use href="#ch-tp"/></svg>Tokopedia<i class="tg" style="--i:4"></i></p>
+        </div>
+      </li>
+      <li class="b-st" aria-hidden="true">
+        <p class="b-n"><b>3</b><span>Fill in your catalog</span></p>
+        <div class="b-ghost">
+          <div class="b-cat">
+            <div class="b-th"><span>Product</span><span>Price</span><span>Stock</span></div>
+            <div><span>Cheese bakpia</span><span class="bar"><i style="--w:82%;--i:0"></i></span><span class="bar"><i style="--w:64%;--i:0"></i></span></div>
+            <div><span>Chocolate bakpia</span><span class="bar"><i style="--w:82%;--i:1"></i></span><span class="bar"><i style="--w:40%;--i:1"></i></span></div>
+            <div><span>Gift box</span><span class="bar"><i style="--w:58%;--i:2"></i></span><span class="bar"><i style="--w:88%;--i:2"></i></span></div>
+            <div><span>Lebaran hampers</span><span class="bar"><i style="--w:96%;--i:3"></i></span><span class="bar"><i style="--w:30%;--i:3"></i></span></div>
+          </div>
+          <p class="b-ai"><small>✨ Suggested reply · from catalog</small>Yes, the cheese bakpia is in stock. 3 boxes are Rp 105,000. Shall I prepare the order?</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= 案C ================= -->
+<div class="sh-lab" id="C"><b>案C</b><span class="nm">特大の文字で締めて、申し込みは横一列の型</span><span class="ref">お手本：<a href="https://linear.app/" target="_blank" rel="noopener">Linear</a>（linear.app・句点で切った2文の大見出し）／<a href="https://cal.com/pricing" target="_blank" rel="noopener">Cal.com</a>（cal.com/pricing・画面幅いっぱいの見出し）／<a href="https://www.rippling.com/" target="_blank" rel="noopener">Rippling</a>（rippling.com・入力欄とボタンの一体の行）</span><span class="how">効いている技法：箱をやめ、白地に画面幅いっぱいの2文の見出しを置いて文字の大きさだけで山場を作る。太い罫の下に、名前〜パスワードとボタンを1行に並べた申し込み。5つのチャネルに「返事済み」の印が順に付く。</span></div>
+<section class="cand cC" aria-label="案C">
+  <div class="w">
+    <div class="c-ticks" aria-hidden="true">
+      <span class="c-tick"><svg class="ci"><use href="#ch-wa"/></svg><u style="--i:0"><svg><use href="#ui-check"/></svg></u></span>
+      <span class="c-tick"><svg class="ci"><use href="#ch-ig"/></svg><u style="--i:1"><svg><use href="#ui-check"/></svg></u></span>
+      <span class="c-tick"><svg class="ci"><use href="#ch-tt"/></svg><u style="--i:2"><svg><use href="#ui-check"/></svg></u></span>
+      <span class="c-tick"><svg class="ci"><use href="#ch-sp"/></svg><u style="--i:3"><svg><use href="#ui-check"/></svg></u></span>
+      <span class="c-tick"><svg class="ci"><use href="#ch-tp"/></svg><u style="--i:4"><svg><use href="#ui-check"/></svg></u></span>
+    </div>
+    <h2><span class="nb">Answer every chat.</span><br>Start free for <em class="nb">7 days.</em></h2>
+    <div class="c-mid">
+      <p>Create an account, connect your channels, then fill in your product catalog. <span class="nb">Every feature is open for 7 days.</span></p>
+      <a class="c-demo" href="https://omnichat-demo-zeta.vercel.app" target="_blank" rel="noopener">Or see the demo first →</a>
+    </div>
+    <form class="c-form" novalidate data-soon>
+      <div class="c-g">
+        <h3>Create your account</h3>
+        <button class="btn btn--g" type="button"><svg><use href="#g-google"/></svg>Sign up with Google</button>
+        <p class="or">or use email</p>
+      </div>
+      <div class="c-row">
+        <label class="fld">Your name<input name="name" type="text" autocomplete="name"></label>
+        <label class="fld">Shop name<input name="shopName" type="text" autocomplete="organization"></label>
+        <label class="fld">Email<input name="email" type="email" autocomplete="email"></label>
+        <label class="fld">Password<input name="password" type="password" autocomplete="new-password"></label>
+        <button class="btn btn--act" type="submit">Create free account<svg><use href="#ui-arrow"/></svg></button>
+      </div>
+      <p class="c-note">7 days free with every feature. Monthly plan, cancel any time.</p>
+    </form>
+  </div>
+</section>
+
+<p class="sh-end">候補は Chat の英語原稿で描いています。色は製品ごとに --p だけ差し替わります。申し込みは送信しません（押すと「準備中」の一文が出るだけ）。</p>
+<script>
+// 送信は止める（外へ何も送らない）。押したら共通の一文を出す
+document.querySelectorAll('form[data-soon]').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var m=f.querySelector('.msg');
+    if(!m){m=document.createElement('p');m.className='msg';m.setAttribute('role','status');f.appendChild(m)}
+    m.textContent='Sign-up on this page is not open yet.';
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tumbuhkan 節の候補：主な機能3つ（features）</title>
+<script>if(/[?&]shot=1/.test(location.search))document.documentElement.classList.add('shot')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== 比べるための枠（ここは全節で同じ。触らない） ===== */
+:root{--sh-bg:#111;--sh-ink:#eee;--sh-mute:#9a9aa3;--sh-line:#2a2a30;--sh-sig:#ffb547}
+*,::before,::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--sh-bg);color:var(--sh-ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.sh-top{padding:28px clamp(16px,3.4vw,52px) 22px}
+.sh-top a.back{font-size:13px;color:var(--sh-mute);text-decoration:none}
+.sh-top h1{margin:10px 0 6px;font:700 22px/1.4 "Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-top p{margin:0;font-size:14px;line-height:1.8;color:#c9c9cf;font-family:"Hiragino Sans",sans-serif}
+.sh-top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sh-top nav a{font-size:13px;padding:7px 14px;border:1px solid #3a3a40;border-radius:99px;color:#ddd;text-decoration:none}
+.sh-now{padding:0 clamp(16px,3.4vw,52px) 28px}
+.sh-now details{border:1px solid var(--sh-line);border-radius:10px;padding:12px 16px}
+.sh-now summary{cursor:pointer;font-size:13px;color:var(--sh-mute)}
+.sh-now img{display:block;width:100%;max-width:1100px;margin-top:12px;border-radius:6px}
+.sh-lab{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:10px clamp(16px,3.4vw,52px);background:#000;border-top:1px solid var(--sh-line);font-size:13px;line-height:1.6;font-family:"Plus Jakarta Sans","Hiragino Sans",sans-serif}
+.sh-lab b{font:700 17px "Inter Tight";color:var(--sh-sig)}
+.sh-lab .nm{font-weight:700;color:#fff}
+.sh-lab .ref{color:var(--sh-mute)}
+.sh-lab .ref a{color:#cfcfd6}
+.sh-lab .how{color:#bdbdc4;flex-basis:100%}
+.sh-end{padding:40px clamp(16px,3.4vw,52px);color:var(--sh-mute);font-size:13px}
+
+/* ===== Tumbuhkan の見た目（kit.css と同じ値。候補の中で使う） ===== */
+.cand{--p:#5b4fd6;--p-ink:#443ba4;--p-soft:color-mix(in srgb,var(--p) 11%,#fff);--p-wash:color-mix(in srgb,var(--p) 6%,#fff);--p-line:color-mix(in srgb,var(--p) 15%,#fff);--p-dark:color-mix(in srgb,var(--p) 22%,#0e0c1c);
+  --act:#ffb547;--act-ink:#1f1a0e;--ink:#16161d;--ink-2:#4a4a55;--ink-3:#686873;--line:#e7e7ec;--bg:#fff;--bg-2:#fafafb;
+  --f:"Plus Jakarta Sans",system-ui,sans-serif;--f-logo:"Inter Tight","Plus Jakarta Sans",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.65;position:relative;overflow:clip}
+.cand *{margin:0;padding:0}
+/* 候補ごとの CSS は .cA / .cB / .cC の下に書く（他の案に漏らさない） */
+@media (prefers-reduced-motion:reduce){.cand *,.cand *::before,.cand *::after{animation:none!important;transition:none!important}}
+
+/* ===== 3案で共通に使う製品のかけら（kit.css の値を写した物） ===== */
+.cand{--p-tint:color-mix(in srgb,var(--p) 24%,#fff);--bad:#c2352b;--bad-bg:#fdecec;--ok:#0b7230;--ok-bg:#e6f6ec;--sh:0 1px 2px rgba(20,20,40,.04),0 12px 32px -12px rgba(30,24,90,.16)}
+.shot .cand *,.shot .cand *::before,.shot .cand *::after{animation:none!important;transition:none!important}
+.cand .ci{width:18px;height:18px;flex:none;display:block}
+.cand .av{position:relative;flex:none;display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.cand .av i{display:block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.03em;line-height:30px;text-align:center;color:#fff}
+.cand .av--a{background:linear-gradient(145deg,#f59a7f,#e2654a)}.cand .av--b{background:linear-gradient(145deg,#6cb8ee,#2f86cc)}
+.cand .av--c{background:linear-gradient(145deg,#c29bea,#9161cf)}.cand .av--d{background:linear-gradient(145deg,#f4c35e,#d9971f)}
+.cand .av--e{background:linear-gradient(145deg,#5fcb9f,#2a9a6c)}
+.cand .eyb{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--p-ink)}
+.cand .nb{white-space:nowrap}
+@media (max-width:600px){.cand .nb{white-space:normal}}
+.cand .badge{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font:800 11.5px/1 var(--f-logo);font-style:normal}
+
+/* ===== 製品の画面のかけら（kit.css の .frame / .mk-* / .msg / .rc を写した物。3案で共通） ===== */
+.cand .frame{overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.06),0 40px 80px -30px rgba(30,24,90,.35),0 18px 36px -18px rgba(30,24,90,.2)}
+.cand .frame__bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#f3f3f6;border-bottom:1px solid var(--line)}
+.cand .frame__bar i{width:10px;height:10px;border-radius:50%;background:#dadae0}
+.cand .frame__bar span{margin-left:10px;padding:2px 10px;border-radius:6px;background:#fff;font-size:12px;color:var(--ink-3)}
+.cand .av__ch{position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;padding:2px;border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(20,20,40,.18)}
+.cand .mk-inbox{font-size:12px;line-height:1.4}
+.cand .mk-top{display:flex;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid var(--line);background:#fff}
+.cand .mk-title{font-size:14px;font-weight:800}
+.cand .mk-tabs{display:flex;gap:2px}
+.cand .mk-tabs span{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:8px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+.cand .mk-tabs span i{font-style:normal;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:99px;background:#f1f1f4;color:var(--ink-2)}
+.cand .mk-tabs span.on{background:var(--ink);color:#fff}
+.cand .mk-tabs span.on i{background:rgba(255,255,255,.2);color:#fff}
+.cand .mk-toggle{display:inline-flex;align-items:center;gap:7px;margin-left:auto;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.cand .mk-toggle i{position:relative;width:26px;height:15px;border-radius:99px;background:var(--p)}
+.cand .mk-toggle i::after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+.cand .mk-body{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);height:400px;background:#fcfcfb}
+.cand .mk-list{overflow:hidden;border-right:1px solid var(--line)}
+.cand .mk-row{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 12px;border-bottom:1px solid #efeff3;background:#fff}
+.cand .mk-row.on{background:var(--p-wash);box-shadow:inset 3px 0 0 var(--p)}
+.cand .mk-row__tx{min-width:0;line-height:1.35}
+.cand .mk-row__tx > p:first-child{display:flex;align-items:center;gap:6px}
+.cand .mk-row__tx b{font-size:12.5px}
+.cand .mk-row__msg{overflow:hidden;color:var(--ink-3);white-space:nowrap;text-overflow:ellipsis}
+.cand .mk-row__meta{display:flex;gap:5px;margin-top:5px;min-height:18px}
+.cand .wait{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.cand .wait--late{padding:1px 6px;border-radius:6px;background:var(--bad-bg);color:var(--bad)}
+.cand .wait--soon{padding:1px 6px;border-radius:6px;background:#fff3dc;color:#9a6200}
+.cand .lbl{display:inline-block;padding:1px 7px;border-radius:6px;background:var(--p-wash);box-shadow:inset 0 0 0 1px var(--p-line);font-size:10.5px;font-weight:700;color:var(--p-ink);white-space:nowrap}
+.cand .pic{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--ink-3)}
+.cand .pic::before{content:"";width:11px;height:11px;border-radius:50%;background:#cfcfd8}
+.cand .mk-thread{display:flex;flex-direction:column;min-width:0}
+.cand .mk-th{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--line);background:#fff}
+.cand .mk-th > p{min-width:0;margin-right:auto;line-height:1.3}
+.cand .mk-th > p b{display:block;font-size:13px;white-space:nowrap}
+.cand .mk-th > p > span{display:flex;align-items:center;gap:5px}
+.cand .mk-th .ci{width:13px;height:13px}
+.cand .mk-pic{display:inline-flex;gap:4px;font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.cand .mk-pic b{color:var(--ink)}
+.cand .mk-btn{padding:4px 8px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--line);background:#fff;font-size:10.5px;font-weight:700;white-space:nowrap}
+.cand .mk-msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:12px;min-height:0;overflow:hidden}
+.cand .m{max-width:86%;padding:9px 12px;border-radius:13px;font-size:12px;line-height:1.45;background:#fff}
+.cand .m--in{align-self:flex-start;box-shadow:0 0 0 1px var(--line);border-bottom-left-radius:4px}
+.cand .mk-note{align-self:flex-end;max-width:88%;padding:8px 11px;border-radius:11px;background:#fff6e5;box-shadow:inset 0 0 0 1.5px #f6dfa9;font-size:11.5px;color:#6b4a00}
+.cand .mk-note small{display:block;margin-bottom:2px;font-size:10px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#9a6200}
+.cand .mk-comp{margin:0 10px 10px;padding:8px;border-radius:11px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.cand .mk-comp__tabs{display:flex;gap:2px}
+.cand .mk-comp__tabs span{padding:3px 8px;border-radius:7px;font-size:11px;font-weight:700;color:var(--ink-3)}
+.cand .mk-comp__tabs span.on{background:#f1f1f4;color:var(--ink)}
+.cand .mk-comp__box{padding:8px 4px 10px;color:var(--ink-3)}
+.cand .mk-comp__bar{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;color:var(--ink-2)}
+.cand .mk-comp__bar b{margin-left:auto;padding:4px 12px;border-radius:7px;background:var(--p);color:#fff}
+.cand .chatlog{display:grid;align-content:start;gap:10px;padding:18px}
+.cand .msg{max-width:84%;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.5;background:#fff}
+.cand .msg--in{box-shadow:0 0 0 1px #e6e4f2;border-bottom-left-radius:4px}
+.cand .msg--ai{justify-self:end;box-shadow:inset 0 0 0 1.5px var(--p-tint);border-bottom-right-radius:4px}
+.cand .msg--ai small{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--p)}
+.cand .msg--hand{justify-self:end;background:#fff6e5;box-shadow:inset 0 0 0 1.5px #f6dfa9;font-size:13.5px;color:#7a5300;border-bottom-right-radius:4px}
+.cand .msg--photo{display:grid;gap:6px}
+.cand .rcpt{display:grid;gap:4px;width:150px;padding:9px 10px;border-radius:9px;background:#f4f6fa;box-shadow:inset 0 0 0 1px #e1e5ee}
+.cand .rcpt i{display:block;height:4px;border-radius:2px;background:#c9cfdb}
+.cand .rcpt i:nth-child(2){width:70%}.cand .rcpt i:nth-child(3){width:50%}
+.cand .rcpt b{font-size:13px;color:var(--ok)}
+.cand .recap{width:420px;padding:22px 22px 18px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.06),0 30px 60px -28px rgba(30,24,90,.38),0 12px 24px -14px rgba(30,24,90,.2);font-size:14px}
+.cand .rc__h{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:800}
+.cand .rc__h span{color:var(--p);font-size:13px}
+.cand .rc__src{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.cand .rc__src span{padding:4px 9px;border-radius:7px;background:#f1f1f4;font-size:12px;font-weight:700;color:var(--ink-2)}
+.cand .rc__row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.cand .rc__row em{font-style:normal;color:var(--ink-3)}
+.cand .rc__row b{font-weight:700;text-align:right}
+.cand .rc__tot{display:flex;justify-content:space-between;margin-top:6px;padding-top:9px;border-top:1.5px solid var(--ink);font-size:16px;font-weight:800}
+.cand .rc__ok{display:flex;gap:8px;margin-top:12px}
+.cand .rc__ok span{flex:1;display:grid;place-items:center;height:34px;border-radius:9px;font-size:13px;font-weight:700}
+.cand .rc__ok .a{background:var(--p);color:#fff}
+.cand .rc__ok .b{box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2)}
+.cand .fill{animation:fFill 9s ease both;animation-delay:var(--d,0s)}
+@keyframes fFill{0%{opacity:0;filter:blur(3px)}8%,100%{opacity:1;filter:none}}
+/* チャネルごとの AI の段階（Off / Suggest / Auto） */
+.cand .chm{border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.06),0 30px 60px -28px rgba(30,24,90,.38);padding:16px 16px 10px;font-size:13px}
+.cand .chm__h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;font-weight:800;font-size:14px}
+.cand .chm__h span{font-size:11.5px;font-weight:700;color:var(--ink-3)}
+.cand .chm__r{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid #efeff3}
+.cand .chm__r b{margin-right:auto;font-weight:700}
+.cand .seg{display:inline-flex;padding:3px;border-radius:10px;background:#f1f1f4}
+.cand .seg span{padding:4px 10px;border-radius:7px;font-size:12px;font-weight:700;color:var(--ink-3)}
+.cand .seg .on{background:#fff;color:var(--p-ink);box-shadow:0 1px 3px rgba(20,20,40,.14),inset 0 0 0 1.5px var(--p)}
+.cand .cursor{position:absolute;z-index:8;width:26px;height:26px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25));pointer-events:none}
+.cand .cursor svg{width:100%;height:100%;display:block}
+
+/* =================================================================
+   案A タブで切り替える舞台
+   ================================================================= */
+.fA{padding:120px 24px 128px}
+.fA .fa-in{max-width:1200px;margin:0 auto}
+.fA .fa-head{text-align:center}
+.fA h2{margin-top:16px;font-size:clamp(32px,4.2vw,58px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+.fA h2 .g{color:#8b8b96}
+.fA .fa-stage{position:relative;margin-top:60px;height:600px;border-radius:28px;background:radial-gradient(90% 70% at 50% 0%,var(--p-soft),var(--p-wash) 55%,#fff);box-shadow:inset 0 0 0 1px var(--p-line);overflow:hidden}
+.fA .fa-canvas{position:absolute;left:0;top:0;width:1200px;height:600px;transform-origin:0 0}
+.fA .fa-scene{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
+.fA .fa-scene.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.fA .fa-p{position:absolute;left:var(--x);top:var(--y)}
+.fA .fa-call{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:99px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(20,20,40,.5)}
+.fA .fa-call::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--act);box-shadow:0 0 0 4px rgba(255,181,71,.25)}
+.fA .fa-scene.on .fa-call{animation:faIn .5s .5s both}
+@keyframes faIn{from{opacity:0;transform:translateY(6px)}}
+.fA .ring{position:absolute;inset:4px;border-radius:10px;pointer-events:none;box-shadow:0 0 0 2px var(--bad);animation:faRing 2.4s ease-in-out infinite}
+@keyframes faRing{0%,100%{opacity:.25}50%{opacity:1}}
+.fA .fa-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.fA .fa-tab{position:relative;display:block;width:100%;padding:26px 26px 26px;border:0;border-radius:20px;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.fA .fa-tab .bar{position:absolute;left:26px;right:26px;top:0;height:2px;background:var(--line);overflow:hidden}
+.fA .fa-tab .bar i{display:block;height:100%;width:0;background:var(--p)}
+.fA .fa-tab.on{background:#f4f4f7}
+.fA .fa-tab.on .bar i{animation:faBar 7s linear both}
+.shot .fA .fa-tab.on .bar i{width:100%}
+@keyframes faBar{from{width:0}to{width:100%}}
+.fA .fa-tab .eyb{font-size:12.5px}
+.fA .fa-tab h3{margin-top:10px;font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.015em;color:var(--ink-3);transition:color .3s}
+.fA .fa-tab.on h3{color:var(--ink)}
+.fA .fa-tab p.b{margin-top:10px;font-size:15.5px;line-height:1.6;color:var(--ink-2)}
+@media (max-width:759px){
+  .fA{padding:80px 16px 88px}
+  .fA .fa-stage{height:420px;margin-top:40px;border-radius:22px}
+  .fA .fa-canvas{transform:none!important}
+  .fA .fa-p{left:var(--mx,var(--x));top:var(--my,var(--y))}
+  .fA .fa-call,.fA .fa-hide-m{display:none}
+  .fA .fa-tabs{grid-template-columns:1fr;gap:6px}
+  .fA .fa-tab{padding:20px 20px}
+  .fA .fa-tab .bar{left:20px;right:20px}
+  .fA .fa-tab:not(.on) p.b{display:none}
+  .fA .fa-tab h3{font-size:19px}
+}
+
+/* =================================================================
+   案B 大小の箱の詰め合わせ（bento）（お手本：Ramp の2トーン見出しの箱、Stripe の縦長＋横長、Trengo の1枚だけ濃い箱）
+   ================================================================= */
+.fB{padding:120px 24px 128px;background:var(--bg-2)}
+.fB .fb-in{max-width:1200px;margin:0 auto}
+.fB .fb-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
+.fB h2{margin-top:16px;font-size:clamp(32px,4vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.03em}
+.fB .fb-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:52px}
+.fB .t{position:relative;overflow:hidden;border-radius:26px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.fB .t-txt{position:relative;z-index:2;padding:34px 34px 0}
+.fB .t h3{font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.022em}
+.fB .t h3 .g{color:#8b8b96}
+.fB .t .eyb{font-size:12.5px;margin-bottom:12px}
+.fB .t p.b{margin-top:14px;max-width:470px;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.fB .t--inbox{grid-column:span 7;height:640px}
+.fB .t--ai{grid-column:span 5;height:640px;background:var(--p-dark);box-shadow:none;color:#fff}
+.fB .t--ai .eyb{color:color-mix(in srgb,var(--p) 45%,#fff)}
+.fB .t--ai h3 .g{color:rgba(255,255,255,.62)}
+.fB .t--ai p.b{color:rgba(255,255,255,.8)}
+.fB .t--s{grid-column:span 4;height:380px}
+.fB .t--s .t-txt{padding:30px 30px 0}
+.fB .t--s h3{font-size:22px;line-height:1.28}
+.fB .t--order{grid-column:span 12;height:460px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.fB .t--order .t-txt{padding:44px 44px}
+.fB .t--order h3{font-size:34px}
+.fB .vis{position:absolute;z-index:1}
+.fB .t--inbox .vis{left:34px;top:262px;width:820px}
+.fB .t--inbox .mk-msgs{justify-content:flex-start}
+.fB .t--ai .vis{left:34px;right:34px;top:300px;color:var(--ink)}
+.fB .t--ai .chm{padding-bottom:16px}
+.fB .t--ai .msg--ai{position:absolute;right:-6px;top:236px;width:300px;max-width:none;box-shadow:inset 0 0 0 1.5px var(--p-tint),0 20px 40px -20px rgba(0,0,0,.45);animation:fbPop 6s ease-in-out infinite}
+@keyframes fbPop{0%,8%{opacity:0;transform:translateY(10px)}16%,90%{opacity:1;transform:none}100%{opacity:0}}
+/* 小さな箱の絵 */
+.fB .chips{position:absolute;right:30px;bottom:30px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fB .chips .lbl{font-size:14px;padding:6px 12px;border-radius:9px}
+.fB .assign{position:absolute;left:30px;bottom:30px;width:210px;padding:8px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.07),0 18px 34px -16px rgba(30,24,90,.35);font-size:13px}
+.fB .assign p{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;font-weight:600}
+.fB .assign p.on{background:var(--p-wash);color:var(--p-ink)}
+.fB .assign p small{margin-left:auto;font-size:11px;color:var(--ink-3);font-weight:600}
+.fB .assign .dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10px;font-weight:800}
+.fB .assign h5{padding:4px 8px 6px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.fB .hand{position:absolute;left:30px;right:30px;bottom:30px;display:grid;gap:10px}
+.fB .hand .msg{font-size:13.5px}
+.fB .hand .msg--hand{animation:fbPop 6s ease-in-out infinite}
+.fB .rcv{position:absolute;left:30px;right:30px;bottom:30px;display:flex;align-items:flex-end;gap:14px}
+.fB .rcv .photo{flex:none;width:126px;padding:12px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.07),0 14px 28px -14px rgba(30,24,90,.35);text-align:center}
+.fB .rcv .photo .ok{display:grid;place-items:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:var(--ok-bg);color:var(--ok);font-weight:800;font-size:13px}
+.fB .rcv .photo b{display:block;font:800 16px/1.2 var(--f-logo);box-shadow:inset 0 -8px 0 rgba(255,181,71,.55)}
+.fB .rcv .photo small{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.fB .rcv .photo i{display:block;height:5px;margin-top:6px;border-radius:3px;background:#ececf1}
+.fB .rcv .to{flex:1;min-width:0;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.07),0 14px 28px -14px rgba(30,24,90,.35);font-size:13px}
+.fB .rcv .to p{display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+.fB .rcv .to em{font-style:normal;color:var(--ink-3)}
+.fB .rcv .to b{box-shadow:inset 0 -7px 0 rgba(255,181,71,.55)}
+.fB .rcv .to span{display:block;margin-top:8px;padding:7px 0;border-radius:8px;background:var(--p);color:#fff;text-align:center;font-weight:700;font-size:12.5px}
+.fB .rcv .arrow{position:absolute;left:132px;bottom:64px;color:var(--p);font-weight:800}
+/* 横長の箱：会話→注文の控え */
+.fB .t--order .ord{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--p-soft),var(--p-wash) 60%,#fff)}
+.fB .t--order .ord .chatlog{position:absolute;left:36px;top:40px;width:290px;padding:0}
+.fB .t--order .ord .chatlog .msg{font-size:13px;max-width:100%}
+.fB .t--order .ord .recap{position:absolute;left:350px;top:40px;width:340px}
+@media (max-width:1000px){
+  .fB .t--inbox,.fB .t--ai{grid-column:span 12}
+  .fB .t--s{grid-column:span 12}
+  .fB .t--order{grid-template-columns:1fr;height:auto}
+  .fB .t--order .ord{height:520px}
+}
+@media (max-width:759px){
+  .fB{padding:80px 14px 88px}
+  .fB .fb-head{grid-template-columns:1fr}
+  .fB .fb-grid{gap:12px;margin-top:36px}
+  .fB .t{border-radius:22px}
+  .fB .t-txt{padding:26px 24px 0}
+  .fB .t h3{font-size:23px}
+  .fB .t--inbox{height:600px}
+  .fB .t--inbox .vis{left:20px;top:300px;width:600px}
+  .fB .t--ai{height:auto;padding-bottom:24px}
+  .fB .t--ai .vis{position:relative;left:auto;right:auto;top:auto;margin:24px 20px 0}
+  .fB .t--ai .msg--ai{position:relative;right:auto;top:auto;width:auto;margin:-12px 0 0 30px}
+  .fB .t--s{height:auto;min-height:330px;padding-bottom:20px}
+  .fB .chips,.fB .hand,.fB .rcv{position:relative;left:auto;right:auto;bottom:auto;margin:22px 24px 0}
+  .fB .assign{position:relative;left:auto;bottom:auto;margin:22px 24px 0;width:auto;max-width:250px}
+  .fB .chips{flex-direction:row;flex-wrap:wrap;align-items:center;margin-top:14px!important}
+  .fB .t--order .t-txt{padding:28px 24px 8px}
+  .fB .t--order h3{font-size:26px}
+  .fB .t--order .ord{height:auto;padding:22px 18px 24px}
+  .fB .t--order .ord .chatlog{position:static;width:auto}
+  .fB .t--order .ord .recap{position:static;width:auto;margin-top:14px;padding:18px}
+}
+
+/* =================================================================
+   案C 左の見出しを止めて右の画面が変わる
+   ================================================================= */
+.fC{padding:120px 24px 40px}
+.fC .fc-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:400px minmax(0,1fr);gap:72px;align-items:start}
+.fC .fc-side{position:sticky;top:80px;padding-bottom:40px}
+.fC h2{margin-top:16px;font-size:44px;line-height:1.12;font-weight:800;letter-spacing:-.03em}
+.fC h2 .ln{position:relative;display:block;padding-left:26px;color:#8b8b96;transition:color .35s}
+.fC h2 .ln::before{content:"";position:absolute;left:0;top:.18em;bottom:.12em;width:3px;border-radius:2px;background:var(--line);transition:background .35s}
+.fC h2 .ln + .ln{margin-top:14px}
+.fC h2 .ln.on{color:var(--ink)}
+.fC h2 .ln.on::before{background:var(--p)}
+.fC h2 .ln small{display:block;margin-bottom:4px;font:800 13px/1.2 var(--f-logo);letter-spacing:.06em;color:var(--ink-3)}
+.fC h2 .ln.on small{color:var(--p-ink)}
+.fC .fc-panels{display:grid;gap:120px;padding-bottom:80px}
+.fC .fc-p .eyb{font-size:12.5px}
+.fC .fc-p h3{margin-top:12px;font-size:32px;line-height:1.18;font-weight:800;letter-spacing:-.022em}
+.fC .fc-p p.b{margin-top:14px;max-width:640px;font-size:17px;line-height:1.65;color:var(--ink-2)}
+.fC .ticks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.fC .ticks li{list-style:none;padding-top:12px;border-top:1.5px solid var(--ink);font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.fC .ticks li b{color:var(--ink)}
+.fC .stage{position:relative;height:460px;margin-top:30px;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,color-mix(in srgb,var(--p) 18%,#fff),color-mix(in srgb,var(--p) 7%,#fff) 70%);box-shadow:inset 0 0 0 1px var(--p-line)}
+.fC .stage .bg{position:absolute;opacity:.42;filter:blur(.6px) saturate(.7);pointer-events:none}
+.fC .stage .fg{position:absolute;z-index:3}
+/* 1 受信箱：待っている会話だけを手前に */
+.fC .s1 .bg{left:40px;top:40px;width:820px}
+.fC .s1 .fg{left:50%;top:76px;width:420px;margin-left:-210px;padding:10px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.06),0 40px 70px -30px rgba(30,24,90,.5)}
+.fC .s1 .fg .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 12px;font-weight:800;font-size:15px}
+.fC .s1 .fg .mk-toggle{font-size:13px}
+.fC .s1 .fg .mk-row{grid-template-columns:34px minmax(0,1fr);padding:12px 10px;border-radius:12px;border-bottom:0;font-size:13.5px}
+.fC .s1 .fg .mk-row + .mk-row{margin-top:2px}
+.fC .s1 .fg .mk-row__tx b{font-size:14px}
+.fC .s1 .fg .av{width:34px;height:34px}.fC .s1 .fg .av i{line-height:34px;font-size:11.5px}
+.fC .s1 .fg .wait{font-size:12px}
+.fC .s1 .fg .mk-row.late{background:#fff8f7;box-shadow:inset 3px 0 0 var(--bad)}
+.fC .s1 .cursor{left:calc(50% + 150px);top:104px;animation:fcCur 5s ease-in-out infinite}
+@keyframes fcCur{0%,100%{transform:translate(0,0)}40%,60%{transform:translate(-8px,-6px) scale(.92)}}
+/* 2 AI：段階を選ぶ瞬間 */
+.fC .s2 .bg{left:30px;top:30px;width:520px}
+.fC .s2 .fg{right:56px;top:64px;width:340px;padding:8px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,40,.06),0 40px 70px -30px rgba(30,24,90,.5)}
+.fC .s2 .fg h5{display:flex;align-items:center;gap:8px;padding:8px 10px 10px;font-size:13px;font-weight:800}
+.fC .s2 .fg h5 .ci{width:18px;height:18px}
+.fC .s2 .opt{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:11px 10px;border-radius:10px;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.fC .s2 .opt b{display:block;font-size:15px;color:var(--ink)}
+.fC .s2 .opt .r{width:18px;height:18px;margin-top:2px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c9c9d3}
+.fC .s2 .opt.on{background:var(--p-wash)}
+.fC .s2 .opt.on .r{box-shadow:inset 0 0 0 5px var(--p)}
+.fC .s2 .opt.on b{color:var(--p-ink)}
+.fC .s2 .cursor{right:96px;top:196px;animation:fcCur 5s ease-in-out infinite}
+.fC .s2 .msg--ai.fg{left:40px;right:auto;top:auto;bottom:40px;width:380px;max-width:none;padding:13px 16px;border-radius:16px 16px 4px 16px;box-shadow:inset 0 0 0 1.5px var(--p-tint),0 30px 60px -26px rgba(30,24,90,.5)}
+/* 3 注文：たくさんの控えの中の1枚 */
+.fC .s3 .grid{position:absolute;inset:-30px;display:grid;grid-template-columns:repeat(4,240px);gap:22px;justify-content:center;align-content:center;opacity:.5;filter:blur(.5px)}
+.fC .s3 .ghost{height:180px;padding:16px;border-radius:16px;background:rgba(255,255,255,.75)}
+.fC .s3 .ghost i{display:block;height:8px;margin-bottom:12px;border-radius:4px;background:color-mix(in srgb,var(--p) 14%,#fff)}
+.fC .s3 .ghost i:nth-child(odd){width:70%}
+.fC .s3 .recap.fg{left:50%;top:26px;width:380px;margin-left:-190px;padding:18px 20px 16px}
+.fC .s3 .recap .rc__row{padding:6px 0;font-size:13.5px}
+.fC .s3 .cursor{left:calc(50% - 20px);top:398px;animation:fcCur 5s ease-in-out infinite}
+@media (max-width:999px){
+  .fC .fc-in{grid-template-columns:1fr;gap:40px}
+  .fC .fc-side{position:static;padding:0}
+  .fC h2 .ln{color:var(--ink)}
+  .fC h2 .ln::before{background:var(--p)}
+}
+@media (max-width:759px){
+  .fC{padding:80px 16px 24px}
+  .fC h2{font-size:34px}
+  .fC .fc-panels{gap:72px;padding-bottom:56px}
+  .fC .fc-p h3{font-size:25px}
+  .fC .fc-p p.b{font-size:16px}
+  .fC .ticks{grid-template-columns:1fr;gap:12px}
+  .fC .stage{height:400px;margin-left:-16px;margin-right:-16px;border-radius:0}
+  .fC .s1 .fg{width:330px;margin-left:-165px;top:40px}
+  .fC .s1 .cursor{left:calc(50% + 110px);top:66px}
+  .fC .s2 .fg{right:16px;top:28px;width:300px}
+  .fC .s2 .cursor{right:40px;top:158px}
+  .fC .s2 .msg--ai.fg{left:16px;bottom:24px;width:310px}
+  .fC .s3 .recap.fg{width:330px;margin-left:-165px;top:18px;padding:14px 16px}
+  .fC .s3 .recap .rc__src{display:none}
+  .fC .s3 .cursor{left:calc(50% - 26px);top:336px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="pbSh" x="-5%" y="-30%" width="110%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1e185a" flood-opacity=".13"/></filter>
+    <linearGradient id="g-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient>
+    <symbol id="ch-wa" viewBox="0 0 24 24"><path fill="#25D366" d="M12 2.2a9.8 9.8 0 0 0-8.4 14.9L2.2 21.8l4.8-1.3A9.8 9.8 0 1 0 12 2.2z"/><path fill="#fff" d="M9.2 7.3c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.2 5 4.4c2.5 1 3 .8 3.5.7s1.7-.7 1.9-1.4.2-1.2.2-1.4-.3-.2-.6-.4-1.7-.8-2-.9-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6 0a6.8 6.8 0 0 1-3.4-3c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5c-.1-.1-.5-1.4-.7-1.9z"/></symbol>
+    <symbol id="ch-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g-ig)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16" cy="8" r="1" fill="#fff"/></symbol>
+    <symbol id="ch-tt" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#111"/><g fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#25F4EE" transform="translate(-.7 -.5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#FE2C55" transform="translate(.7 .5)"/><path d="M12.6 6.2v7.9a2.7 2.7 0 1 1-2.7-2.7" stroke="#fff"/><path d="M12.6 6.2c.4 1.8 1.6 3 3.4 3.2" stroke="#fff"/></g></symbol>
+    <symbol id="ch-sp" viewBox="0 0 24 24"><path d="M8.3 7.6a3.7 3.7 0 0 1 7.4 0" fill="none" stroke="#EE4D2D" stroke-width="1.9"/><path d="M4.2 7.4h15.6l-1 12.3a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z" fill="#EE4D2D"/><text x="12" y="17.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="9.5" fill="#fff">S</text></symbol>
+    <symbol id="ch-tp" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6" fill="#03AC0E"/><path d="M9.6 9.6a2.4 2.4 0 0 1 4.8 0" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M6.6 9.4h10.8l-1 8.2a1.5 1.5 0 0 1-1.5 1.3H9.1a1.5 1.5 0 0 1-1.5-1.3z" fill="#fff"/><circle cx="10.3" cy="13.6" r="1.25" fill="#03AC0E"/><circle cx="13.7" cy="13.6" r="1.25" fill="#03AC0E"/></symbol>
+  </defs>
+</svg>
+
+<header class="sh-top">
+  <a class="back" href="../">← 節の一覧</a>
+  <h1>主な機能3つ（features）— 3案</h1>
+  <p>今の弱い所：主な機能3つが左右交互の段で縦に長く、3つの違いが一目で分からない。</p>
+  <nav><a href="#A">案A タブで切り替える舞台</a><a href="#B">案B 大小の箱の詰め合わせ</a><a href="#C">案C 左の見出しを止めて右の画面が変わる</a></nav>
+</header>
+<div class="sh-now"><details><summary>今の節を見る</summary><img src="now.jpg" alt="今の節"></details></div>
+
+<!-- ============================== 案A ============================== -->
+<div class="sh-lab" id="A"><b>案A</b><span class="nm">タブで切り替える舞台型</span><span class="ref">お手本：<a href="https://www.intercom.com/" target="_blank" rel="noopener">Intercom</a>（https://www.intercom.com/）、<a href="https://www.clay.com/" target="_blank" rel="noopener">Clay</a>（https://www.clay.com/）</span><span class="how">効いている技法：大きな舞台を1つだけ置き、下の3列の説明そのものをタブにする（選んだ列だけ灰色の地＋上辺の進み具合の線）。舞台の中は窓を重ねて端からはみ出させ、要点は黒い札で画面の部品に直接貼る。7秒で次へ進む。</span></div>
+<section class="cand fA">
+  <div class="fa-in">
+    <div class="fa-head">
+      <p class="eyb">The answer</p>
+      <h2>One inbox. AI that knows your catalog.<br><span class="g">Orders that write themselves.</span></h2>
+    </div>
+    <div class="fa-stage">
+      <div class="fa-canvas">
+        <!-- 1 受信箱 -->
+        <div class="fa-scene on" data-i="0">
+          <div class="fa-p frame mk-inbox" style="--x:210px;--y:70px;width:900px;--mx:16px;--my:28px">
+            <div class="frame__bar"><i></i><i></i><i></i><span>tumbuhkan.com/chat</span></div>
+            <div class="mk-top"><b class="mk-title">Inbox</b><div class="mk-tabs"><span>Mine<i>2</i></span><span>Unassigned<i>3</i></span><span class="on">All<i>10</i></span></div><span class="mk-toggle"><i></i>Unreplied only</span></div>
+            <div class="mk-body">
+              <div class="mk-list">
+                <div class="mk-row" style="position:relative"><span class="ring"></span><span class="av av--d"><i>HS</i><svg class="av__ch"><use href="#ch-sp"/></svg></span><div class="mk-row__tx"><p><b>Hendra Susilo</b><span class="wait wait--late">21 min</span></p><p class="mk-row__msg">The parcel came, but the box is dented</p><p class="mk-row__meta"><span class="lbl">Complaint</span></p></div></div>
+                <div class="mk-row on"><span class="av av--e"><i>MU</i><svg class="av__ch"><use href="#ch-wa"/></svg></span><div class="mk-row__tx"><p><b>Maya Utami</b><span class="wait wait--soon">12 min</span></p><p class="mk-row__msg">Our office wants 40 boxes for Friday</p><p class="mk-row__meta"><span class="lbl">Bulk order</span><span class="pic">Rina</span></p></div></div>
+                <div class="mk-row"><span class="av av--b"><i>AN</i><svg class="av__ch"><use href="#ch-tt"/></svg></span><div class="mk-row__tx"><p><b>Andi Nugroho</b><span class="wait">6 min</span></p><p class="mk-row__msg">What’s the reseller price?</p><p class="mk-row__meta"><span class="lbl">Reseller</span><span class="pic">Dimas</span></p></div></div>
+                <div class="mk-row"><span class="av av--c"><i>VP</i><svg class="av__ch"><use href="#ch-ig"/></svg></span><div class="mk-row__tx"><p><b>Vina Pratama</b><span class="wait">4 min</span></p><p class="mk-row__msg">Can you ship to Bekasi?</p><p class="mk-row__meta"></p></div></div>
+                <div class="mk-row"><span class="av av--a"><i>SW</i><svg class="av__ch"><use href="#ch-tp"/></svg></span><div class="mk-row__tx"><p><b>Sari Wulandari</b><span class="wait">1 min</span></p><p class="mk-row__msg">Loved last month’s bakpia, ordering again</p><p class="mk-row__meta"><span class="lbl">VIP</span><span class="pic">Rina</span></p></div></div>
+              </div>
+              <div class="mk-thread">
+                <div class="mk-th"><p><b>Maya Utami</b><span><svg class="ci"><use href="#ch-wa"/></svg><span class="lbl">Bulk order</span></span></p><span class="mk-pic">Owner<b>Rina</b></span><span class="mk-btn">Wait for customer</span><span class="mk-btn">Done</span></div>
+                <div class="mk-msgs">
+                  <div class="m m--in">Hi, our office would like 40 boxes of bakpia for an event on Friday.</div>
+                  <div class="m m--in">Can you deliver to Jl. Magelang 8, Yogyakarta? Is there a special price?</div>
+                  <div class="mk-note"><small>Internal note · Dimas</small>Rina, there’s enough cheese stock for 40 boxes.</div>
+                </div>
+                <div class="mk-comp"><div class="mk-comp__tabs"><span class="on">Reply</span><span>Internal note</span></div><div class="mk-comp__box">Write a reply…</div><div class="mk-comp__bar"><span>Saved replies</span><span>AI draft</span><b>Send</b></div></div>
+              </div>
+            </div>
+          </div>
+          <span class="fa-p fa-call" style="--x:24px;--y:176px">Unreplied chats on top</span>
+          <span class="fa-p fa-call" style="--x:300px;--y:26px">Mine, Unassigned, All</span>
+          <span class="fa-p fa-call" style="--x:56px;--y:470px">Assign and label</span>
+        </div>
+        <!-- 2 AI -->
+        <div class="fa-scene" data-i="1">
+          <div class="fa-p frame" style="--x:150px;--y:64px;width:560px;--mx:16px;--my:28px">
+            <div class="frame__bar"><i></i><i></i><i></i><span>tumbuhkan.com/chat</span></div>
+            <div class="chatlog" style="background:#fcfcfb;height:500px">
+              <div class="msg msg--in">Is the cheese bakpia still available? How much for 3 boxes?</div>
+              <div class="msg msg--ai"><small>✨ Suggested reply · from catalog</small>Yes, the cheese bakpia is in stock. 3 boxes are Rp 105,000. Shall I prepare the order?</div>
+              <div class="msg msg--in">Yesterday’s order arrived damaged, can I get a refund?</div>
+              <div class="msg msg--hand">Refund request → handed to the team. The AI doesn’t answer this one.</div>
+            </div>
+          </div>
+          <div class="fa-p chm fa-hide-m" style="--x:680px;--y:120px;width:380px">
+            <div class="chm__h">AI replies<span>per channel</span></div>
+            <div class="chm__r"><svg class="ci"><use href="#ch-wa"/></svg><b>WhatsApp</b><span class="seg"><span>Off</span><span class="on">Suggest</span><span>Auto</span></span></div>
+            <div class="chm__r"><svg class="ci"><use href="#ch-ig"/></svg><b>Instagram</b><span class="seg"><span>Off</span><span class="on">Suggest</span><span>Auto</span></span></div>
+            <div class="chm__r"><svg class="ci"><use href="#ch-tt"/></svg><b>TikTok Shop</b><span class="seg"><span class="on">Off</span><span>Suggest</span><span>Auto</span></span></div>
+            <div class="chm__r"><svg class="ci"><use href="#ch-sp"/></svg><b>Shopee</b><span class="seg"><span>Off</span><span>Suggest</span><span class="on">Auto</span></span></div>
+            <div class="chm__r"><svg class="ci"><use href="#ch-tp"/></svg><b>Tokopedia</b><span class="seg"><span>Off</span><span class="on">Suggest</span><span>Auto</span></span></div>
+          </div>
+          <span class="fa-p fa-call" style="--x:96px;--y:330px">Complaints go straight to a person</span>
+          <span class="fa-p fa-call" style="--x:760px;--y:72px">Off, Suggest or Auto for each channel</span>
+        </div>
+        <!-- 3 注文 -->
+        <div class="fa-scene" data-i="2">
+          <div class="fa-p frame" style="--x:130px;--y:64px;width:540px;--mx:16px;--my:28px">
+            <div class="frame__bar"><i></i><i></i><i></i><span>tumbuhkan.com/chat</span></div>
+            <div class="chatlog" style="background:#fcfcfb;height:500px">
+              <div class="msg msg--in">Hi, is the cheese bakpia in stock? I’d like 4 boxes and 2 gift boxes 🎁</div>
+              <div class="msg msg--in">Send to Jl. Kaliurang 12, Yogyakarta. Sari, 0812-0000-1234</div>
+              <div class="msg msg--ai"><small>✨ Suggested reply</small>In stock! 4 boxes + 2 gift boxes, Rp 188,000 in total including shipping. Shall I prepare the order?</div>
+              <div class="msg msg--in msg--photo"><span class="rcpt"><i></i><i></i><i></i><b>Rp 188,000</b></span>Transferred 🙏</div>
+            </div>
+          </div>
+          <div class="fa-p recap" style="--x:620px;--y:96px;--mx:150px;--my:150px">
+            <div class="rc__h">Order recap<span>✨ Read again</span></div>
+            <div class="rc__src"><span>💬 4 messages</span><span>📷 Transfer photo</span></div>
+            <div class="rc__row"><em>Recipient</em><b class="fill" style="--d:.2s">Sari Wulandari</b></div>
+            <div class="rc__row"><em>Phone</em><b class="fill" style="--d:.5s">+62 812-0000-1234</b></div>
+            <div class="rc__row"><em>Address</em><b class="fill" style="--d:.8s">Jl. Kaliurang 12, Yogyakarta</b></div>
+            <div class="rc__row"><em>Bakpia × 4 boxes</em><b class="fill" style="--d:1.1s">Rp 140,000</b></div>
+            <div class="rc__row"><em>Gift box × 2</em><b class="fill" style="--d:1.4s">Rp 30,000</b></div>
+            <div class="rc__row"><em>Shipping</em><b class="fill" style="--d:1.7s">Rp 18,000</b></div>
+            <div class="rc__tot"><span>Total</span><span class="fill" style="--d:2s">Rp 188,000</span></div>
+            <div class="rc__ok"><span class="a">Save order</span><span class="b">Insert into reply</span></div>
+          </div>
+          <span class="fa-p fa-call" style="--x:1000px;--y:236px">Taken from the chat</span>
+          <span class="fa-p fa-call" style="--x:470px;--y:500px">Read from the receipt photo</span>
+        </div>
+      </div>
+    </div>
+    <div class="fa-tabs" role="tablist">
+      <button class="fa-tab on" role="tab" data-i="0"><span class="bar"><i></i></span><p class="eyb">Single inbox</p><h3>Five channels, one list, nothing slips through.</h3><p class="b">Every conversation from WhatsApp, Instagram, TikTok Shop, Shopee and Tokopedia lands in the same inbox, and the ones waiting <span class="nb">for a reply sit at the top.</span></p></button>
+      <button class="fa-tab" role="tab" data-i="1"><span class="bar"><i></i></span><p class="eyb">AI replies, your way</p><h3>Decide how far the AI goes, per channel.</h3><p class="b">Start with suggestions your team approves, then switch on automatic replies where you are confident. Prices and stock come only from your catalog, <span class="nb">never from the AI’s imagination.</span></p></button>
+      <button class="fa-tab" role="tab" data-i="2"><span class="bar"><i></i></span><p class="eyb">Chat to order</p><h3>Turn a conversation into an order in one click.</h3><p class="b">The AI reads the chat — including the transfer receipt photo — and fills in a draft order. Prices and totals are calculated by the system from your catalog, not by the AI. Your team just <span class="nb">checks one screen and saves.</span></p></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 案B ============================== -->
+<div class="sh-lab" id="B"><b>案B</b><span class="nm">大小の箱の詰め合わせ型（bento）</span><span class="ref">お手本：<a href="https://ramp.com/" target="_blank" rel="noopener">Ramp</a>（https://ramp.com/）、<a href="https://stripe.com/" target="_blank" rel="noopener">Stripe</a>（https://stripe.com/）、<a href="https://trengo.com/" target="_blank" rel="noopener">Trengo</a>（https://trengo.com/）</span><span class="how">効いている技法：主な機能3つを大きい箱、その証拠を小さい箱にして、大小で重みを付けて一度に全部見せる。見出しは「名詞（黒）＋効き目（灰）」の2トーン、画面のかけらは箱の下端と右端で切って続きを感じさせる。濃い箱は AI の1枚だけ。</span></div>
+<section class="cand fB">
+  <div class="fb-in">
+    <div class="fb-head">
+      <div>
+        <p class="eyb">The answer</p>
+        <h2>One inbox. AI that knows your catalog.<br>Orders that write themselves.</h2>
+      </div>
+    </div>
+    <div class="fb-grid">
+      <article class="t t--inbox">
+        <div class="t-txt">
+          <p class="eyb">Single inbox</p>
+          <h3>Five channels, one list, <span class="g">nothing slips through.</span></h3>
+          <p class="b">Every conversation from WhatsApp, Instagram, TikTok Shop, Shopee and Tokopedia lands in the same inbox, and the ones waiting <span class="nb">for a reply sit at the top.</span></p>
+        </div>
+        <div class="vis frame mk-inbox">
+          <div class="frame__bar"><i></i><i></i><i></i><span>tumbuhkan.com/chat</span></div>
+          <div class="mk-top"><b class="mk-title">Inbox</b><div class="mk-tabs"><span>Mine<i>2</i></span><span>Unassigned<i>3</i></span><span class="on">All<i>10</i></span></div><span class="mk-toggle"><i></i>Unreplied only</span></div>
+          <div class="mk-body">
+            <div class="mk-list">
+              <div class="mk-row"><span class="av av--d"><i>HS</i><svg class="av__ch"><use href="#ch-sp"/></svg></span><div class="mk-row__tx"><p><b>Hendra Susilo</b><span class="wait wait--late">21 min</span></p><p class="mk-row__msg">The parcel came, but the box is dented</p><p class="mk-row__meta"><span class="lbl">Complaint</span></p></div></div>
+              <div class="mk-row on"><span class="av av--e"><i>MU</i><svg class="av__ch"><use href="#ch-wa"/></svg></span><div class="mk-row__tx"><p><b>Maya Utami</b><span class="wait wait--soon">12 min</span></p><p class="mk-row__msg">Our office wants 40 boxes for Friday</p><p class="mk-row__meta"><span class="lbl">Bulk order</span><span class="pic">Rina</span></p></div></div>
+              <div class="mk-row"><span class="av av--b"><i>AN</i><svg class="av__ch"><use href="#ch-tt"/></svg></span><div class="mk-row__tx"><p><b>Andi Nugroho</b><span class="wait">6 min</span></p><p class="mk-row__msg">What’s the reseller price?</p><p class="mk-row__meta"><span class="lbl">Reseller</span><span class="pic">Dimas</span></p></div></div>
+              <div class="mk-row"><span class="av av--c"><i>VP</i><svg class="av__ch"><use href="#ch-ig"/></svg></span><div class="mk-row__tx"><p><b>Vina Pratama</b><span class="wait">4 min</span></p><p class="mk-row__msg">Can you ship to Bekasi?</p><p class="mk-row__meta"></p></div></div>
+            </div>
+            <div class="mk-thread">
+              <div class="mk-th"><p><b>Maya Utami</b><span><svg class="ci"><use href="#ch-wa"/></svg><span class="lbl">Bulk order</span></span></p><span class="mk-pic">Owner<b>Rina</b></span><span class="mk-btn">Done</span></div>
+              <div class="mk-msgs">
+                <div class="m m--in">Hi, our office would like 40 boxes of bakpia for an event on Friday.</div>
+                <div class="mk-note"><small>Internal note · Dimas</small>Rina, there’s enough cheese stock for 40 boxes.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="t t--ai">
+        <div class="t-txt">
+          <p class="eyb">AI replies, your way</p>
+          <h3>Decide how far the AI goes, <span class="g">per channel.</span></h3>
+          <p class="b">Start with suggestions your team approves, then switch on automatic replies where you are confident. Prices and stock come only from your catalog, <span class="nb">never from the AI’s imagination.</span></p>
+        </div>
+        <div class="vis">
+          <div class="chm">
+            <div class="chm__h">AI replies<span>per channel</span></div>
+            <div class="chm__r"><svg class="ci"><use href="#ch-wa"/></svg><b>WhatsApp</b><span class="seg"><span>Off</span><span class="on">Suggest</span><span>Auto</span></span></div>
+            <div class="chm__r"><svg class="ci"><use href="#ch-ig"/></svg><b>Instagram</b><span class="seg"><span>Off</span><span class="on">Suggest</span><span>Auto</span></span></div>
+            <div class="chm__r"><svg class="ci"><use href="#ch-tt"/></svg><b>TikTok Shop</b><span class="seg"><span class="on">Off</span><span>Suggest</span><span>Auto</span></span></div>
+            <div class="chm__r"><svg class="ci"><use href="#ch-sp"/></svg><b>Shopee</b><span class="seg"><span>Off</span><span>Suggest</span><span class="on">Auto</span></span></div>
+          </div>
+          <div class="msg msg--ai"><small>✨ Suggested reply · from catalog</small>Yes, the cheese bakpia is in stock. 3 boxes are Rp 105,000. Shall I prepare the order?</div>
+        </div>
+      </article>
+
+      <article class="t t--s">
+        <div class="t-txt"><h3>Assign and label chats: <span class="g">bulk orders, complaints, resellers, VIP.</span></h3></div>
+        <div class="assign"><h5>Assign to</h5><p class="on"><span class="dot" style="background:#9161cf">R</span>Rina<small>Owner</small></p><p><span class="dot" style="background:#2f86cc">D</span>Dimas</p></div>
+        <div class="chips"><span class="lbl">Bulk order</span><span class="lbl">Complaint</span><span class="lbl">Reseller</span><span class="lbl">VIP</span></div>
+      </article>
+      <article class="t t--s">
+        <div class="t-txt"><h3>Complaints, refunds and discount requests <span class="g">go straight to a person.</span></h3></div>
+        <div class="hand">
+          <div class="msg msg--in">Yesterday’s order arrived damaged, can I get a refund?</div>
+          <div class="msg msg--hand">Refund request → handed to the team. The AI doesn’t answer this one.</div>
+        </div>
+      </article>
+      <article class="t t--s">
+        <div class="t-txt"><h3>The transfer amount is read from the receipt photo <span class="g">and confirmed by a person.</span></h3></div>
+        <div class="rcv">
+          <div class="photo"><span class="ok">✓</span><small>Transfer</small><b>Rp 188,000</b><i></i><i style="width:70%"></i></div>
+          <div class="to"><p><em>Payment</em><b>Rp 188,000</b></p><span>Confirm</span></div>
+        </div>
+      </article>
+
+      <article class="t t--order">
+        <div class="t-txt">
+          <p class="eyb">Chat to order</p>
+          <h3>Turn a conversation into an order <span class="g">in one click.</span></h3>
+          <p class="b">The AI reads the chat — including the transfer receipt photo — and fills in a draft order. Prices and totals are calculated by the system from your catalog, not by the AI. Your team just <span class="nb">checks one screen and saves.</span></p>
+        </div>
+        <div class="ord">
+          <div class="chatlog">
+            <div class="msg msg--in">Hi, is the cheese bakpia in stock? I’d like 4 boxes and 2 gift boxes 🎁</div>
+            <div class="msg msg--in">Send to Jl. Kaliurang 12, Yogyakarta. Sari, 0812-0000-1234</div>
+            <div class="msg msg--in msg--photo"><span class="rcpt"><i></i><i></i><i></i><b>Rp 188,000</b></span>Transferred 🙏</div>
+          </div>
+          <div class="recap">
+            <div class="rc__h">Order recap<span>✨ Read again</span></div>
+            <div class="rc__src"><span>💬 4 messages</span><span>📷 Transfer photo</span></div>
+            <div class="rc__row"><em>Recipient</em><b class="fill" style="--d:.2s">Sari Wulandari</b></div>
+            <div class="rc__row"><em>Address</em><b class="fill" style="--d:.6s">Jl. Kaliurang 12, Yogyakarta</b></div>
+            <div class="rc__row"><em>Bakpia × 4 boxes</em><b class="fill" style="--d:1s">Rp 140,000</b></div>
+            <div class="rc__row"><em>Gift box × 2</em><b class="fill" style="--d:1.4s">Rp 30,000</b></div>
+            <div class="rc__row"><em>Shipping</em><b class="fill" style="--d:1.8s">Rp 18,000</b></div>
+            <div class="rc__tot"><span>Total</span><span class="fill" style="--d:2.2s">Rp 188,000</span></div>
+            <div class="rc__ok"><span class="a">Save order</span><span class="b">Insert into reply</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 案C ============================== -->
+<div class="sh-lab" id="C"><b>案C</b><span class="nm">左の見出しを止めて右の画面が変わる型</span><span class="ref">お手本：<a href="https://front.com/" target="_blank" rel="noopener">Front</a>（https://front.com/）</span><span class="how">効いている技法：節の見出しの3文をそのまま左の目次にして止め、読んでいる機能の文だけを濃くする。右は画面全体を薄く溶かし、その機能の決め手の部品1つだけを白く拡大して手前に出し、カーソルを置いて「選ぶ瞬間」を止め絵で見せる。</span></div>
+<section class="cand fC">
+  <div class="fc-in">
+    <div class="fc-side">
+      <p class="eyb">The answer</p>
+      <h2><span class="ln on" data-i="0"><small>01</small>One inbox.</span><span class="ln" data-i="1"><small>02</small>AI that knows your catalog.</span><span class="ln" data-i="2"><small>03</small>Orders that write themselves.</span></h2>
+    </div>
+    <div class="fc-panels">
+      <div class="fc-p" data-i="0">
+        <p class="eyb">Single inbox</p>
+        <h3>Five channels, one list, nothing slips through.</h3>
+        <p class="b">Every conversation from WhatsApp, Instagram, TikTok Shop, Shopee and Tokopedia lands in the same inbox, and the ones waiting <span class="nb">for a reply sit at the top.</span></p>
+        <div class="stage s1">
+          <div class="bg frame mk-inbox">
+            <div class="frame__bar"><i></i><i></i><i></i><span>tumbuhkan.com/chat</span></div>
+            <div class="mk-top"><b class="mk-title">Inbox</b><div class="mk-tabs"><span>Mine<i>2</i></span><span>Unassigned<i>3</i></span><span class="on">All<i>10</i></span></div><span class="mk-toggle"><i></i>Unreplied only</span></div>
+            <div class="mk-body"><div class="mk-list">
+              <div class="mk-row"><span class="av av--a"><i>SW</i></span><div class="mk-row__tx"><p><b>Sari Wulandari</b><span class="wait">1 min</span></p><p class="mk-row__msg">Loved last month’s bakpia</p><p class="mk-row__meta"></p></div></div>
+              <div class="mk-row"><span class="av av--c"><i>VP</i></span><div class="mk-row__tx"><p><b>Vina Pratama</b><span class="wait">4 min</span></p><p class="mk-row__msg">Can you ship to Bekasi?</p><p class="mk-row__meta"></p></div></div>
+              <div class="mk-row"><span class="av av--b"><i>AN</i></span><div class="mk-row__tx"><p><b>Andi Nugroho</b><span class="wait">6 min</span></p><p class="mk-row__msg">What’s the reseller price?</p><p class="mk-row__meta"></p></div></div>
+            </div><div class="mk-thread"><div class="mk-msgs"><div class="m m--in">Hi, our office would like 40 boxes of bakpia for an event on Friday.</div></div></div></div>
+          </div>
+          <div class="fg">
+            <div class="hd">Inbox<span class="mk-toggle"><i></i>Unreplied only</span></div>
+            <div class="mk-row late"><span class="av av--d"><i>HS</i><svg class="av__ch"><use href="#ch-sp"/></svg></span><div class="mk-row__tx"><p><b>Hendra Susilo</b><span class="wait wait--late">21 min</span></p><p class="mk-row__msg">The parcel came, but the box is dented</p><p class="mk-row__meta"><span class="lbl">Complaint</span></p></div></div>
+            <div class="mk-row"><span class="av av--e"><i>MU</i><svg class="av__ch"><use href="#ch-wa"/></svg></span><div class="mk-row__tx"><p><b>Maya Utami</b><span class="wait wait--soon">12 min</span></p><p class="mk-row__msg">Our office wants 40 boxes for Friday</p><p class="mk-row__meta"><span class="lbl">Bulk order</span><span class="pic">Rina</span></p></div></div>
+            <div class="mk-row"><span class="av av--b"><i>AN</i><svg class="av__ch"><use href="#ch-tt"/></svg></span><div class="mk-row__tx"><p><b>Andi Nugroho</b><span class="wait">6 min</span></p><p class="mk-row__msg">What’s the reseller price?</p><p class="mk-row__meta"><span class="lbl">Reseller</span><span class="pic">Dimas</span></p></div></div>
+          </div>
+          <span class="cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10.4 19z" fill="#16161D" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        </div>
+        <ul class="ticks">
+          <li><b>Unreplied chats on top</b>, with a reply-time target per channel and a warning before one is missed.</li>
+          <li><b>Assign and label</b> chats: bulk orders, complaints, resellers, VIP.</li>
+          <li><b>Mine, Unassigned, All</b> plus internal notes, so everyone knows their part.</li>
+        </ul>
+      </div>
+
+      <div class="fc-p" data-i="1">
+        <p class="eyb">AI replies, your way</p>
+        <h3>Decide how far the AI goes, per channel.</h3>
+        <p class="b">Start with suggestions your team approves, then switch on automatic replies where you are confident. Prices and stock come only from your catalog, <span class="nb">never from the AI’s imagination.</span></p>
+        <div class="stage s2">
+          <div class="bg frame">
+            <div class="frame__bar"><i></i><i></i><i></i><span>tumbuhkan.com/chat</span></div>
+            <div class="chatlog" style="background:#fcfcfb;height:420px">
+              <div class="msg msg--in">Is the cheese bakpia still available? How much for 3 boxes?</div>
+              <div class="msg msg--in">Yesterday’s order arrived damaged, can I get a refund?</div>
+              <div class="msg msg--hand">Refund request → handed to the team. The AI doesn’t answer this one.</div>
+            </div>
+          </div>
+          <div class="fg">
+            <h5><svg class="ci"><use href="#ch-wa"/></svg>AI replies on WhatsApp</h5>
+            <div class="opt"><span class="r"></span><span><b>Off</b>The AI doesn’t reply.</span></div>
+            <div class="opt on"><span class="r"></span><span><b>Suggest</b>The AI drafts, your team sends.</span></div>
+            <div class="opt"><span class="r"></span><span><b>Auto</b>The AI replies on its own.</span></div>
+          </div>
+          <div class="msg msg--ai fg"><small>✨ Suggested reply · from catalog</small>Yes, the cheese bakpia is in stock. 3 boxes are Rp 105,000. Shall I prepare the order?</div>
+          <span class="cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10.4 19z" fill="#16161D" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        </div>
+        <ul class="ticks">
+          <li><b>Off, Suggest or Auto</b> for each channel.</li>
+          <li><b>Complaints, refunds and discount requests</b> go straight to a person.</li>
+          <li><b>Saved replies</b> for the answers you type every day.</li>
+        </ul>
+      </div>
+
+      <div class="fc-p" data-i="2">
+        <p class="eyb">Chat to order</p>
+        <h3>Turn a conversation into an order in one click.</h3>
+        <p class="b">The AI reads the chat — including the transfer receipt photo — and fills in a draft order. Prices and totals are calculated by the system from your catalog, not by the AI. Your team just <span class="nb">checks one screen and saves.</span></p>
+        <div class="stage s3">
+          <div class="grid" aria-hidden="true">
+            <div class="ghost"><i></i><i></i><i></i><i></i><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="ghost"><i></i><i></i><i></i><i></i><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i></div><div class="ghost"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="recap fg">
+            <div class="rc__h">Order recap<span>✨ Read again</span></div>
+            <div class="rc__src"><span>💬 4 messages</span><span>📷 Transfer photo</span></div>
+            <div class="rc__row"><em>Recipient</em><b>Sari Wulandari</b></div>
+            <div class="rc__row"><em>Phone</em><b>+62 812-0000-1234</b></div>
+            <div class="rc__row"><em>Address</em><b>Jl. Kaliurang 12, Yogyakarta</b></div>
+            <div class="rc__row"><em>Bakpia × 4 boxes</em><b>Rp 140,000</b></div>
+            <div class="rc__row"><em>Gift box × 2</em><b>Rp 30,000</b></div>
+            <div class="rc__row"><em>Shipping</em><b>Rp 18,000</b></div>
+            <div class="rc__tot"><span>Total</span><span>Rp 188,000</span></div>
+            <div class="rc__ok"><span class="a">Save order</span><span class="b">Insert into reply</span></div>
+          </div>
+          <span class="cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10.4 19z" fill="#16161D" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        </div>
+        <ul class="ticks">
+          <li><b>Recipient, phone, address and items</b> are taken from the chat.</li>
+          <li><b>The transfer amount</b> is read from the receipt photo and confirmed by a person.</li>
+          <li><b>Every order from chat is kept in one place</b> and counted on the dashboard.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<p class="sh-end">候補は Chat の英語原稿（copy/chat.en.ts）と画面の模型の文言で描いています。色は製品ごとに --p だけ差し替わります。<code>?shot=1</code> で動きを止めます（案A は1つ目のタブ、案C は1つ目の行で止まります）。</p>
+
+<script>
+(function(){
+  var shot=document.documentElement.classList.contains('shot');
+  // 案A：舞台は 1200×600 で組んである。幅に合わせて縮める（スマホは縮めずに窓を左から切り出す）
+  var stage=document.querySelector('.fA .fa-stage'),canvas=document.querySelector('.fA .fa-canvas');
+  function fitA(){ if(innerWidth<760){canvas.style.transform='';return}
+    var s=Math.min(1,stage.clientWidth/1200);canvas.style.transform='scale('+s+')';stage.style.height=(600*s)+'px';
+    canvas.style.left=Math.max(0,(stage.clientWidth-1200)/2)+'px'; }
+  addEventListener('resize',fitA);fitA();
+  // 案A：タブ。7秒で次へ。押したらそこへ
+  var tabs=[].slice.call(document.querySelectorAll('.fA .fa-tab')),scenes=[].slice.call(document.querySelectorAll('.fA .fa-scene')),cur=0,timer;
+  function go(i){cur=i;tabs.forEach(function(t,k){t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});
+    scenes.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    var bar=tabs[i].querySelector('.bar i');bar.style.animation='none';void bar.offsetWidth;bar.style.animation='';
+    clearTimeout(timer);if(!shot&&!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setTimeout(function(){go((cur+1)%3)},7000);}
+  tabs.forEach(function(t,k){t.addEventListener('click',function(){go(k)})});
+  go(0);
+  // 案C：読んでいる機能の文だけを濃く
+  var lns=[].slice.call(document.querySelectorAll('.fC h2 .ln')),ps=[].slice.call(document.querySelectorAll('.fC .fc-p'));
+  if(!shot&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=+e.target.dataset.i;lns.forEach(function(l,k){l.classList.toggle('on',k===i)})}})},{rootMargin:'-45% 0px -50% 0px'});
+    ps.forEach(function(p){io.observe(p)});
+  }
+})();
+</script>
+</body>
+</html>
