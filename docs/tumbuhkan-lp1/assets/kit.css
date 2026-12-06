@@ -713,58 +713,182 @@ em { font-style: normal; }
 .hm .head h2 em { color: var(--p); }
 .hm .sec--dark h2 em { color: var(--p-on-dark); }
 
-/* ---------- ファーストビュー ---------- */
+/* ---------- ファーストビュー：左＝見出し・ボタン・4製品、右＝等角の店の絵（mocks/home-shop.tsx） ---------- */
+.hm-hero { padding: 56px 0 64px; }
+/* 地：Chat の LP と同じにじみ＋等角の格子（30°）を絵のまわりだけ */
+.hm-hero::before { background: repeating-linear-gradient(30deg, #e2eafa 0 1px, transparent 1px 34px), repeating-linear-gradient(150deg, #e2eafa 0 1px, transparent 1px 34px); -webkit-mask-image: radial-gradient(56% 74% at 74% 50%, #000, transparent 78%); mask-image: radial-gradient(56% 74% at 74% 50%, #000, transparent 78%); opacity: 1; }
 .hm-hero h1 { font-size: clamp(48px, 6.2vw, 84px); line-height: 0.98; letter-spacing: -0.045em; }
-.hm-hero .hero__grid { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); }
+.hm-hero .hero__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 16px; }
+.hm-hero .lead { font-size: 19px; }
 /* 製品を選ぶ：4製品（製品の色のアイコン）→ 各製品のページ */
 .hm-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 2px; margin-top: 26px; }
 .hm-pick__l { margin-right: 6px; font-size: 14px; font-weight: 600; color: var(--ink-3); }
 .hm-pick__it { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 5px; border-radius: 11px; font-size: 15px; font-weight: 700; color: var(--ink); transition: background 0.2s, box-shadow 0.2s; }
 .hm-pick__it:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--p-line), 0 10px 20px -14px color-mix(in srgb, var(--p) 70%, transparent); }
-.hm-pick__ic { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--p); color: #fff; }
-.hm-pick__ic svg { width: 15px; height: 15px; }
+.hm-pick__ic { flex: none; width: 26px; height: 26px; padding: 5.5px; border-radius: 8px; background: var(--p); color: #fff; }
 
-/* 模型：上＝受信箱の会話と「この会話の注文」（Chat の紫）、下＝注文・帳簿・歩合の3枚（それぞれの色） */
-.hm-shot { position: relative; isolation: isolate; }
-.hm-shot__app { position: relative; }
-.hm-shot__app::before { content: ''; position: absolute; z-index: -1; inset: -16% -10% -10% -12%; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--p) 20%, transparent), transparent 75%); }
-.hm-app__in { display: grid; grid-template-columns: minmax(0, 1fr) 222px; height: 264px; font-size: 13px; }
-.hm-th { display: flex; flex-direction: column; min-width: 0; border-right: 1px solid var(--line); }
-.hm-th__h { display: flex; align-items: center; gap: 9px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
-.hm-th__h p { min-width: 0; line-height: 1.25; }
-.hm-th__h b { display: block; font-size: 13px; }
-.hm-th__h p span { display: block; font-size: 11px; color: var(--ink-3); }
-.hm-th__msgs { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 0; padding: 14px; overflow: hidden; }
-.hm-th__msgs > * { flex-shrink: 0; }
-.hm-sent { align-self: flex-end; display: grid; gap: 7px; box-shadow: inset 0 0 0 1.5px var(--p-tint); border-bottom-right-radius: 4px; }
-.hm-plink { display: inline-flex; align-items: center; gap: 6px; justify-self: start; padding: 5px 9px; border-radius: 8px; background: var(--p-wash); font-size: 11.5px; font-weight: 800; color: var(--p-ink); white-space: nowrap; }
-.hm-plink svg { width: 14px; height: 14px; }
-.hm-paid { align-self: flex-end; padding: 4px 10px; border-radius: 999px; background: var(--ok-bg); font-size: 11.5px; font-weight: 800; color: var(--ok); white-space: nowrap; }
-.hm-op { display: flex; flex-direction: column; min-width: 0; padding: 12px 14px 14px; }
-.hm-op__h { margin-bottom: 4px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-.hm-op__row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; }
-.hm-op__row span { line-height: 1.3; }
-.hm-op__row small { display: block; font-size: 10.5px; color: var(--ink-3); }
-.hm-op__row b { font-weight: 700; white-space: nowrap; }
-.hm-op__tot { display: flex; justify-content: space-between; margin-top: 4px; padding-top: 8px; border-top: 1.5px solid var(--ink); font-size: 13.5px; font-weight: 800; }
-.hm-op__btn { display: grid; place-items: center; height: 34px; margin-top: auto; border-radius: 9px; background: var(--p); font-size: 12px; font-weight: 700; color: #fff; }
-.js [data-seq] .hm-op__btn[data-at] { opacity: 0.5; transform: none; }
-.js [data-seq] .hm-op__btn[data-at].on { opacity: 1; }
-.hm-rail { display: block; width: 100%; height: 44px; overflow: visible; }
-.hm-rail path { fill: none; stroke: var(--p); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 9; opacity: 0.6; vector-effect: non-scaling-stroke; animation: flowD 1.6s linear infinite; }
-.hm-outs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.hm-oc { position: relative; padding: 13px 14px 14px; border-radius: 15px; background: #fff; box-shadow: var(--sh), 0 0 0 1px rgba(20, 20, 40, 0.05); }
-.hm-oc::before { content: ''; position: absolute; z-index: -1; inset: -34% -22%; pointer-events: none; background: radial-gradient(closest-side, color-mix(in srgb, var(--p) 24%, transparent), transparent 72%); }
-.hm-oc__h { display: flex; align-items: center; gap: 8px; font-family: var(--f-logo); font-size: 14px; font-weight: 750; letter-spacing: -0.02em; line-height: 1; }
-.hm-oc__h .prodword, .hm-pc h3 .prodword, .hm-node h3 .prodword { color: var(--p); font-weight: 650; }
-.hm-oc__h .prodword { color: var(--p-ink); }
-.hm-oc__ic { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--p); color: #fff; }
-.hm-oc__ic svg { width: 15px; height: 15px; }
-.hm-oc__t { margin-top: 10px; font-size: 12.5px; font-weight: 700; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hm-oc__chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-.hm-chip-p { background: var(--p-soft); color: var(--p-ink); }
-.hm-oc__kv { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 6px; font-size: 11.5px; color: var(--ink-3); }
-.hm-oc__kv b { font-size: 13.5px; font-weight: 800; color: var(--p-ink); white-space: nowrap; }
+/* 絵の箱。上下にはみ出し、右は画面の端まで。後ろに4製品の色のにじみ */
+/* 右へのはみ出しは画面の余白（(100vw − 1180px) / 2）までに収める（札が画面の外で切れない） */
+.hm-shop { position: relative; isolation: isolate; width: min(121%, calc(97% + (100vw - 1180px) / 2 + 14px)); margin: -20px 0 -48px -3%; }
+.hm-shop::before { content: ''; position: absolute; z-index: -1; inset: 4% 2% 0; pointer-events: none; background: radial-gradient(28% 26% at 50% 16%, rgba(91, 79, 214, 0.2), transparent 72%), radial-gradient(28% 30% at 86% 40%, rgba(8, 145, 178, 0.18), transparent 72%), radial-gradient(28% 30% at 14% 44%, rgba(225, 29, 72, 0.14), transparent 72%), radial-gradient(34% 28% at 54% 84%, rgba(22, 163, 74, 0.16), transparent 72%); }
+.hm-iso { display: block; width: 100%; height: auto; overflow: visible; --ol: #26346f; }
+.hm-iso polygon, .hm-iso path, .hm-iso line, .hm-iso rect, .hm-iso ellipse, .hm-iso circle { stroke: var(--ol); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+/* 面の色：1＝上・2＝左下を向く面・3＝右下を向く面（光は左上から） */
+.hm-iso .s1 { fill: #f3f7ff; }
+.hm-iso .s2 { fill: url(#hmSlabL); }
+.hm-iso .s3 { fill: #2257d6; }
+.hm-iso .w1 { fill: #eaf1ff; }
+.hm-iso .w2 { fill: url(#hmWR); }
+.hm-iso .w3 { fill: url(#hmWL); }
+.hm-iso .bb { fill: #3d76ee; }
+.hm-iso .m1 { fill: #eef4ff; }
+.hm-iso .m2 { fill: #bcd3fc; }
+.hm-iso .m3 { fill: #8fb4f8; }
+.hm-iso .fl { stroke: #dde7fb; }
+.hm-iso .gsh { fill: #1d4ed8; opacity: 0.26; stroke: none; }
+.hm-iso .wf { fill: #fff; }
+.hm-iso .gl { fill: url(#hmGl); }
+.hm-iso .glh { fill: #fff; opacity: 0.75; stroke: none; }
+/* 部屋ごと（data-p の製品の色から） */
+.hm-iso .z1 { fill: color-mix(in srgb, var(--p) 13%, #fff); }
+.hm-iso .z2, .hm-iso .z3 { fill: color-mix(in srgb, var(--p) 40%, #fff); }
+.hm-iso .f1 { fill: #fff; }
+.hm-iso .f2 { fill: color-mix(in srgb, var(--p) 10%, #fff); }
+.hm-iso .f3 { fill: color-mix(in srgb, var(--p) 24%, #fff); }
+.hm-iso .a1 { fill: color-mix(in srgb, var(--p) 58%, #fff); }
+.hm-iso .a2 { fill: var(--p); }
+.hm-iso .a3 { fill: color-mix(in srgb, var(--p) 74%, #000); }
+.hm-iso .G1 { fill: color-mix(in srgb, var(--p) 22%, #fff); }
+.hm-iso .G2 { fill: color-mix(in srgb, var(--p) 36%, #fff); }
+.hm-iso .G3 { fill: color-mix(in srgb, var(--p) 50%, #fff); }
+.hm-iso .L1 { fill: #fff; }
+.hm-iso .L2 { fill: color-mix(in srgb, var(--p) 18%, #fff); }
+.hm-iso .L3 { fill: color-mix(in srgb, var(--p) 36%, #fff); }
+.hm-iso .k1 { fill: #f7d9a6; }
+.hm-iso .k2 { fill: #ebbb76; }
+.hm-iso .k3 { fill: #d59d57; }
+.hm-iso .p1, .hm-iso .pw, .hm-iso .scr { fill: #fff; }
+.hm-iso .p2 { fill: #f1f3f9; }
+.hm-iso .p3 { fill: #e1e5ef; }
+.hm-iso .d1 { fill: #4c5589; }
+.hm-iso .d2 { fill: #373f72; }
+.hm-iso .d3 { fill: #29305d; }
+.hm-iso .pa, .hm-iso .sct, .hm-iso .sout { fill: var(--p); }
+.hm-iso .tp { fill: #c98a42; opacity: 0.5; stroke: none; }
+.hm-iso .bk { fill: #2a2f4f; stroke: none; }
+.hm-iso .ky { fill: #dde2ee; stroke: none; }
+.hm-iso .hd { fill: #8a91b3; stroke: none; }
+.hm-iso .vn { fill: #fff; opacity: 0.8; stroke: none; }
+.hm-iso .ln { fill: none; }
+.hm-iso .pl { stroke: #c4cbdc; }
+.hm-iso .rl { stroke: #9aa6c8; }
+.hm-iso .sct, .hm-iso .scs, .hm-iso .scl, .hm-iso .swl, .hm-iso .sin, .hm-iso .sout, .hm-iso .ups, .hm-iso .cel, .hm-iso .lcdl { stroke: none; }
+.hm-iso .scs { fill: color-mix(in srgb, var(--p) 12%, #fff); }
+.hm-iso .scl { fill: #c9cfde; }
+.hm-iso .swl { fill: #fff; opacity: 0.85; }
+.hm-iso .sin { fill: #eceff6; }
+.hm-iso .ups { fill: color-mix(in srgb, var(--p) 20%, #fff); }
+.hm-iso .cel { fill: #eef0f5; }
+.hm-iso .cwa { fill: #25d366; }
+.hm-iso .cig { fill: #e1306c; }
+.hm-iso .ctt { fill: #16161d; }
+.hm-iso .csp { fill: #ee4d2d; }
+.hm-iso .ctp { fill: #03ac0e; }
+.hm-iso .lcd { fill: #c4f3d2; }
+.hm-iso .lcdl { fill: #2a7a45; }
+.hm-iso .pad { fill: #3a4275; }
+.hm-iso .lmp0 { fill: #c9cedb; }
+.hm-iso .lmp { fill: #22c55e; }
+.hm-iso .hand { stroke-width: 1.4; }
+.hm-iso .gal1 { fill: #cfe8ff; }
+.hm-iso .gal3 { fill: #8cc6f7; }
+.hm-iso .tpr { fill: #ef4444; }
+.hm-iso .tpb { fill: #3b82f6; }
+.hm-iso .dial { fill: #c9cedb; }
+.hm-iso .rng { fill: #fff6d8; }
+/* 人：顔の無い後ろ姿。服＝部屋の製品の色 */
+.hm-iso .sh { fill: var(--p); }
+.hm-iso .sh2 { fill: color-mix(in srgb, var(--p) 76%, #000); }
+.hm-iso .sk { fill: #c98d68; }
+.hm-iso .hr { fill: #2d2220; }
+.hm-iso .hj { fill: #f2a9b6; }
+.hm-iso .hj2 { fill: #dd8598; }
+.hm-iso .pt { fill: #34416f; }
+.hm-iso .pt2 { fill: #28325c; }
+.hm-iso .sho { fill: #1d2342; }
+.hm-iso .psh { fill: #1e3a8a; opacity: 0.16; stroke: none; }
+.hm-iso .ns { stroke: none; }
+.no-people .hm-person { display: none; }
+/* 吹き出し（Chat の上に浮かぶ） */
+.hm-iso .bin { fill: #fff; }
+.hm-iso .bsh { fill: #1e3a8a; opacity: 0.14; stroke: none; }
+.hm-iso .bl { fill: #cdd3e1; stroke: none; }
+.hm-iso .blw { fill: #fff; opacity: 0.85; stroke: none; }
+
+/* カーソルを乗せた部屋（絵の上・札のどちらでも）は少し浮く。押すとその製品のページ */
+.hm-z, .hm-ov { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s; }
+.hm-iso .hm-hit polygon { fill: transparent; stroke: none; cursor: pointer; }
+@media (hover: hover) {
+  .hm-shop:has(.hm-hit--chat:hover, .hm-tag--chat:hover) :is(.hm-z--chat, .hm-ov),
+  .hm-shop:has(.hm-hit--order:hover, .hm-tag--order:hover) .hm-z--order,
+  .hm-shop:has(.hm-hit--tim:hover, .hm-tag--tim:hover) .hm-z--tim,
+  .hm-shop:has(.hm-hit--untung:hover, .hm-tag--untung:hover) .hm-z--untung { transform: translateY(-9px); filter: drop-shadow(0 12px 10px rgba(30, 58, 138, 0.22)); }
+}
+/* キーボードで札に来た時も同じ部屋が浮く */
+.hm-shop:has(.hm-tag--chat:focus-visible) :is(.hm-z--chat, .hm-ov),
+.hm-shop:has(.hm-tag--order:focus-visible) .hm-z--order,
+.hm-shop:has(.hm-tag--tim:focus-visible) .hm-z--tim,
+.hm-shop:has(.hm-tag--untung:focus-visible) .hm-z--untung { transform: translateY(-9px); }
+@media (hover: hover) {
+  .hm-shop:has(.hm-hit--chat:hover) .hm-tag--chat,
+  .hm-shop:has(.hm-hit--order:hover) .hm-tag--order,
+  .hm-shop:has(.hm-hit--tim:hover) .hm-tag--tim,
+  .hm-shop:has(.hm-hit--untung:hover) .hm-tag--untung,
+  .hm-tag:hover { --lift: -4px; box-shadow: 0 0 0 2px var(--p), 0 18px 30px -14px color-mix(in srgb, var(--p) 80%, transparent); }
+}
+
+/* 札：製品のアイコン＋名前＋一言。線の先の点が部屋を指す */
+.hm-tag { --lift: 0px; --ox: 0%; --o: var(--ox); position: absolute; z-index: 2; left: var(--x); top: var(--y); display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 15px; background: #fff; white-space: nowrap; box-shadow: 0 0 0 1.5px var(--p-line), 0 14px 28px -14px color-mix(in srgb, var(--p) 70%, transparent); transform: translate(calc(-50% + var(--o)), calc(-100% - 30px + var(--lift))); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s; }
+.hm-tag::after { content: ''; position: absolute; left: calc(50% - var(--o)); top: 100%; width: 2px; height: calc(30px - var(--lift)); margin-left: -1px; background: var(--p); }
+.hm-tag::before { content: ''; position: absolute; left: calc(50% - var(--o)); top: calc(100% + 30px - var(--lift)); width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--p); box-shadow: 0 0 0 2.5px #fff, 0 0 0 6px color-mix(in srgb, var(--p) 28%, transparent); }
+.hm-tag.is-down { transform: translate(calc(-50% + var(--o)), calc(30px + var(--lift))); }
+.hm-tag.is-down::after { top: auto; bottom: 100%; height: calc(30px + var(--lift)); }
+.hm-tag.is-down::before { top: calc(-30px - var(--lift)); }
+.hm-tag__ic { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: var(--p); color: #fff; }
+.hm-tag__tx { display: grid; line-height: 1.15; }
+.hm-tag__tx b { font-family: var(--f-logo); font-size: 16.5px; font-weight: 750; letter-spacing: -0.02em; color: var(--ink); }
+.hm-tag__tx b .prodword { color: var(--p-text); font-weight: 650; }
+.hm-tag__tx small { margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.hm-tag:focus-visible { outline: 2px solid var(--p); outline-offset: 3px; }
+
+/* 動き（12秒で1周・1つの部屋ずつ）：Chat 吹き出し → Order 送り状・荷物が流れる → Untung 棒が伸びる → Tim ランプが点く。
+   ?shot=1・動きを減らす設定では止まって最後の状態（全部出た形） */
+.hm-iso .hm-bub, .hm-iso .hm-wb, .hm-iso .hm-bar, .hm-iso .hm-lamp, .hm-iso .hm-parcel { transform-box: fill-box; }
+.hm-iso .hm-bub { transform-origin: 0 100%; }
+.hm-iso .hm-bub.b2 { transform-origin: 100% 100%; }
+.hm-iso .hm-wb { transform-origin: 50% 50%; }
+.hm-iso .hm-bar { transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.still) .hm-bub { animation: hmBub 12s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s infinite both; }
+  html:not(.still) .hm-bub.b2 { animation-delay: 1.1s; }
+  html:not(.still) .hm-bub.b3 { animation-delay: 2s; }
+  html:not(.still) .hm-wb { animation: hmPop 12s cubic-bezier(0.3, 1.4, 0.5, 1) 3s infinite both; }
+  html:not(.still) .hm-parcel { animation: hmShip 12s cubic-bezier(0.5, 0, 0.25, 1) 3.6s infinite both; }
+  html:not(.still) .hm-bar { animation: hmBar 12s cubic-bezier(0.3, 1, 0.4, 1) 6s infinite both; }
+  html:not(.still) .hm-bar.r1 { animation-delay: 6.12s; }
+  html:not(.still) .hm-bar.r2 { animation-delay: 6.24s; }
+  html:not(.still) .hm-bar.r3 { animation-delay: 6.36s; }
+  html:not(.still) .hm-bar.r4 { animation-delay: 6.48s; }
+  html:not(.still) .hm-bar.r5 { animation-delay: 6.6s; }
+  html:not(.still) .hm-lamp { animation: hmLamp 12s ease 9s infinite both; }
+}
+@keyframes hmBub { 0% { opacity: 0; transform: translateY(10px) scale(0.6); } 5%, 86% { opacity: 1; transform: none; } 91%, 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes hmPop { 0% { opacity: 0; transform: scale(0.3); } 5%, 78% { opacity: 1; transform: none; } 84%, 100% { opacity: 0; transform: none; } }
+@keyframes hmShip { 0% { opacity: 0; transform: none; } 4% { opacity: 1; transform: none; } 20%, 26% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 31%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes hmBar { 0% { transform: scaleY(0.3); } 9%, 82% { transform: none; } 90%, 100% { transform: scaleY(0.3); } }
+@keyframes hmLamp { 0% { opacity: 0; } 2%, 22% { opacity: 1; } 26%, 100% { opacity: 0; } }
+
+.hm-pc h3 .prodword, .hm-node h3 .prodword { color: var(--p); font-weight: 650; }
 
 /* ---------- 製品のカード（2×2） ---------- */
 .hm-pcs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -877,9 +1001,16 @@ em { font-style: normal; }
 }
 
 /* ---------- 幅ごと ---------- */
+@media (max-width: 1320px) {
+  .hm-pick__l { width: 100%; margin-bottom: 2px; }
+}
+@media (max-width: 1240px) {
+  .hm-shop { width: 102%; }
+  .hm-tag__tx small { display: none; }
+}
 @media (max-width: 1080px) {
   .hm-hero .hero__grid { grid-template-columns: minmax(0, 1fr); }
-  .hm-shot { width: 100%; max-width: 700px; }
+  .hm-shop { width: 100%; max-width: 820px; margin: 28px auto 0; }
 }
 @media (max-width: 900px) {
   .hm-net { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: 'c' 'e1' 'o' 'e3' 't' 'e4' 'e2' 'u'; max-width: 560px; }
@@ -889,19 +1020,23 @@ em { font-style: normal; }
   .hm-edge__d { display: none; }
 }
 @media (max-width: 767.98px) {
+  .hm-hero { padding: 30px 0 64px; }
   .hm-hero h1 { font-size: 48px; }
-  .hm-pick { order: 5; margin-top: 18px; }
-  .hm-shot { order: 3; margin: 26px 0 40px; }
-  .hm-app__in { grid-template-columns: minmax(0, 1fr); height: 258px; }
-  .hm-op { display: none; }
-  .hm-th { border-right: 0; }
-  .hm-rail { display: none; }
-  .hm-outs { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 14px; }
-  .hm-oc { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 12px 14px; }
-  .hm-oc__t { margin-top: 0; grid-column: 1; }
-  .hm-oc__chips, .hm-oc__kv { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
-  .hm-oc__kv { flex-direction: column; align-items: flex-end; gap: 0; }
-  .js [data-seq] .hm-oc[data-at] { opacity: 1; transform: none; }
+  /* スマホ：見出しのすぐ下に絵（札は押せる大きさ・横にはみ出さない）→ 説明 → ボタン → 4製品 */
+  .hm-shop { order: 2; width: calc(100% + 16px); margin: 34px -8px 18px; }
+  .hm-hero .lead { order: 3; margin-top: 4px; }
+  .hm-hero .hero__cta { order: 4; margin-top: 26px; }
+  .hm-pick { order: 5; gap: 4px 0; margin-top: 18px; }
+  .hm-pick__it { gap: 6px; padding: 0 6px 0 3px; font-size: 14px; }
+  .hm-pick__ic { width: 24px; height: 24px; padding: 5px; }
+  .hm-tag { --o: var(--oxs, var(--ox)); left: var(--xs); top: var(--ys); gap: 7px; min-height: 40px; padding: 5px 11px 5px 5px; border-radius: 13px; transform: translate(calc(-50% + var(--o)), calc(-100% - 18px)); }
+  .hm-tag::after { height: 18px; }
+  .hm-tag::before { top: calc(100% + 18px); width: 8px; height: 8px; margin: -4px 0 0 -4px; }
+  .hm-tag.is-down { transform: translate(calc(-50% + var(--o)), 18px); }
+  .hm-tag.is-down::after { height: 18px; }
+  .hm-tag.is-down::before { top: -18px; }
+  .hm-tag__ic { width: 28px; height: 28px; padding: 6.5px; border-radius: 9px; }
+  .hm-tag__tx b { font-size: 13.5px; }
   .hm-pcs { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .hm-pc__top { grid-template-columns: minmax(0, 0.3fr) minmax(0, 0.7fr); gap: 12px; min-height: 0; padding: 22px 16px 0; }
   .hm-pc__role { left: 6px; bottom: 8px; max-width: calc(100% - 12px); font-size: 11px; }
@@ -910,7 +1045,7 @@ em { font-style: normal; }
   .hm-plans__cta .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hm-rail path, .hm-edge::before, .hm-edge__d path { animation: none !important; }
+  .hm-edge::before, .hm-edge__d path { animation: none !important; }
 }
 /* ── home ここまで ── */
 
