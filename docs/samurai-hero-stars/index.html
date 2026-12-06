@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Find the signal 背景の候補</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0b0f12;color:#fff;font-family:"Noto Sans JP",sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;background:#11171b;border-bottom:1px solid #263038}
+.bar b{font-size:14px;margin-right:8px}
+.bar button{font:inherit;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid #3a4852;background:transparent;color:#cfd8de;cursor:pointer}
+.bar button[aria-pressed=true]{background:#fff;color:#0b0f12;border-color:#fff}
+.bar span{font-size:13px;color:#93a3ad;margin-left:4px}
+.hero{position:relative;isolation:isolate;margin-top:80px;height:70vh;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b1418}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero h1{font-family:"Noto Serif JP",serif;font-weight:700;font-size:48px;line-height:1.4;letter-spacing:-.04em;text-shadow:3px 3px 0 rgba(0,0,0,.2)}
+.note{max-width:900px;margin:24px auto;padding:0 16px;font-size:15px;line-height:1.9;color:#b9c5cc}
+@media (max-width:640px){.hero{margin-top:55px;height:350px;min-height:0}.hero h1{font-size:30px}}
+</style></head><body>
+<div class="bar"><b>背景の候補</b>
+<button data-v="a" aria-pressed="true">A 横にゆっくり流れる</button>
+<button data-v="b" aria-pressed="false">B 奥から手前へゆっくり</button>
+<button data-v="c" aria-pressed="false">C 静かな星＋ときどき流れ星</button>
+<span id="desc"></span></div>
+<section class="hero"><canvas id="sky" aria-hidden="true"></canvas><h1>Find the signal</h1></section>
+<p class="note">文字・高さ（PC 70vh／スマホ350px）は今のサイトと同じです。背景だけを動画からコードで描く星に替えています（動画の読み込みが無くなり、右下の「Veo」の透かしも消えます）。</p>
+<script>
+(function(){
+var cv=document.getElementById('sky'),g=cv.getContext('2d'),W=0,H=0,DPR=Math.min(devicePixelRatio||1,2),stars=[],shoots=[],mode='a',t0=performance.now(),last=t0,nextShoot=0;
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var DESC={a:'星が左へゆっくり流れる（手前ほど速い3層）',b:'中心から外へ、今の動画をゆっくりにした動き',c:'星はほぼ止まって瞬く／8〜14秒に1本だけ流れ星'};
+function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);g.setTransform(DPR,0,0,DPR,0,0);seed()}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function seed(){stars=[];var n=Math.round(W*H/1500);for(var i=0;i<n;i++){var z=Math.random();stars.push({x:Math.random()*W,y:Math.random()*H,z:z,r:.4+z*z*1.6,a:.35+z*.6,tw:rnd(0,6.28),ts:rnd(.4,1.4),
+ ang:rnd(0,6.28),d:Math.random()})}}
+function bg(){var gr=g.createRadialGradient(W*.5,H*.55,0,W*.5,H*.55,Math.max(W,H)*.75);gr.addColorStop(0,'#14262d');gr.addColorStop(.6,'#0c171c');gr.addColorStop(1,'#070b0e');g.fillStyle=gr;g.fillRect(0,0,W,H)}
+function dot(x,y,r,a){g.globalAlpha=a;g.beginPath();g.arc(x,y,r,0,6.283);g.fill()}
+function frame(now){var dt=Math.min(.05,(now-last)/1000);last=now;var T=(now-t0)/1000;if(RM)dt=0;
+ bg();g.fillStyle='#e9f3f7';
+ if(mode==='a'){stars.forEach(function(s){s.x-=dt*(4+s.z*s.z*26);if(s.x<-4){s.x=W+4;s.y=Math.random()*H}
+   dot(s.x,s.y,s.r,s.a*(.75+.25*Math.sin(T*s.ts+s.tw)))})}
+ else if(mode==='b'){var cx=W*.5,cy=H*.5,M=Math.hypot(W,H)*.55;stars.forEach(function(s){s.d+=dt*(.018+s.z*.03);if(s.d>1){s.d=0.02;s.ang=rnd(0,6.28);s.z=Math.random()}
+   var k=s.d*s.d,x=cx+Math.cos(s.ang)*k*M,y=cy+Math.sin(s.ang)*k*M,len=k*18*s.z+.5,x2=cx+Math.cos(s.ang)*(k*M-len),y2=cy+Math.sin(s.ang)*(k*M-len);
+   g.globalAlpha=Math.min(1,s.d*2.2)*(.35+s.z*.6);g.strokeStyle='#e9f3f7';g.lineWidth=.4+k*1.6*s.z;g.beginPath();g.moveTo(x2,y2);g.lineTo(x,y);g.stroke()})}
+ else{stars.forEach(function(s){s.x-=dt*(1+s.z*3);if(s.x<-4)s.x=W+4;dot(s.x,s.y,s.r,s.a*(.55+.45*Math.sin(T*s.ts+s.tw)))});
+   if(!RM&&T>nextShoot){shoots.push({x:rnd(W*.3,W*1.05),y:rnd(-20,H*.35),v:rnd(260,380),life:0,L:rnd(.9,1.4)});nextShoot=T+rnd(8,14)}
+   shoots=shoots.filter(function(m){m.life+=dt;var p=m.life/m.L;if(p>1)return false;var dx=-.82*m.v*m.life,dy=.57*m.v*m.life,x=m.x+dx,y=m.y+dy,tl=120;
+     var gr=g.createLinearGradient(x,y,x+.82*tl,y-.57*tl);gr.addColorStop(0,'rgba(255,255,255,'+(.9*Math.sin(p*3.14))+')');gr.addColorStop(1,'rgba(255,255,255,0)');
+     g.globalAlpha=1;g.strokeStyle=gr;g.lineWidth=1.4;g.beginPath();g.moveTo(x,y);g.lineTo(x+.82*tl,y-.57*tl);g.stroke();return true})}
+ g.globalAlpha=1;requestAnimationFrame(frame)}
+document.querySelectorAll('.bar button').forEach(function(b){b.onclick=function(){mode=b.dataset.v;document.querySelectorAll('.bar button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('desc').textContent=DESC[mode];shoots=[];nextShoot=(performance.now()-t0)/1000+1.5;seed();history.replaceState(null,'','?v='+mode)}});
+var q=(location.search.match(/v=([abc])/)||[])[1];if(q)mode=q;
+addEventListener('resize',size);size();document.querySelector('[data-v="'+mode+'"]').click();requestAnimationFrame(frame);
+})();
+</script></body></html>
