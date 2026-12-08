@@ -1308,10 +1308,24 @@ def read_checks():
         f = os.path.join(docs, d, "_check.json")
         if os.path.isfile(f):
             try:
-                out[d] = json.load(open(f, encoding="utf-8"))
+                out[d] = _mask_money(json.load(open(f, encoding="utf-8")))
             except Exception:
                 pass
     return out
+
+
+_MONEY = re.compile(r"[0-9][0-9,]{2,}(\s*円)")
+
+
+def _mask_money(o):
+    """検査メッセージに引用されたLP本文の金額（例：旧価格）を伏せる。review.html は公開リポに載るため。"""
+    if isinstance(o, str):
+        return _MONEY.sub(r"〇〇\1", o)
+    if isinstance(o, list):
+        return [_mask_money(x) for x in o]
+    if isinstance(o, dict):
+        return {k: _mask_money(v) for k, v in o.items()}
+    return o
 
 
 def read_scripts():
