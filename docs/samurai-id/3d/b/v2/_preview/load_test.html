@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>v2 glb load test</title>
+<style>body{margin:0;background:#0b0d12;color:#cfd3da;font:12px monospace}canvas{display:block}pre{position:fixed;left:8px;top:8px;margin:0;max-width:46vw;white-space:pre-wrap;background:#0008;padding:6px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body><pre id="o">loading…</pre>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const R = new THREE.WebGLRenderer({ antialias: true }); R.setSize(innerWidth, innerHeight); R.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(R.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0x0b0d12);
+S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
+const L = new THREE.DirectionalLight(0xffe2c4, 2.2); L.position.set(-3, 4, 5); S.add(L);
+const C = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100); C.position.set(0, 0.6, 13); C.lookAt(0, 0.2, 0);
+const out = document.getElementById('o'); const rep = { files: {}, errors: [] };
+const files = [['hand.glb', -4.6, 0], ['tv.glb', 0, 0], ['rocks.glb', 4.6, 0]];
+const ld = new GLTFLoader();
+await Promise.all(files.map(([f, x]) => new Promise((res) => ld.load('../' + f, (g) => {
+  const info = []; let tris = 0; const texs = new Set();
+  g.scene.traverse((o) => { if (o.isMesh) { const t = (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; tris += t;
+      const m = o.material; ['map', 'normalMap', 'aoMap', 'roughnessMap', 'metalnessMap'].forEach((k) => { if (m[k]) texs.add(k + ':' + m[k].image.width); });
+      info.push(`${o.name}${o.parent && o.parent.type !== 'Scene' && o.parent.type !== 'Group' ? ' <' + o.parent.name : ''} tris=${t} uv=${!!o.geometry.attributes.uv} tan=${!!o.geometry.attributes.tangent} ud=${JSON.stringify(o.userData)}`); }
+    else if (o !== g.scene) info.push(`[${o.type}] ${o.name}`); });
+  rep.files[f] = { tris, texs: [...texs], objs: info };
+  const grp = g.scene; grp.position.x = x;
+  if (f === 'rocks.glb') { let i = 0; grp.children.forEach((c) => { c.position.set(((i % 3) - 1) * 1.35, 1.6 - Math.floor(i / 3) * 1.4, 0); c.scale.setScalar(c.name.startsWith('Shard') ? 1.6 : 0.55); i++; }); }
+  if (f === 'tv.glb') { let i = 0; grp.children.forEach((c) => { c.position.set(0, 1.8 - i * 1.5, 0); c.scale.setScalar(1.0); c.rotation.y = 0.35; i++; }); }
+  if (f === 'hand.glb') { const h = grp.getObjectByName('Hand'), p = grp.getObjectByName('Pedestal'); if (p) p.position.y = -0.54 - 0.7; grp.position.y = 0.3; grp.rotation.y = 0.5; if (h && h.material) { h.material.color.set(0xd8d2c8); } }
+  S.add(grp); res();
+}, undefined, (e) => { rep.errors.push(f + ': ' + e.message); res(); }))));
+out.textContent = JSON.stringify(rep, null, 1); window.__report = rep;
+R.setAnimationLoop(() => R.render(S, C)); window.__ready = true;
+</script></body></html>

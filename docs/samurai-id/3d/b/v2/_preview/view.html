@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>v2 view</title>
+<style>body{margin:0;background:#0b0d12}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body><script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search); const f = q.get('f') || 'hand.glb', ry = +(q.get('ry') || 0), mode = q.get('m') || 'plaster', obj = q.get('o');
+const R = new THREE.WebGLRenderer({ antialias: true }); R.setPixelRatio(1); R.setSize(innerWidth, innerHeight); R.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(R.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0x0b0d12);
+S.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture; S.environmentIntensity = mode === 'chrome' ? 1.0 : 0.35;
+const L = new THREE.DirectionalLight(0xffe0c0, 2.5); L.position.set(-3, 3, 4); S.add(L);
+const L2 = new THREE.DirectionalLight(0x9fb8ff, 1.0); L2.position.set(3, 1, -3); S.add(L2);
+const C = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.05, 100);
+new GLTFLoader().load('../' + f, (g) => {
+  let target = g.scene;
+  if (obj) { target = g.scene.getObjectByName(obj); g.scene.children.slice().forEach((c) => { if (c !== target && !c.getObjectByName(obj)) c.visible = false; }); }
+  g.scene.traverse((o) => { if (o.isMesh && o.name === 'Hand') { const m = o.material;
+    if (mode === 'chrome') { m.color.set(0xffffff); m.metalness = 1; m.roughness = 0.12; } else { m.color.set(0xd9d3c8); m.metalness = 0; m.roughness = 0.85; } }
+    if (o.isMesh && o.name === 'Pedestal') o.position.y = -1.24; });
+  g.scene.rotation.y = ry; S.add(g.scene); g.scene.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(target), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3()).length();
+  C.position.set(c.x, c.y + sz * 0.1, c.z + sz * 1.6); C.lookAt(c);
+  R.setAnimationLoop(() => R.render(S, C)); window.__report = { ok: 1 }; window.__ready = true;
+});
+</script></body></html>
