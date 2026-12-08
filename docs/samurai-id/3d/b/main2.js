@@ -508,13 +508,13 @@ const talk1 = (() => {
     src.connect(g); if (p) { p.pan.value = pan; g.connect(p); p.connect(out.music); } else g.connect(out.music);
     src.start(); return b.duration;
   }
-  const AI = ['最適な回答を生成しました', '推奨案を提示します', '処理を続行します', '入力を確認しました', '問題は検出されませんでした', '次の手順に進みます', '感情は考慮対象外です'];
+  const AI = (window.I18N && window.I18N.lang === 'en') ? ['Optimal answer generated', 'Presenting the recommended option', 'Continuing the process', 'Input confirmed', 'No problems detected', 'Proceeding to the next step', 'Emotions are not considered'] : (window.I18N && window.I18N.lang === 'id') ? ['Jawaban optimal telah dibuat', 'Menyajikan opsi yang disarankan', 'Melanjutkan proses', 'Input telah dikonfirmasi', 'Tidak ada masalah terdeteksi', 'Lanjut ke langkah berikutnya', 'Emosi tidak diperhitungkan'] : ['最適な回答を生成しました', '推奨案を提示します', '処理を続行します', '入力を確認しました', '問題は検出されませんでした', '次の手順に進みます', '感情は考慮対象外です'];
   let voices = [], busy = false, next = 0, lastPair = -1;
-  const load = () => { voices = S.getVoices().filter((v) => /^ja/i.test(v.lang)); };
+  const load = () => { voices = S.getVoices().filter((v) => new RegExp('^' + ({ en: 'en', id: 'id' }[(window.I18N || {}).lang] || 'ja'), 'i').test(v.lang)); };
   load(); S.addEventListener?.('voiceschanged', load);
   const pick = (a) => a[(Math.random() * a.length) | 0];
   function say(text, pitch, rate, vol, vi) {
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP';
+    const u = new SpeechSynthesisUtterance(text); u.lang = ({ en: 'en-US', id: 'id-ID' }[(window.I18N || {}).lang] || 'ja-JP');
     if (voices.length) u.voice = voices[vi % voices.length];
     u.pitch = pitch; u.rate = rate; u.volume = vol;
     busy = true; u.onend = u.onerror = () => { busy = false; };

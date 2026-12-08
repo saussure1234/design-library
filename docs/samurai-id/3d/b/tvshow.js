@@ -1,3 +1,6 @@
+const __LG = (window.I18N && window.I18N.lang) || 'ja';
+const __TV = {'きょうのおかず':['TODAY\'S DISH','RESEP'],'3分!':['3 MIN!','3 MENIT!'],'♪ 夜明けのメロディ':['♪ Melody of Dawn','♪ Melodi Fajar'],'おいしさ、はじける。':['Taste that pops.','Rasanya meledak.'],'QUIZ ヒラメキ・タウン':['QUIZ BRAINWAVE TOWN','KUIS KOTA CERDAS'],'まさかの結果に一同騒然!?':['No way!?','Heboh!?'],'えっ…ウソでしょ!?':['Wait… really!?','Hah… serius!?'],'ここで衝撃の事実が':['Then, the truth…','Lalu, faktanya…'],'スタジオ大爆笑':['Studio in stitches','Studio ngakak'],'草':['lol','wkwk'],'神回':['best ep','epik'],'それな':['same','bener'],'うまい':['nice','mantap'],'初見です':['first time here','baru nonton'],'いまの何':['what was that','apa tadi'],'すご':['wow','keren'],'3分でわかる「流れ」の話':['"Flow" in 3 minutes','"Alur" dalam 3 menit'],'まず全体を見る':['Big picture','Lihat semua'],'次に差を見る':['Then find the gap','Lalu cari bedanya'],'最後に決める':['Then decide','Baru putuskan'],'ここ大事！':['Key point!','Ini penting!'],'最高すぎ':['So good','Keren!'],'みなみの浜':['South Beach','Pantai Selatan'],'ナゾトキ発見バラエティ':['Mystery Hunt Variety','Varietas Teka-Teki'],'これ、知ってた？':['Did you know?','Tahukah kamu?'],'1.2万':['12K','12 rb'],'共有':['Share','Bagikan'],'#毎日ちょっと得する':['#DailyLifeHacks','#TipsTiapHari'],'話題のアレ、ぜんぶ見せます':['Trending now','Lagi viral'],'正直レビュー':['Review','Review'],'え、これ買ってよかった…':['Wow, glad I bought this…','Wah, untung beli ini…'],'12,345 人が視聴中':['12,345 watching','12.345 menonton'],'チャット':['Chat','Chat'],'ネオン':['NEON','NEON'],'ミライ':['FUTURE','MASA'],'ヨル':['NIGHT','MALAM'],'ギュンッ':['ZOOM!','WUSH!'],'ゴゴゴ':['RUMBLE','GRRR'],'キラッ':['SHINE!','KILAU!'],'第7話':['Episode 7','Episode 7'],'空とシグナル':['Sky Signal','Sinyal Langit'],'  ZX指数 38,412.07 ▲128.55    KTR 1,204 ▲12    MNO 873 ▼5    円/ドル 151.20    LBX 2,950 ▲31    ORI 611 ▼2  ':['  ZX INDEX 38,412.07 ▲128.55    KTR 1,204 ▲12    MNO 873 ▼5    JPY/USD 151.20    LBX 2,950 ▲31    ORI 611 ▼2  ','  INDEKS ZX 38.412,07 ▲128,55    KTR 1.204 ▲12    MNO 873 ▼5    JPY/USD 151,20    LBX 2.950 ▲31    ORI 611 ▼2  '],'終盤に逆転、白熱の一戦':['A late comeback in a thriller','Comeback di akhir laga sengit'],'渋滞 4km':['4 km jam','Macet 4 km'],'夕方の交通情報です':['Evening traffic update','Info lalu lintas sore'],'交通':['TRAFFIC','LALIN'],'各地で新しい情報、相次ぐ':['New reports keep coming in','Kabar baru terus berdatangan'],'ニュース速報':['BREAKING NEWS','BERITA TERKINI'],'速報　情報が入り次第お伝えします　':['BREAKING   More details as they come in   ','TERKINI   Info lengkap segera menyusul   '],'きょうの天気':['WEATHER','CUACA'],'月':['MON','SEN'],'火':['TUE','SEL'],'水':['WED','RAB'],'木':['THU','KAM'],'金':['FRI','JUM'],'ZX指数':['ZX','ZX'],'市場は小幅に上昇':['Markets edge higher','Pasar naik tipis'],'中央駅前から中継です':['Live from Central Station','Langsung dari Stasiun Pusat'],'中継':['LIVE','LANGSUNG']};
+const T_ = (s) => __LG === 'en' ? (__TV[s] || [s])[0] : __LG === 'id' ? (__TV[s] || [s, s])[1] : s;
 // 場面3のテレビに流す「番組」。ジャンル5種（白黒カートゥーン／70〜80年代カラー／今どき／アニメ調／ニュース）を 2D canvas に描き、音は WebAudio で合成する。
 // 絵も音もすべてこのファイルの中で作る（外部の画像・音源ファイルは使わない）。
 //
@@ -617,8 +620,8 @@ const COLOR = [
       const fl = Math.sin(t * 5) * 0.5 + 0.5;
       ell(c, 300, 350 - fl * 30, 60, 22, 0, '#fffaf0', 0); dot(c, 300, 348 - fl * 30, 18, '#ffb400');
       for (let k = 0; k < 4; k++) { const a = (t * 0.9 + k / 4) % 1; c.globalAlpha = 0.5 * (1 - a); dot(c, 260 + k * 30 + Math.sin(a * 8 + k) * 10, 320 - a * 160, 14 + a * 20, '#fff'); c.globalAlpha = 1; }
-      rf(c, 20, 20, 250, 56, 28, CO.teal); txt(c, 'きょうのおかず', 145, 48, 28, '#fff', { font: JP, weight: '900' });
-      starburst(c, 540, 90, 60, 44, 12, t, CO.magenta, 0); txt(c, '3分!', 540, 92, 30, '#fff', { font: JP, weight: '900' });
+      rf(c, 20, 20, 250, 56, 28, CO.teal); txt(c, T_('きょうのおかず'), 145, 48, 28, '#fff', { font: JP, weight: '900' });
+      starburst(c, 540, 90, 60, 44, 12, t, CO.magenta, 0); txt(c, T_('3分!'), 540, 92, 30, '#fff', { font: JP, weight: '900' });
     },
     sound(A, t0, len) { A.rumble(t0, len, 0.05); for (let x = 0; x < len; x += 0.05) if (Math.random() < 0.5) A.click(t0 + x); [72, 76, 79, 77, 74, 72, 76, 84].forEach((m, i) => i * 0.18 < len && A.xylo(m - 12, t0 + i * 0.18)); } },
   { name: 'FIT-O-RAMA',
@@ -681,7 +684,7 @@ const COLOR = [
       c.restore();
       txt(c, 'STAR☆PARADE', 30, 56, 42, CO.mustard, { italic: true, weight: '900', align: 'left', shadow: [CO.magenta, 4, 4] });
       rf(c, 30, 412, 260, 44, 6, 'rgba(10,5,20,.72)');
-      txt(c, '♪ 夜明けのメロディ', 46, 435, 22, CO.cream, { font: JP, weight: '700', align: 'left' });
+      txt(c, T_('♪ 夜明けのメロディ'), 46, 435, 22, CO.cream, { font: JP, weight: '700', align: 'left' });
     },
     sound(A, t0, len) {
       const B = [45, 45, 57, 45, 45, 57, 45, 57, 41, 41, 53, 41, 43, 43, 55, 43], Lm = { 0: 76, 3: 79, 6: 81, 8: 79, 10: 76, 12: 74, 14: 72 };
@@ -710,7 +713,7 @@ const COLOR = [
       for (let i = 0; i < 6; i++) ell(c, -50 + rnd(i) * 100, 60 + rnd(i + 2) * 70, 3, 6, 0, 'rgba(255,255,255,.7)', 0);
       c.restore();
       starburst(c, 520, 110, 64, 44, 14, t * 2, CO.teal, 0); txt(c, 'NEW!', 520, 112, 30, '#fff', { weight: '900', italic: true });
-      txt(c, 'おいしさ、はじける。', 320, 438, 32, '#fff', { font: JP, weight: '900', stroke: '#7a0f2e', lw: 9 });
+      txt(c, T_('おいしさ、はじける。'), 320, 438, 32, '#fff', { font: JP, weight: '900', stroke: '#7a0f2e', lw: 9 });
     },
     sound(A, t0, len) {
       A.noise(t0, 0.35, 'bandpass', 4500, 0.8, 0.12);
@@ -729,7 +732,7 @@ const COLOR = [
       rf(c, 170, 64, 300, 132, 14, CO.cream, CO.mustard, 7);
       txt(c, 'Q.', 245, 132, 62, CO.magenta, { italic: true, weight: '900' });
       c.save(); c.translate(390, 132); c.scale(1 + Math.sin(t * 8) * 0.08, 1); txt(c, '?', 0, 0, 96, CO.blue, { weight: '900' }); c.restore();
-      rf(c, 110, 214, 420, 46, 23, CO.magenta); txt(c, 'QUIZ ヒラメキ・タウン', 320, 238, 28, '#fff', { font: JP, weight: '900' });
+      rf(c, 110, 214, 420, 46, 23, CO.magenta); txt(c, T_('QUIZ ヒラメキ・タウン'), 320, 238, 28, '#fff', { font: JP, weight: '900' });
       [[130, CO.magenta, '120'], [320, CO.teal, '80'], [510, CO.orange, '250']].forEach(([x, col, n], i) => {
         dot(c, x, 300, 30, '#1b1410'); ell(c, x, 280, 30, 14, 0, '#3a2418', 0);
         const lit = Math.floor(t * 3) % 3 === i;
@@ -794,7 +797,7 @@ function flatPerson(c, x, y, s, shirt, mood, t) {
   else { c.beginPath(); c.arc(0, -12, 8, 0.3, Math.PI - 0.3); c.lineWidth = 3; c.strokeStyle = MO.k; c.stroke(); }
   c.restore();
 }
-const VTEL = ['まさかの結果に一同騒然!?', 'えっ…ウソでしょ!?', 'ここで衝撃の事実が', 'スタジオ大爆笑'];
+const VTEL = [T_('まさかの結果に一同騒然!?'), T_('えっ…ウソでしょ!?'), T_('ここで衝撃の事実が'), T_('スタジオ大爆笑')];
 const CUTS = [
   (c) => { fillAll(c, vgrad(c, 0, 400, [[0, '#ff9a5c'], [1, '#ffd27a']])); for (let i = 0; i < 12; i++) { const h = 80 + rnd(i) * 220, x = i * 56 - 10; rf(c, x, 400 - h, 50, h + 80, 0, '#2a2140'); for (let k = 0; k < 8; k++) dot(c, x + 12 + (k % 2) * 24, 420 - h + Math.floor(k / 2) * 26, 4, '#ffd76b'); } },
   (c) => { fillAll(c, '#f6e3c8'); dot(c, 320, 240, 170, '#c8462e'); dot(c, 320, 240, 145, '#f2c86b'); for (let k = 0; k < 6; k++) { c.beginPath(); for (let x = -110; x <= 110; x += 10) c.lineTo(320 + x, 210 + k * 14 + Math.sin(x * 0.1 + k) * 6); c.lineWidth = 5; c.strokeStyle = '#fff2c2'; c.stroke(); } ell(c, 260, 170, 34, 26, 0.3, '#fff', 0); dot(c, 262, 170, 14, '#ffb400'); for (let i = 0; i < 10; i++) dot(c, 360 + rnd(i) * 60, 260 + rnd(i + 3) * 60, 6, '#3cb043'); },
@@ -803,23 +806,23 @@ const CUTS = [
   (c) => { fillAll(c, '#ffe0e9'); dot(c, 320, 250, 150, '#fff'); dot(c, 320, 250, 118, '#7a4a2a'); dot(c, 320, 250, 100, '#c8915a'); heart(c, 320, 250, 4.2, '#f4dcc0'); rf(c, 460, 200, 70, 30, 15, '#fff'); },
   (c) => { fillAll(c, MO.y); rf(c, 210, 170, 220, 200, 8, MO.p); rf(c, 300, 170, 40, 200, 0, '#fff'); rf(c, 210, 250, 220, 40, 0, '#fff'); ell(c, 290, 160, 40, 22, -0.4, '#fff', 0); ell(c, 350, 160, 40, 22, 0.4, '#fff', 0); },
 ];
-const CHAT = [['mochi', '草'], ['kuro_7', '神回'], ['sora', 'それな'], ['nanashi', '!?'], ['hiro', 'うまい'], ['tama', '8888'], ['yuzu', '初見です'], ['ren', 'www'], ['aoi', 'いまの何'], ['kai', 'すご']];
+const CHAT = [['mochi', T_('草')], ['kuro_7', T_('神回')], ['sora', T_('それな')], ['nanashi', '!?'], ['hiro', T_('うまい')], ['tama', '8888'], ['yuzu', T_('初見です')], ['ren', 'www'], ['aoi', T_('いまの何')], ['kai', T_('すご')]];
 const SPRITE = ['..XXXX..', '.X....X.', 'X.X..X.X', 'X......X', 'X.XXXX.X', '.X....X.', '..X..X..', '.XX..XX.'];
 const MODERN = [
   { name: 'EXPLAINER', gain: 2.6,
     draw(c, t) {
       fillAll(c, '#fbfaf6'); for (let y = 30; y < 480; y += 30) line(c, 0, y, 640, y, 1, 'rgba(0,120,200,.12)');
-      rf(c, 30, 30, 440, 64, 10, MO.k); txt(c, '3分でわかる「流れ」の話', 250, 62, 28, '#fff', { font: JP, weight: '900' });
+      rf(c, 30, 30, 440, 64, 10, MO.k); txt(c, T_('3分でわかる「流れ」の話'), 250, 62, 28, '#fff', { font: JP, weight: '900' });
       const n = Math.min(3, Math.floor(t / 0.5) + 1);
       for (let i = 0; i < n; i++) {
         const y = 150 + i * 90, a = Math.min(1, (t - i * 0.5) / 0.2);
         c.globalAlpha = a; dot(c, 70, y, 26, [MO.r, MO.c, MO.g][i]); txt(c, String(i + 1), 70, y + 1, 26, '#fff', { weight: '900' });
         rf(c, 110, y - 12, 250 * a, 22, 4, 'rgba(255,212,0,.55)');
-        txt(c, ['まず全体を見る', '次に差を見る', '最後に決める'][i], 112, y, 28, MO.k, { font: JP, weight: '900', align: 'left' }); c.globalAlpha = 1;
+        txt(c, [T_('まず全体を見る'), T_('次に差を見る'), T_('最後に決める')][i], 112, y, 28, MO.k, { font: JP, weight: '900', align: 'left' }); c.globalAlpha = 1;
       }
       const b = Math.abs(Math.sin(t * 6)) * 6;
       dot(c, 540, 440, 110, MO.c); flatPerson(c, 540, 330 - b, 1.4, MO.p, Math.floor(t * 8) % 2 ? 'o' : 'smile', t);
-      rf(c, 440, 150, 170, 60, 14, '#fff', MO.k, 3); txt(c, 'ここ大事！', 525, 180, 24, MO.r, { font: JP, weight: '900' });
+      rf(c, 440, 150, 170, 60, 14, '#fff', MO.k, 3); txt(c, T_('ここ大事！'), 525, 180, 24, MO.r, { font: JP, weight: '900' });
     },
     sound(A, t0, len) { for (let i = 0; i < 3; i++) if (i * 0.5 < len) A.pop(t0 + i * 0.5); for (let x = 0; x < len; x += 0.07) if (Math.random() < 0.6) A.click(t0 + x); grid(t0, len, 100, 8, (i, at) => { if (i % 4 === 0) A.kick(at, 0.25); if (i % 2) A.hat(at, 0.04); }); } },
   { name: 'TRAVEL VLOG', gain: 1.8,
@@ -833,9 +836,9 @@ const MODERN = [
       line(c, 140, 330, 120, 150, 10, '#7a5230'); [[-1.2], [-0.6], [0], [0.6], [1.2]].forEach(([a]) => ell(c, 120 + Math.sin(a) * 50, 150 + Math.cos(a) * 10 - 10, 60, 14, a * 0.6, '#2c9a4a', 0));
       c.restore();
       rf(c, 20, 20, 120, 46, 23, '#fff'); txt(c, 'Day 2', 80, 43, 24, MO.k, { weight: '900' });
-      c.save(); c.translate(560, 380); c.rotate(-0.1); rf(c, -70, -26, 140, 52, 10, MO.y); txt(c, '最高すぎ', 0, 0, 26, MO.k, { font: JP, weight: '900' }); c.restore();
+      c.save(); c.translate(560, 380); c.rotate(-0.1); rf(c, -70, -26, 140, 52, 10, MO.y); txt(c, T_('最高すぎ'), 0, 0, 26, MO.k, { font: JP, weight: '900' }); c.restore();
       c.beginPath(); c.arc(80, 400, 16, Math.PI, 0); c.lineTo(80, 432); c.closePath(); c.fillStyle = MO.r; c.fill(); dot(c, 80, 400, 6, '#fff');
-      txt(c, 'みなみの浜', 104, 410, 20, '#fff', { font: JP, weight: '900', align: 'left', outer: ['rgba(0,0,0,.6)', 5] });
+      txt(c, T_('みなみの浜'), 104, 410, 20, '#fff', { font: JP, weight: '900', align: 'left', outer: ['rgba(0,0,0,.6)', 5] });
     },
     sound(A, t0, len) { grid(t0, len, 118, 16, (i, at, st) => { if (i % 4 === 0) A.kick(at, 0.35); if (i % 4 === 2) A.hat(at, 0.08, true); if (i % 8 === 4) [60, 64, 67, 71].forEach((m) => A.epiano(m, at, st * 3, 0.03)); }); A.whoosh(t0, 0.3, 0.06); A.rumble(t0, len, 0.03); } },
   { name: 'VARIETY', gain: 3,
@@ -848,7 +851,7 @@ const MODERN = [
       [[130, MO.c], [250, MO.y], [390, MO.g], [510, MO.p]].forEach(([x, col], i) => flatPerson(c, x, 250 - (cut % 2 ? Math.abs(Math.sin(t * 14 + i)) * 5 : 0), 1, col, cut % 2 ? 'laugh' : i === 1 ? 'o' : 'smile', t));
       rf(c, 30, 320, 580, 160, 24, '#fff'); rf(c, 30, 340, 580, 14, 0, MO.y);
       c.restore();
-      rf(c, 16, 16, 230, 40, 8, 'rgba(0,0,0,.6)'); txt(c, 'ナゾトキ発見バラエティ', 28, 36, 19, '#fff', { font: JP, weight: '800', align: 'left' });
+      rf(c, 16, 16, 230, 40, 8, 'rgba(0,0,0,.6)'); txt(c, T_('ナゾトキ発見バラエティ'), 28, 36, 19, '#fff', { font: JP, weight: '800', align: 'left' });
       const wb = Math.abs(Math.sin(t * 9)) * 4;
       rf(c, 448, 16 - wb, 176, 122, 14, '#fff'); rf(c, 454, 22 - wb, 164, 110, 10, '#7ad0ff');
       c.save(); c.beginPath(); c.roundRect(454, 22 - wb, 164, 110, 10); c.clip(); flatPerson(c, 536, 92 - wb, 0.95, MO.r, 'o', t); c.restore();
@@ -869,14 +872,14 @@ const MODERN = [
       rf(c, 296, hy - 86, 48, 92, 18, MO.y);
       line(c, 300, hy - 74, 300 - 40, hy - 74 - q * 50, 11, MO.y); line(c, 340, hy - 74, 340 + 40, hy - 74 + q * 50, 11, MO.y);
       dot(c, 320, hy - 108, 24, MO.skin); c.beginPath(); c.arc(320, hy - 112, 25, Math.PI, TAU); c.fillStyle = MO.r; c.fill(); rf(c, 320, hy - 118, 30, 7, 3, MO.r);
-      txt(c, 'これ、知ってた？', 320, 66, 27, '#fff', { font: JP, weight: '900', stroke: MO.k, lw: 7 });
+      txt(c, T_('これ、知ってた？'), 320, 66, 27, '#fff', { font: JP, weight: '900', stroke: MO.k, lw: 7 });
       const beat = (b % 1) < 0.15;
-      heart(c, 428, 236, beat ? 2.4 : 2.1, MO.p); txt(c, '1.2万', 428, 262, 12, '#fff', { weight: '700' });
+      heart(c, 428, 236, beat ? 2.4 : 2.1, MO.p); txt(c, T_('1.2万'), 428, 262, 12, '#fff', { weight: '700' });
       ell(c, 428, 300, 16, 13, 0, '#fff', 0); poly(c, [[418, 308], [412, 320], [428, 312]], '#fff'); txt(c, '348', 428, 326, 12, '#fff', { weight: '700' });
-      poly(c, [[416, 372], [432, 358], [432, 366], [442, 366], [442, 378], [432, 378], [432, 386]], '#fff'); txt(c, '共有', 428, 398, 12, '#fff', { font: JP, weight: '700' });
+      poly(c, [[416, 372], [432, 358], [432, 366], [442, 366], [442, 378], [432, 378], [432, 386]], '#fff'); txt(c, T_('共有'), 428, 398, 12, '#fff', { font: JP, weight: '700' });
       for (let k = 0; k < 6; k++) { const a = (t * 0.8 + k / 6) % 1; c.globalAlpha = 1 - a; heart(c, 428 + Math.sin(a * 6 + k) * 12, 230 - a * 170, 1, MO.p); c.globalAlpha = 1; }
       txt(c, '@kotsu_lab', 198, 418, 15, '#fff', { weight: '800', align: 'left' });
-      txt(c, '#毎日ちょっと得する', 198, 440, 13, '#fff', { font: JP, weight: '700', align: 'left' });
+      txt(c, T_('#毎日ちょっと得する'), 198, 440, 13, '#fff', { font: JP, weight: '700', align: 'left' });
       rf(c, 185, 474, 270, 4, 0, 'rgba(255,255,255,.35)'); rf(c, 185, 474, 270 * ((t % 3) / 3), 4, 0, '#fff');
       c.restore();
     },
@@ -894,9 +897,9 @@ const MODERN = [
       const CUT = 0.24, k = Math.floor(t / CUT), age = t - k * CUT, z = 1 + age * 0.4;
       c.save(); c.translate(320, 240); c.scale(z, z); c.translate(-320, -240); CUTS[k % CUTS.length](c); c.restore();
       if (age < 0.05) { c.fillStyle = `rgba(255,255,255,${0.7 * (1 - age / 0.05)})`; c.fillRect(0, 0, 640, 480); }
-      rf(c, 20, 20, 132, 72, 10, MO.r); txt(c, `第${10 - (k % 10)}位`, 86, 56, 34, '#fff', { font: JP, weight: '900' });
+      rf(c, 20, 20, 132, 72, 10, MO.r); txt(c, (__LG === 'ja' ? `第${10 - (k % 10)}位` : `#${10 - (k % 10)}`), 86, 56, 34, '#fff', { font: JP, weight: '900' });
       rf(c, 0, 398, 640, 82, 0, 'rgba(0,0,0,.72)');
-      txt(c, '話題のアレ、ぜんぶ見せます', 320, 440, 32, MO.y, { font: JP, weight: '900' });
+      txt(c, T_('話題のアレ、ぜんぶ見せます'), 320, 440, 32, MO.y, { font: JP, weight: '900' });
     },
     sound(A, t0, len) {
       for (let x = 0; x < len; x += 0.24) { A.whoosh(t0 + x, 0.16, 0.08); A.kick(t0 + x, 0.3); }
@@ -916,10 +919,10 @@ const MODERN = [
       rf(c, 192, ly - 8, 256, 70, 6, '#d6b88e'); line(c, 320, ly - 8, 320, ly + 62, 6, '#e8d5b5');
       const hy = Math.max(ly + 40, 420);
       rf(c, 150, hy - 30, 70, 110, 34, MO.skin); rf(c, 420, hy - 30, 70, 110, 34, MO.skin);
-      rf(c, 16, 16, 172, 44, 22, '#111'); txt(c, '正直レビュー', 102, 38, 22, '#fff', { font: JP, weight: '900' });
+      rf(c, 16, 16, 172, 44, 22, '#111'); txt(c, T_('正直レビュー'), 102, 38, 22, '#fff', { font: JP, weight: '900' });
       if (t > 1) { txt(c, '★★★★☆', 530, 110, 32, '#ffb800', { weight: '900' }); txt(c, '4.6', 530, 148, 30, '#111', { weight: '900' }); }
       c.save(); c.translate(540, 330); c.rotate(-0.2 + Math.sin(t * 3) * 0.05); starburst(c, 0, 0, 58, 50, 18, 0, MO.y, 0); txt(c, '¥1,980', 0, 2, 24, '#111', { weight: '900' }); c.restore();
-      txt(c, 'え、これ買ってよかった…', 320, 452, 26, '#fff', { font: JP, weight: '900', stroke: '#111', lw: 7 });
+      txt(c, T_('え、これ買ってよかった…'), 320, 452, 26, '#fff', { font: JP, weight: '900', stroke: '#111', lw: 7 });
     },
     sound(A, t0, len) {
       const ch = [[57, 60, 64, 67], [53, 57, 60, 64]];
@@ -942,9 +945,9 @@ const MODERN = [
       SPRITE.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === 'X') c.fillStyle = '#222', c.fillRect(120 + i * 5, jy + j * 5, 5, 5); else if (j > 0 && j < 7 && i > 0 && i < 7) c.fillStyle = '#ff6b4a', c.fillRect(120 + i * 5, jy + j * 5, 5, 5); }));
       txt(c, 'SCORE 004210', 420, 74, 16, '#fff', { font: MONO, weight: '900', align: 'right', shadow: ['#000', 2, 2] });
       rf(c, 12, 12, 54, 24, 4, '#e91916'); txt(c, 'LIVE', 39, 25, 14, '#fff', { weight: '900' });
-      txt(c, '12,345 人が視聴中', 74, 25, 13, '#fff', { font: JP, weight: '700', align: 'left', shadow: ['#000', 1, 1] });
+      txt(c, T_('12,345 人が視聴中'), 74, 25, 13, '#fff', { font: JP, weight: '700', align: 'left', shadow: ['#000', 1, 1] });
       c.restore();
-      rf(c, 430, 0, 210, 480, 0, '#18181f'); txt(c, 'チャット', 446, 22, 14, '#9a9aae', { font: JP, weight: '700', align: 'left' });
+      rf(c, 430, 0, 210, 480, 0, '#18181f'); txt(c, T_('チャット'), 446, 22, 14, '#9a9aae', { font: JP, weight: '700', align: 'left' });
       const o = t * 2.6, base = Math.floor(o), fr = o - base;
       c.save(); c.beginPath(); c.rect(430, 40, 210, 440); c.clip();
       for (let j = 0; j < 12; j++) {
@@ -990,7 +993,7 @@ const ANIME = [
   { name: 'NEON CHASE',
     draw(c, t) {
       fillAll(c, vgrad(c, 0, 480, [[0, '#0b0820'], [1, '#2a1050']]));
-      for (let i = 0; i < 14; i++) { const w = 40 + rnd(i) * 50, h = 120 + rnd(i + 2) * 220, x = ((i * 60 - t * 90) % 840 + 840) % 840 - 100; rf(c, x, 360 - h, w, h, 0, '#140f30'); if (i % 3 === 0) { rf(c, x + 6, 380 - h, w - 12, 26, 4, null, ['#ff3cac', '#2bd2ff', '#ffe14d'][i % 3], 3); txt(c, ['ネオン', 'ミライ', 'ヨル'][i % 3], x + w / 2, 393 - h, 14, ['#ff3cac', '#2bd2ff', '#ffe14d'][i % 3], { font: JP, weight: '900' }); } }
+      for (let i = 0; i < 14; i++) { const w = 40 + rnd(i) * 50, h = 120 + rnd(i + 2) * 220, x = ((i * 60 - t * 90) % 840 + 840) % 840 - 100; rf(c, x, 360 - h, w, h, 0, '#140f30'); if (i % 3 === 0) { rf(c, x + 6, 380 - h, w - 12, 26, 4, null, ['#ff3cac', '#2bd2ff', '#ffe14d'][i % 3], 3); txt(c, [T_('ネオン'), T_('ミライ'), T_('ヨル')][i % 3], x + w / 2, 393 - h, 14, ['#ff3cac', '#2bd2ff', '#ffe14d'][i % 3], { font: JP, weight: '900' }); } }
       rf(c, 0, 360, 640, 120, 0, '#0a0818');
       const f = Math.floor(t * 24);
       for (let k = 0; k < 18; k++) { const y = 370 + rnd(f * 11 + k) * 100, x = rnd(f * 5 + k) * 640, l = 120 + rnd(k + f) * 300; line(c, x, y, x + l, y, 3, ['#ff3cac', '#2bd2ff', '#ffe14d', '#fff'][k % 4]); }
@@ -999,7 +1002,7 @@ const ANIME = [
       poly(c, [[-70, 10], [60, 10], [80, -14], [10, -24], [-40, -16]], '#e8443a'); poly(c, [[-10, -24], [20, -60], [40, -56], [30, -22]], AN.ink); dot(c, 22, -68, 14, AN.ink);
       line(c, 80, -10, 640, -40, 26, 'rgba(255,240,180,.18)');
       c.restore();
-      txt(c, 'ギュンッ', 470, 120, 50, '#fff', { font: JP, weight: '900', italic: true, outer: ['#ff3cac', 12] });
+      txt(c, T_('ギュンッ'), 470, 120, 50, '#fff', { font: JP, weight: '900', italic: true, outer: ['#ff3cac', 12] });
     },
     sound(A, t0, len) { grid(t0, len, 160, 16, (i, at, st) => { A.bass([38, 38, 50, 38][i % 4], at, st * 0.9, 0.1); if (i % 4 === 0) A.kick(at, 0.5); if (i === 4 || i === 12) A.snare(at, 0.3); }); A.riser(t0, len, 0.04); A.zing(t0 + 0.2, 0.04); } },
   { name: 'SKY RUN',
@@ -1045,7 +1048,7 @@ const ANIME = [
       c.beginPath(); c.moveTo(160, 252); c.quadraticCurveTo(320, 118, 480, 232); c.lineWidth = 14; c.strokeStyle = AN.ink; c.stroke();
       line(c, 210, 140, 420, 110, 16, AN.ink);
       c.restore();
-      [[110, 140, -0.2], [540, 360, 0.2], [520, 120, 0.15]].forEach(([x, y, r], i) => txt(c, 'ゴゴゴ', x + (rnd(f + i) - 0.5) * 6, y, 46, AN.pur, { font: JP, weight: '900', outer: [AN.ink, 18], stroke: '#fff', lw: 9 }));
+      [[110, 140, -0.2], [540, 360, 0.2], [520, 120, 0.15]].forEach(([x, y, r], i) => txt(c, T_('ゴゴゴ'), x + (rnd(f + i) - 0.5) * 6, y, 46, AN.pur, { font: JP, weight: '900', outer: [AN.ink, 18], stroke: '#fff', lw: 9 }));
       if ((t % 0.7) < 0.05) { c.fillStyle = 'rgba(255,255,255,.85)'; c.fillRect(0, 0, 640, 480); }
     },
     sound(A, t0, len) { A.drone(t0, len, 41, 0.06); for (let x = 0; x < len; x += 0.7) A.boom(t0 + x, 0.25); A.zing(t0 + 0.35, 0.04); } },
@@ -1068,7 +1071,7 @@ const ANIME = [
       dot(c, 320, 250, 90, g);
       const f = Math.floor(t * 12);
       for (let i = 0; i < 16; i++) sparkle4(c, rnd(f * 3 + i) * 640, rnd(f * 7 + i) * 480, rnd(f + i * 9) * 18);
-      txt(c, 'キラッ', 140 + rnd(f) * 40, 100, 34, '#fff', { font: JP, weight: '900', outer: [AN.pur, 10] });
+      txt(c, T_('キラッ'), 140 + rnd(f) * 40, 100, 34, '#fff', { font: JP, weight: '900', outer: [AN.pur, 10] });
     },
     sound(A, t0, len) {
       const ar = [72, 76, 79, 83, 84, 88, 91, 95];
@@ -1104,10 +1107,10 @@ const ANIME = [
       const s = eo(t / 0.3) * 260 - 260;
       poly(c, [[0, 0], [400 + s, 0], [240 + s, 480], [0, 480]], '#ff7a3d');
       poly(c, [[400 + s, 0], [430 + s, 0], [270 + s, 480], [240 + s, 480]], '#fff');
-      txt(c, '第7話', 130 + s * 0.6, 130, 46, '#fff', { font: JP, weight: '900', outer: [AN.ink, 12] });
+      txt(c, T_('第7話'), 130 + s * 0.6, 130, 46, '#fff', { font: JP, weight: '900', outer: [AN.ink, 12] });
       const k = t < 0.25 ? 0 : t < 0.4 ? 1.25 - ((t - 0.25) / 0.15) * 0.25 : 1;
       c.save(); c.translate(330, 260); c.scale(k, k); c.rotate(-0.04);
-      txt(c, '空とシグナル', 0, 0, 76, '#fff', { font: JP, weight: '900', outer: [AN.ink, 18] }); c.restore();
+      txt(c, T_('空とシグナル'), 0, 0, 76, '#fff', { font: JP, weight: '900', outer: [AN.ink, 18] }); c.restore();
       if (t > 0.4) txt(c, 'SORA TO SIGNAL', 330, 334, 20, '#fff', { italic: true, weight: '800', outer: [AN.ink, 6] });
       for (let i = 0; i < 8; i++) sparkle4(c, 360 + rnd(i) * 260, 60 + rnd(i + 4) * 120, Math.abs(Math.sin(t * 7 + i)) * 16);
     },
@@ -1116,7 +1119,7 @@ const ANIME = [
 
 // ---------- ニュース ----------
 const NW = { navy: '#0c2647', blue: '#1b5ea6', red: '#d7262e', g: '#e8eef5', gold: '#f2b705', up: '#3ee08f', down: '#ff5a5a' };
-const STOCK = '  ZX指数 38,412.07 ▲128.55    KTR 1,204 ▲12    MNO 873 ▼5    円/ドル 151.20    LBX 2,950 ▲31    ORI 611 ▼2  ';
+const STOCK = T_('  ZX指数 38,412.07 ▲128.55    KTR 1,204 ▲12    MNO 873 ▼5    円/ドル 151.20    LBX 2,950 ▲31    ORI 611 ▼2  ');
 const CHART = (() => { let v = 0; return Array.from({ length: 80 }, (_, i) => (v += (rnd(i * 3.3) - 0.45) * 12)); })();
 function newsChrome(c, t, head, tag = 'NEWS', tagCol = NW.blue) {
   rf(c, 16, 16, 108, 34, 3, NW.red); txt(c, 'N8 NEWS', 70, 33, 18, '#fff', { weight: '900' });
@@ -1158,7 +1161,7 @@ const NEWS = [
       for (let k = 0; k < 10; k++) { const x = 100 + rnd(k) * 440 + Math.sin(t * 2 + k) * 30, y = 100 + rnd(k + 9) * 200 + Math.cos(t * 1.7 + k) * 20; dot(c, x, y, 9, k < 5 ? NW.red : '#fff'); }
       dot(c, 320 + Math.sin(t * 3) * 120, 200 + Math.sin(t * 5) * 60, 6, '#ffe14d');
       rf(c, 180, 14, 280, 44, 4, NW.navy); txt(c, 'HOME  3 - 2  AWAY', 320, 37, 24, '#fff', { weight: '900' });
-      newsChrome(c, t, '終盤に逆転、白熱の一戦', 'SPORTS', '#2e9a4f');
+      newsChrome(c, t, T_('終盤に逆転、白熱の一戦'), 'SPORTS', '#2e9a4f');
     },
     sound(A, t0, len) { A.crowd(t0, len); A.chime2(t0 + 0.1, 2093, 2093, 0.03); if (len > 0.7) A.voice(t0 + 0.6, len - 0.65, 135, 0.06); } },
   { name: 'TRAFFIC', gain: 2.2,
@@ -1167,15 +1170,15 @@ const NEWS = [
       c.save(); c.translate(320, 220); c.rotate(-0.35); rf(c, -500, -36, 1000, 72, 0, '#555c66'); line(c, -500, 0, 500, 0, 3, '#e8e8e8');
       for (let k = 0; k < 16; k++) { const x = ((k * 70 + t * (k % 2 ? 60 : -40)) % 1000 + 1000) % 1000 - 500; rf(c, x, k % 2 ? -26 : 8, 30, 16, 4, ['#fff', '#d7262e', '#1b5ea6', '#f2b705'][k % 4]); }
       line(c, -160, -18, 120, -18, 8, 'rgba(215,38,46,.75)'); c.restore();
-      rf(c, 470, 70, 150, 40, 4, NW.red); txt(c, '渋滞 4km', 545, 90, 22, '#fff', { font: JP, weight: '900' });
-      newsChrome(c, t, '夕方の交通情報です', '交通', '#e07a10');
+      rf(c, 470, 70, 150, 40, 4, NW.red); txt(c, T_('渋滞 4km'), 545, 90, 22, '#fff', { font: JP, weight: '900' });
+      newsChrome(c, t, T_('夕方の交通情報です'), T_('交通'), '#e07a10');
     },
     sound(A, t0, len) { A.rumble(t0, len, 0.04); A.chime2(t0 + 0.05, 1568, 1318, 0.04); if (len > 0.6) A.voice(t0 + 0.5, len - 0.55, 150, 0.06); } },
   { name: 'NEWS DESK', gain: 1.6,
     draw(c, t) {
       deskBg(c, t); anchor(c, t, 250, t > 0.9);
       rf(c, 40, 300, 560, 60, 10, NW.g); rf(c, 40, 314, 560, 8, 0, NW.blue);
-      newsChrome(c, t, '各地で新しい情報、相次ぐ');
+      newsChrome(c, t, T_('各地で新しい情報、相次ぐ'));
     },
     sound(A, t0, len) {
       [[[60, 64, 67], 0], [[62, 65, 70], 0.18], [[65, 69, 72], 0.36], [[67, 72, 76], 0.54]].forEach(([ch, at], i) => ch.forEach((m) => A.brass(m, t0 + at, i === 3 ? 0.4 : 0.14, 0.04)));
@@ -1187,10 +1190,10 @@ const NEWS = [
       c.fillStyle = 'rgba(0,0,0,.5)'; c.fillRect(0, 0, 640, 480);
       rf(c, 0, 150, 640, 128, 0, Math.floor(t * 4) % 2 ? NW.red : '#a5121a');
       line(c, 0, 156, 640, 156, 3, '#fff'); line(c, 0, 272, 640, 272, 3, '#fff');
-      txt(c, 'ニュース速報', 320, 200, 56, '#fff', { font: JP, weight: '900' });
+      txt(c, T_('ニュース速報'), 320, 200, 56, '#fff', { font: JP, weight: '900' });
       txt(c, 'BREAKING NEWS', 320, 250, 22, '#ffd2d2', { weight: '900' });
       rf(c, 0, 0, 640, 48, 0, 'rgba(5,10,20,.88)');
-      const s = '速報　情報が入り次第お伝えします　'; c.font = `900 24px ${JP}`; const w = c.measureText(s).width, x = 640 - ((t * 200) % (w + 640));
+      const s = T_('速報　情報が入り次第お伝えします　'); c.font = `900 24px ${JP}`; const w = c.measureText(s).width, x = 640 - ((t * 200) % (w + 640));
       txt(c, s, x, 25, 24, '#fff', { font: JP, weight: '900', align: 'left' });
     },
     sound(A, t0, len) { A.chime2(t0 + 0.02, 1046, 784, 0.06); A.chime2(t0 + 0.55, 1046, 784, 0.06); if (len > 1.3) A.voice(t0 + 1.2, len - 1.25, 125, 0.07); } },
@@ -1205,9 +1208,9 @@ const NEWS = [
       const cl = (x, y) => { dot(c, x - 16, y + 4, 16, '#fff'); dot(c, x + 4, y - 6, 22, '#fff'); dot(c, x + 24, y + 6, 14, '#fff'); rf(c, x - 30, y + 4, 66, 18, 9, '#fff'); };
       sunI(180, 120 + Math.sin(t * 3) * 3); cl(330, 160); cl(520, 230); for (let k = 0; k < 5; k++) { const yy = 260 + ((t * 120 + k * 17) % 40); line(c, 506 + k * 8, yy, 502 + k * 8, yy + 8, 3, '#9fd3ff'); }
       [[210, 220, '23°', NW.red], [300, 260, '19°', NW.blue], [470, 150, '26°', NW.red], [430, 290, '17°', NW.blue]].forEach(([x, y, s, col]) => { rf(c, x - 34, y - 18, 68, 36, 18, col); txt(c, s, x, y + 1, 22, '#fff', { weight: '900' }); });
-      rf(c, 16, 16, 196, 42, 3, NW.blue); txt(c, 'きょうの天気', 114, 37, 24, '#fff', { font: JP, weight: '900' });
+      rf(c, 16, 16, 196, 42, 3, NW.blue); txt(c, T_('きょうの天気'), 114, 37, 24, '#fff', { font: JP, weight: '900' });
       rf(c, 0, 342, 640, 138, 0, 'rgba(8,20,40,.85)');
-      ['月', '火', '水', '木', '金'].forEach((d, i) => {
+      [T_('月'), T_('火'), T_('水'), T_('木'), T_('金')].forEach((d, i) => {
         const x = 64 + i * 128; txt(c, d, x, 366, 20, '#fff', { font: JP, weight: '800' });
         if (i % 2) cl(x - 4, 406); else sunI(x, 410, 0.7);
         txt(c, `${24 - i}`, x - 22, 452, 20, '#ff8a7a', { weight: '900' }); txt(c, `${16 - (i % 3)}`, x + 22, 452, 20, '#8cc8ff', { weight: '900' });
@@ -1225,10 +1228,10 @@ const NEWS = [
       c.fillStyle = vgrad(c, 100, 320, [[0, 'rgba(62,224,143,.45)'], [1, 'rgba(62,224,143,0)']]); c.fill();
       c.beginPath(); P2.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.lineWidth = 3; c.strokeStyle = NW.up; c.stroke();
       const [ex, ey] = P2[P2.length - 1]; dot(c, ex, ey, 6 + Math.abs(Math.sin(t * 8)) * 4, NW.up);
-      txt(c, 'ZX指数', 40, 62, 24, '#fff', { font: JP, weight: '900', align: 'left' });
+      txt(c, T_('ZX指数'), 40, 62, 24, '#fff', { font: JP, weight: '900', align: 'left' });
       txt(c, '38,412.07', 150, 62, 32, '#fff', { weight: '900', align: 'left' });
       txt(c, '▲ +128.55 (+0.34%)', 340, 64, 20, NW.up, { font: JP, weight: '800', align: 'left' });
-      newsChrome(c, t, '市場は小幅に上昇', 'MARKET', NW.blue);
+      newsChrome(c, t, T_('市場は小幅に上昇'), 'MARKET', NW.blue);
     },
     sound(A, t0, len) { grid(t0, len, 112, 8, (i, at) => { A.bass(i % 4 ? 45 : 38, at, 0.1, 0.05, 'triangle'); if (i % 2) A.blip(at); }); if (len > 0.6) A.voice(t0 + 0.5, len - 0.55, 112, 0.06); } },
   { name: 'FIELD REPORT', gain: 2.2,
@@ -1244,7 +1247,7 @@ const NEWS = [
       line(c, x - 50, 330, x - 70, 290, 14, '#2d3a4f'); line(c, x - 70, 290, x - 52, 268, 6, '#222');
       rf(c, x - 82, 250, 34, 28, 3, NW.red); txt(c, 'N8', x - 65, 264, 13, '#fff', { weight: '900' });
       rf(c, 536, 62, 72, 28, 3, Math.floor(t * 2) % 2 ? NW.red : '#8a0f14'); txt(c, '● LIVE', 572, 76, 14, '#fff', { weight: '900' });
-      newsChrome(c, t, '中央駅前から中継です', '中継', NW.red);
+      newsChrome(c, t, T_('中央駅前から中継です'), T_('中継'), NW.red);
     },
     sound(A, t0, len) { A.rumble(t0, len, 0.035); A.whoosh(t0 + 0.6, 0.9, 0.04); A.voice(t0 + 0.15, len - 0.2, 165, 0.07, true); } },
 ];
