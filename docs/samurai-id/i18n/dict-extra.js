@@ -27,5 +27,11 @@
   };
   if (!T[L]) return;
   window.I18N_DICT = window.I18N_DICT || {};
-  for (var k in T[L]) window.I18N_DICT[k] = T[L][k];
+  var D = window.I18N_DICT;
+  for (var k in T[L]) D[k] = T[L][k];
+  /* 社名＝Samurai Style Indonesia：日本の訳から社名だけ差し替えた鍵を足す */
+  Object.keys(D).forEach(function (k) {
+    if (k.indexOf('サムライスタイル株式会社が上記から') >= 0)
+      D[k.replace('サムライスタイル株式会社が上記から', 'Samurai Style Indonesiaが上記から')] = D[k].replace(/Samurai Style (Co\., Ltd\.|Inc\.)|Samurai Style(?! Indonesia)/, 'Samurai Style Indonesia');
+  });
 })();
