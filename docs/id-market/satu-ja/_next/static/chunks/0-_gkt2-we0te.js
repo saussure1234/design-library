@@ -1,0 +1,1 @@
+(()=>{"use strict";(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,55436,a=>{let b=(0,a.i(75254).f)("Search",[["circle",{cx:"11",cy:"11",r:"8",key:"4ej97u"}],["path",{d:"m21 21-4.3-4.3",key:"1qie3q"}]]);a.s(["f",0,b],55436)},72338,30674,a=>{var b=a.i(88085);a.s(["f",0,b],72338),a.s(["f",0,b],30674)}]);})()
