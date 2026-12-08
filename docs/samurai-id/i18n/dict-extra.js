@@ -12,7 +12,12 @@
       'TumbuhChat・TumbuhOrder・TumbuhUntung・TumbuhTim。お客様とのチャットや注文から、帳簿、勤怠、給与まで。インドネシアのネットショップのための4つの製品で、データはつながっています。':
         'TumbuhChat, TumbuhOrder, TumbuhUntung and TumbuhTim: four products for online shops in Indonesia, from customer chats and orders to bookkeeping, attendance and payroll. The data is connected.',
       'AI検索の最適化（LLMOHack Indonesia）': 'AI search optimization (LLMOHack Indonesia)',
-      'ネットショップのツール（Tumbuhkan）': 'Tools for online shops (Tumbuhkan)'
+      'ネットショップのツール（Tumbuhkan）': 'Tools for online shops (Tumbuhkan)',
+      'サービス一覧 | Samurai Style Indonesia': 'Services | Samurai Style Indonesia',
+      '会社概要 | Samurai Style Indonesia': 'About Us | Samurai Style Indonesia',
+      '代表者': 'Representative',
+      '※要確認': 'To be confirmed',
+      'AI検索の最適化（LLMOHack Indonesia）、インドネシアのネットショップ向けツールの提供（Tumbuhkan）': 'AI search optimization (LLMOHack Indonesia) and tools for online shops in Indonesia (Tumbuhkan)'
     },
     id: {
       'AI検索の最適化（LLMO）': 'Optimasi pencarian AI (LLMO)',
@@ -22,7 +27,12 @@
       'TumbuhChat・TumbuhOrder・TumbuhUntung・TumbuhTim。お客様とのチャットや注文から、帳簿、勤怠、給与まで。インドネシアのネットショップのための4つの製品で、データはつながっています。':
         'TumbuhChat, TumbuhOrder, TumbuhUntung dan TumbuhTim: empat produk untuk toko online di Indonesia, dari chat pelanggan, pesanan, pembukuan sampai absensi dan gaji tim. Datanya saling tersambung.',
       'AI検索の最適化（LLMOHack Indonesia）': 'Optimasi pencarian AI (LLMOHack Indonesia)',
-      'ネットショップのツール（Tumbuhkan）': 'Tools untuk toko online (Tumbuhkan)'
+      'ネットショップのツール（Tumbuhkan）': 'Tools untuk toko online (Tumbuhkan)',
+      'サービス一覧 | Samurai Style Indonesia': 'Layanan | Samurai Style Indonesia',
+      '会社概要 | Samurai Style Indonesia': 'Profil Perusahaan | Samurai Style Indonesia',
+      '代表者': 'Perwakilan',
+      '※要確認': 'Akan dikonfirmasi',
+      'AI検索の最適化（LLMOHack Indonesia）、インドネシアのネットショップ向けツールの提供（Tumbuhkan）': 'Optimasi pencarian AI (LLMOHack Indonesia) dan penyediaan tools untuk toko online di Indonesia (Tumbuhkan)'
     }
   };
   if (!T[L]) return;
