@@ -544,7 +544,8 @@ var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){e.classLis
     var note=''; cfg.notes.forEach(function(x){ if(x.any?n===1:same(x.ps,ids)) note=x.note; });
     out('note').textContent=note.replace(/~/g,'');
   }
-  ins.forEach(function(i){ i.addEventListener('change',function(){ if(!picked().length) i.checked=true; draw(); }); });
+  // 全部外せる（0個＝合計 Rp 0・絵の部屋は全部消える）。So 12/10「何も選択できない状態も作りたい」
+  ins.forEach(function(i){ i.addEventListener('change',draw); });
   if(all) all.addEventListener('click',function(){ ins.forEach(function(i){ i.checked=true; }); draw(); });
   draw();
 })();
