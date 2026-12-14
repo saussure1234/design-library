@@ -1449,8 +1449,8 @@ function frame() {
   // 信号の頭・光
   const lineU = clamp(0.012 + Ps / 6.6 * 0.86);
   let headT = Math.max(lineU, 0.06);
-  if (sc5 && sc5.lineU != null && Ps > 4.6) { const ex = sstep(5.74, 6.5, Ps), cap = CAP5; void cap; headT = ex > 0 ? sc5.lineU + (1 - sc5.lineU) * ex : Math.min(headT, sc5.lineU - 0.048); }   // 灯台に着いた時は朱を出さない。2回目のスクロールで灯台から出口へ伸びる
-  sigU.uTail.value = (sc5 && sc5.lineU != null && Ps > 5.73) ? sc5.lineU : 0;   // 線は灯台の灯で止まり、スクロールで出口へ伸びる
+  if (sc5 && sc5.lineU != null && Ps > 4.6) { const ex = sstep(5.74, 6.5, Ps), cap = CAP5; void cap; headT = Math.min(headT, sc5.lineU - 0.048); void ex; }   // 朱の線は灯台で終わる。その先は灯台の光が照らす   // 灯台に着いた時は朱を出さない。2回目のスクロールで灯台から出口へ伸びる
+  sigU.uTail.value = 0;   // 線は灯台の灯で止まり、スクロールで出口へ伸びる
   sigU.uHead.value += (headT - sigU.uHead.value) * 0.05;
   head.position.copy(lineCurve.getPointAt(clamp(sigU.uHead.value)));
   headCore.position.copy(head.position);
@@ -1575,7 +1575,7 @@ function frame() {
   const l6 = sstep(0.12, 0.95, Ps - 6);
   if (s6.planks) s6.planks.visible = false; if (s6.guide) s6.guide.visible = false;   // 場面6（橋）は出さない
   s6.guide.material.opacity = (0.15 + 0.4 * sstep(-0.6, 0, Ps - 6)) * (1 - sstep(0.5, 1, l6) * 0.6) * (1 - dawn);
-  farStar.scale.setScalar(70 + dawn * 520); farStar.material.opacity = 0.85;
+  { const lit = sstep(5.6, 5.71, Ps); farStar.scale.setScalar(70 + lit * 90 + dawn * 520); farStar.material.opacity = 0.85 + lit * 0.15; farStar.material.color.setRGB(0.91, 0.93, 1).lerp(new THREE.Color(1, 0.82, 0.62), lit * (1 - dawn)); }   // 灯台の光が届くと出口が灯る
 
   // 夜明け：霧が明るくなり、露出が上がり、最後は生成りの紙と同じ色に
   U.dawn.value = sstep(0.1, 0.9, dawn);

@@ -59,12 +59,12 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
   // ---------- 灯台 ----------
   const TOWER_H = 6.6, LAMP_Y = ROCK_TOP + TOWER_H + 0.62;
   // 本線の朱い線は灯台の手前で止まり、短い朱の線で灯につながる（12/14 So）。出口＝線の続き（遠い光）の向き
-  let lineU = null, exitAng = aimAng, link = null;
+  let lineU = null, exitAng = aimAng, exitTilt = 0, link = null;
   if (lineCurve) {
     const lamp = group.position.clone().add(new THREE.Vector3(0, LAMP_Y * SC, 0)); let bu = 0, bd = 1e9; const q = new THREE.Vector3();
     for (let i = 0; i <= 3000; i++) { lineCurve.getPointAt(i / 3000, q); const d = q.distanceToSquared(lamp); if (d < bd) { bd = d; bu = i / 3000; } }
     lineU = bu; link = lineCurve.getPointAt(bu).sub(group.position).divideScalar(SC);   // 灯から見た線の端（group の中の座標）
-    const ahead = lineCurve.getPointAt(Math.min(1, bu + 0.08)).sub(lamp); exitAng = Math.atan2(ahead.x, ahead.z);
+    const ahead = lineCurve.getPointAt(1).sub(lamp); exitAng = Math.atan2(ahead.x, ahead.z); exitTilt = -Math.atan2(ahead.y, Math.hypot(ahead.x, ahead.z));   // 出口＝奥の光
   }
   const white = M(new THREE.MeshPhysicalMaterial({ color: 0xdfe3ea, roughness: 0.78, metalness: 0, sheen: 0.6, sheenColor: new THREE.Color(0xc3d2f2), sheenRoughness: 0.5, envMap: envTex, envMapIntensity: 0.3 }));
   const dark = M(new THREE.MeshStandardMaterial({ color: 0x14171d, roughness: 0.55, metalness: 0.3, envMap: envTex, envMapIntensity: 0.4 }));
@@ -205,9 +205,13 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
     if (!lastAim && ex > 0.22) st.evs.push('align'); lastAim = ex > 0.22;
     beamRig.rotation.y = st.ang;
     const warmK = sstep(0.1, 0.35, ex);
-    beamU.uCol.value.copy(WARM).lerp(SIG, warmK * 0.7);
-    beamU.uA.value = sstep(0.2, 0.3, p) * (1 - warmK * 0.35);
-    beamB.visible = warmK < 0.98;
+    // 出口を照らす：止まった光の帯が強く・長く伸び、奥の光まで届く
+    const reach = sstep(0.15, 0.8, ex);
+    beamU.uCol.value.copy(WARM).lerp(SIG, warmK * 0.3);
+    beamU.uA.value = sstep(0.2, 0.3, p) * (1 + reach * 0.9);
+    beamA.scale.set(1 + reach * 0.5, 1 + reach * 0.5, 1 + reach * 5);
+    beamA.rotation.x = lerp(0.045, exitTilt, aim);
+    beamB.visible = warmK < 0.98; beamB.scale.setScalar(1 - warmK * 0.9);
     beamB.material = beamM;
     lampCore.material.opacity = st.lit; lampCore.material.color.copy(WARM).lerp(SIG, warmK * 0.6);
     const flash = sstep(0.16, 0.26, ex) * (1 - sstep(0.3, 0.7, ex));   // 向きがそろった瞬間に一度強く光る
@@ -226,7 +230,7 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
       g.s.material.opacity = (0.12 + 0.1 * Math.sin(t * 1.3 + g.ph)) + g.lit * 0.9;
       g.s.position.y = 0.1 + Math.sin(t * 0.8 + g.ph) * 0.08;
       // 締めくくり：散らばっていた灯が朱に変わり、光の向き（本線）に沿って一列にそろう＝シグナルが見つかる
-      const f = sstep(0.2 + i * 0.025, 0.55 + i * 0.025, ex);
+      const f = 0;
       if (f > 0) {
         const d = 3 + (i + 1) * (SP ? 2.2 : 2.8);
         g.s.position.x = lerp(g.home.x, Math.sin(exitAng) * d, f); g.s.position.z = lerp(g.home.z, Math.cos(exitAng) * d, f);
@@ -237,11 +241,11 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
     });
     // 朱の光が線へ伸びる
     const rg = sstep(0.18, 0.75, ex);   // 出口へ朱の光が伸びる
-    rayU.uG.value = rg * 1.02; rayU.uA.value = sstep(0.14, 0.22, ex);
+    rayU.uG.value = rg * 1.02; rayU.uA.value = 0;
     ray.rotation.y = -Math.PI / 2 + st.ang;
     // カメラ：灯が回る間は少し引いて上から海を見せ、最後は灯の高さへ
     const up = sstep(0.24, 0.5, p);
-    view.lookY = 5 - up * 1.2;
+    view.lookY = 5 - up * 1.2 + sstep(0.05, 0.9, ex) * 6;   // 照らす時は視線を上げて出口を画面に入れる
     view.camHeight = 3 + up * 3.2;
     return view;
   }
