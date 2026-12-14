@@ -67,6 +67,7 @@ const lineCurve = new THREE.CatmullRomCurve3([
   V(0, 0.8, -186), V(-2, -3.5, -204), V(-8, -2.5, -222), V(-6, 0, -226.5), V(-2, 0, -262), V(0, 0, -290), V(4, 1, -320), V(8, 2.4, -350),
   V(5, 5.2, -392), V(1, 8.4, -418), V(0, 9, -432), V(0, 11, -500), V(0, 13, -600), V(0, 15, -720)], false, 'catmullrom', 0.5);
 const camSamples = camCurve.getSpacedPoints(500);
+const CAP5 = (() => { let b = 0; const q = new THREE.Vector3(); for (let i = 0; i <= 3000; i++) { lineCurve.getPointAt(i / 3000, q); if (q.z > A[5].z + 10) b = i / 3000; } return b; })();   // 場面5のカメラより後ろで朱の線を止める
 const distToPath = (p) => { let m = 1e9; for (const s of camSamples) { const d = s.distanceToSquared(p); if (d < m) m = d; } return Math.sqrt(m); };
 const heroClear = [6, 12, 7, 17, 17, 12, 9];
 const inHall = (p) => p.x > 0.5 && p.x < 11 && p.z < -54 && p.z > -108 && p.y > -4 && p.y < 7;
@@ -369,16 +370,17 @@ dustLayer(Q.dustF, 230, 0.12, 0.42, 0.3, 6, 0.32, new THREE.Color().setRGB(.55, 
 
 // ---------- 1本の信号（朱の光の線）＝ 画面の中の朱はこれだけ ----------
 const fogGLSL = `uniform vec3 uFogC; uniform float uFogD; float fogF(float d){ return 1.-exp(-pow(d*uFogD,2.)); }`;
-const sigU = { uTime: U.time, uHead: { value: 0.02 }, uFogC: U.fogCol, uFogD: U.fogD };
+const sigU = { uTime: U.time, uHead: { value: 0.02 }, uTail: { value: 0 }, uFogC: U.fogCol, uFogD: U.fogD };
 {
   const g = new THREE.TubeGeometry(lineCurve, 1600, 0.028, 6, false);
   const m = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: sigU,
     vertexShader: `varying vec2 vUv; varying float vD; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vD=-mv.z; gl_Position=projectionMatrix*mv; }`,
     fragmentShader: `varying vec2 vUv; varying float vD; uniform float uTime, uHead; ${fogGLSL}
+      uniform float uTail;
       void main(){ float x=vUv.x;
         float p=pow(max(0.,sin(x*260.-uTime*5.)),24.)*1.6 + pow(max(0.,sin(x*41.-uTime*2.2)),40.)*3.;
-        float vis=smoothstep(uHead+.05,uHead-.01,x);
+        float vis=smoothstep(uHead+.05,uHead-.01,x)*smoothstep(uTail-.004,uTail+.004,x);
         vec3 c=vec3(1.,.30,.10)*(2.2+p*2.5) + vec3(1.,.8,.6)*p*.8;
         gl_FragColor=vec4(c*vis*(1.-fogF(vD)*.85),1.); }`,
   });
@@ -387,8 +389,8 @@ const sigU = { uTime: U.time, uHead: { value: 0.02 }, uFogC: U.fogCol, uFogD: U.
   const m2 = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: sigU,
     vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalMatrix*normal; vV=-mv.xyz; gl_Position=projectionMatrix*mv; }`,
-    fragmentShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; uniform float uHead, uTime; ${fogGLSL}
-      void main(){ float f=abs(dot(normalize(vN),normalize(vV))); float vis=smoothstep(uHead+.05,uHead-.01,vUv.x);
+    fragmentShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; uniform float uHead, uTime, uTail; ${fogGLSL}
+      void main(){ float f=abs(dot(normalize(vN),normalize(vV))); float vis=smoothstep(uHead+.05,uHead-.01,vUv.x)*smoothstep(uTail-.004,uTail+.004,vUv.x);
         gl_FragColor=vec4(vec3(1.,.28,.08)*pow(f,3.)*.22*vis*(1.-fogF(length(vV))*.85),1.); }`,
   });
   scene.add(fx(new THREE.Mesh(g2, m2)));
@@ -904,7 +906,7 @@ const s4root = document.createElement('div'); s4root.className = 's4root'; s4roo
 const s4 = createScene4({ THREE, scene, center: T[4].clone(), camera, quality: SP ? 'sp' : 'pc', root: s4root, renderer, layer: FX, onNext: () => snapTo(5.55) });
 document.querySelector('.tx.q[data-i="4"]')?.style.setProperty('display', 'none');   // 場面4の文は部品が中央に出す
 (() => { const c5 = V(T[5].x, T[5].y - 5.2, T[5].z - 1); let bu = 0, bd = 1e9; for (let i = 0; i <= 2000; i++) { const d = lineCurve.getPoint(i / 2000).distanceTo(T[5]); if (d < bd) { bd = d; bu = i / 2000; } }
-  return createScene5({ THREE, scene, center: c5, quality: SP ? 'sp' : 'pc', renderer, lineDir: lineCurve.getTangent(bu).normalize(), linePoint: lineCurve.getPoint(bu).sub(c5) }); })().then((o) => { sc5 = o; sc5.setCamera?.(camera); prewarm(); sc5.group.visible = false; }).catch((e) => console.warn('sc5', e));
+  return createScene5({ THREE, scene, center: c5, quality: SP ? 'sp' : 'pc', renderer, lineDir: lineCurve.getTangent(bu).normalize(), linePoint: lineCurve.getPoint(bu).sub(c5), lineCurve }); })().then((o) => { sc5 = o; sc5.setCamera?.(camera); prewarm(); sc5.group.visible = false; }).catch((e) => console.warn('sc5', e));
 
 SCN_MARK[6] = scene.children.length;   // 場面ごとの物をまとめて、遠い場面は描かない（軽くするため）
 // ---------- 場面6：ばらばらの短い板（個別最適）が、1本の長い橋（全体最適）に揃い、遠い光へ ----------
@@ -1125,7 +1127,7 @@ function skipGate() {
 if (gateSeen !== null || location.hash) skipGate();   // 2回目以降・ページ内リンクで来た時は入口を出さない
 gate.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => enter(b.dataset.s === '1')));
 // ---------- STORY：1回のスクロールで次の場面まで進む（途中で止まらない） ----------
-const STOPS = [0.5, 1.55, 2.55, 3.55, 4.55, 5.55];   // 12/14 場面6はなくし、05（灯台）で終わる
+const STOPS = [0.5, 1.55, 2.55, 3.55, 4.55, 5.55, 5.72];   // 5.72＝灯台の光が出口を照らす（カメラは止まったまま）   // 12/14 場面6はなくし、05（灯台）で終わる
 let snapBusy = false, snapRaf = 0, wheelAcc = 0, wheelT = 0, lastSnap = 0, gestureLock = false;
 let snapFrom = null, snapSign = 0, revAcc = 0;
 function snapTo(pT) {
@@ -1446,12 +1448,15 @@ function frame() {
 
   // 信号の頭・光
   const lineU = clamp(0.012 + Ps / 6.6 * 0.86);
-  sigU.uHead.value += (Math.max(lineU, 0.06) - sigU.uHead.value) * 0.05;
-  head.position.copy(lineCurve.getPoint(clamp(sigU.uHead.value)));
+  let headT = Math.max(lineU, 0.06);
+  if (sc5 && sc5.lineU != null && Ps > 4.6) { const ex = sstep(5.74, 6.5, Ps), cap = CAP5; void cap; headT = ex > 0 ? sc5.lineU + (1 - sc5.lineU) * ex : Math.min(headT, sc5.lineU - 0.048); }   // 灯台に着いた時は朱を出さない。2回目のスクロールで灯台から出口へ伸びる
+  sigU.uTail.value = (sc5 && sc5.lineU != null && Ps > 5.73) ? sc5.lineU : 0;   // 線は灯台の灯で止まり、スクロールで出口へ伸びる
+  sigU.uHead.value += (headT - sigU.uHead.value) * 0.05;
+  head.position.copy(lineCurve.getPointAt(clamp(sigU.uHead.value)));
   headCore.position.copy(head.position);
   head.scale.setScalar(2.6 + Math.sin(t * 3) * 0.4);
   origin.scale.setScalar(4 + Math.sin(t * 2.2) * 0.8);
-  sigLight.position.copy(lineCurve.getPoint(clamp(sigU.uHead.value - 0.01)));
+  sigLight.position.copy(lineCurve.getPointAt(clamp(sigU.uHead.value - 0.01)));
 
   // もや：近すぎ・遠すぎは消す
   for (const hz of hazes) { const d = hz.s.position.distanceTo(camera.position); hz.s.material.opacity = hz.base * sstep(6, 26, d) * (1 - sstep(150, 230, d)) * (1 - dawn); }
@@ -1525,9 +1530,9 @@ function frame() {
   // 場面5（人の山）：着いてから時間で進む（約16秒）
   if (sc5) {
     const d5 = Math.abs(Ps - 5.55), at5 = d5 < 0.32;
-    sc5.group.visible = Math.abs(Ps - 5.2) < 1.3;
-    if (at5) s5T = Math.min(1, s5T + dt / 15); else if (d5 > 0.95) s5T = 0;
-    if (sc5.group.visible) s5cam = sc5.update(t, dt, Math.max(s5T, 0.02)) || null;
+    sc5.group.visible = Ps > 3.9 && Ps < 7.3;
+    if (at5) s5T = Math.min(1, s5T + dt / 10); else if (d5 > 0.95) s5T = 0;
+    if (sc5.group.visible) s5cam = sc5.update(t, dt, Math.max(s5T, 0.02), sstep(5.57, 5.71, Ps)) || null;
     sc5.audio(SND.out(), sc5.group.visible ? 1 - sstep(0.25, 0.6, d5) : 0);
   }
   s5.old.forEach((o) => { o.visible = false; });
