@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..151,100..1000&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_paper.css">
 <title>Strategy2Action｜戦略立案から実行・可視化まで伴走するマーケティング支援 | サムライスタイル株式会社</title>
 <style>
@@ -342,6 +342,44 @@ html:not([lang=ja]) .cs dd .nb{white-space:normal}
   .form{grid-template-columns:1fr;gap:22px}
 }
 
+/* 12/14 PROCESS の後ろ：型化・内製化＋図5（関係の時間軸）＋Lighthouse への導線 */
+.sys{margin-top:clamp(48px,5vw,72px);padding-top:clamp(36px,4vw,56px);border-top:1px solid var(--line)}
+.sys-t{max-width:46em;margin:0 0 32px;font-size:16px;line-height:2;color:var(--ink2)}
+.sysf{margin:0 0 36px}
+.sysf ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;position:relative}
+.sysf li{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 12px;background:var(--card);border:1px solid var(--line);text-align:center}
+.sysf li+li::before{content:"";position:absolute;left:-36px;top:50%;width:28px;height:1px;background:var(--ink)}
+.sysf li+li::after{content:"";position:absolute;left:-12px;top:calc(50% - 4px);border:4px solid transparent;border-left:6px solid var(--ink)}
+.sysf li.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.sysf b{font:500 clamp(16px,1.4vw,20px)/1.3 var(--disp)}
+.sysf span{font-size:14px}
+.sysf small{font-size:12.5px;color:var(--mute)}
+.sysf li.on small{color:rgba(255,255,255,.7)}
+.sysr{position:relative;margin:14px 16.6% 0;height:34px;border:1px solid var(--line);border-top:0;text-align:center}
+.sysr span{position:relative;top:22px;padding:0 10px;background:var(--bg,#f3f2ee);font-size:12.5px;color:var(--mute)}
+.lhl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:24px 28px;background:var(--card);border:1px solid var(--line)}
+.lhl p{flex:1 1 30em;margin:0;font-size:15px;line-height:1.95}
+.lhl .more{font:500 15px/1 var(--disp);text-decoration:none;display:inline-flex;gap:10px;align-items:center;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.lhl .more::after{content:"\2192";font-family:var(--mono)}
+.lhl .more:hover{color:var(--sig);border-color:var(--sig)}
+/* 12/14 お客様の声 */
+.vc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.vc li{display:flex;flex-direction:column;gap:14px;padding:28px 26px;background:var(--card);border:1px solid var(--line)}
+.vc .who{margin:0;display:flex;flex-direction:column;gap:4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.vc .who b{font-size:16px;font-weight:600}
+.vc .who span{font-size:13px;color:var(--mute)}
+.vc .q{margin:0;font-size:15px;line-height:1.95}
+.vc .src{margin-top:auto;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.vc .src:hover{color:var(--sig)}
+@media (max-width:900px){.vc{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .sysf ol{grid-template-columns:1fr;gap:30px}
+  .sysf li+li::before{left:50%;top:-24px;width:1px;height:18px}
+  .sysf li+li::after{left:calc(50% - 4px);top:-10px;border:4px solid transparent;border-top:6px solid var(--ink)}
+  .sysr{display:none}
+  .lhl{padding:20px}
+}
+
 .cg .mx .h{grid-row:1}.cg .mx .r{grid-column:1}.cg .mx .ra{grid-row:2}.cg .mx .rb{grid-row:3}.cg .mx .rc{grid-row:4}
 .form .send{margin-top:4px}
 .ct2 .note{margin-top:22px}
@@ -558,23 +596,26 @@ header.hd,header.ghd{padding-left:max(var(--m),calc(50% - 600px));padding-right:
 html[lang=en] .lbl .jp2{visibility:hidden}
 </style>
 <script src="../i18n/i18n.js"></script>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>.mc{position:relative}.mc .prof{position:absolute;z-index:3;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;background:var(--card,#fbfaf6);border:1px solid var(--line,#dcd8cd);color:var(--ink,#151513);transition:color .2s,border-color .2s}.mc .prof svg{width:16px;height:16px}.mc .prof:hover,.mc .prof:focus-visible{color:var(--sig,#ef4519);border-color:var(--sig,#ef4519)}.pf .mc-pic{position:relative}.mc .prof{z-index:20}</style>
 </head>
 <body class="cand cand-ef cand-e cand-g cand-h cand-i" data-art="con" data-chs="obj" data-pal="blue3">
 <header class="ghd">
   <a class="logo" href="../c-3d-b2.html" aria-label="SAMURAI STYLE"><img src="../img/logo.svg" alt="SAMURAI STYLE"></a>
-  <nav class="nav"><a href="../c-3d-b2.html">HOME</a><a href="service.html" aria-current="page">SERVICE</a><a href="media.html">MEDIA</a><a href="company.html">COMPANY</a><a href="recruit.html">RECRUIT</a><a class="cta" href="../c-3d-b2.html#contact">CONTACT</a><div class="lang"><span>ID</span><span>EN</span><b>JA</b></div></nav>
+  <nav class="nav"><a href="../c-3d-b2.html">HOME</a><a href="service.html" aria-current="page">SERVICE</a><a href="media.html">INSIGHTS</a><a href="company.html">COMPANY</a><a href="recruit.html">RECRUIT</a><a class="cta" href="../c-3d-b2.html#contact">CONTACT</a><div class="lang"><span>ID</span><span>EN</span><b>JA</b></div></nav>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </header>
-<div class="gov"><a href="../c-3d-b2.html">HOME</a><a href="service.html">SERVICE</a><a href="media.html">MEDIA</a><a href="company.html">COMPANY</a><a href="recruit.html">RECRUIT</a><a href="../c-3d-b2.html#contact">CONTACT</a><div class="lang"><span>ID</span><span>EN</span><b>JA</b></div></div>
+<div class="gov"><a href="../c-3d-b2.html">HOME</a><a href="service.html">SERVICE</a><a href="media.html">INSIGHTS</a><a href="company.html">COMPANY</a><a href="recruit.html">RECRUIT</a><a href="../c-3d-b2.html#contact">CONTACT</a><div class="lang"><span>ID</span><span>EN</span><b>JA</b></div></div>
 
 <main id="top">
 <section class="sec first" id="s2a"><div class="wrap">
   <div class="sh"><div class="lbl"><span></span><span></span><span class="end"></span></div><h1 class="giant" data-wd>Strategy2Action</h1></div>
   <div class="fv">
     <div>
-      <p class="catch">事業理解に基づいて<br>戦略を考え、<br>実行まで伴走し、<br>ダッシュボード作成による<br>経営層・上長への<br><span class="hl">可視化</span>まで対応。</p>
-      <p class="lead">20社を超える事業会社でのマーケティング戦略立案・実務経験と、無形商材の営業経験を元に、『数値が停滞しているボトルネックが何か』を明確化し、改善のための広告運用・SEO／LLMO・制作などの実行からダッシュボードによる可視化まで伴走します。</p>
+      <p class="catch">何がボトルネックかを<br>見極め、<br>戦略から実行・改善まで<br><span class="hl">伴走</span>する。</p>
+      <p class="lead">事業会社でのインハウス経験と20社を超える支援経験、営業経験をもとに、事業全体の構造から成果を妨げている要因を整理します。貴社の体制や予算に応じて、戦略設計から広告・SEO・LLMO・制作などの実行、成果の可視化・改善まで一貫して伴走します。</p>
       <a class="btn" href="../c-3d-b2.html#contact">相談する</a>
     </div>
     <div class="rv"><div class="fig" style="--far:4/3;--fars:4/5"><div class="scr v6" data-dev="monitor" data-dim="b" data-dim-sp="b" data-lead="" data-lead-sp="" style="--x:9;--y:9;--w:82;--xs:15;--ys:6;--ws:70"><img class="po" src="../img/s2a_fv6.webp" alt="" loading="lazy"><video data-src="../video/s2a_fv6.mp4" data-t0="0" poster="../img/s2a_fv6.webp" data-src-sp="../video/s2a_fv6_sp.mp4" data-poster-sp="../img/s2a_fv6_sp.webp" muted playsinline preload="none" aria-label="動画：3C分析と施策の現状からボトルネックと改善方針をすり合わせ、タスクの優先順位を整理し、タスクごとに弊社と貴社で役割を分担し、ダッシュボードで可視化して経営層・上長へのレポートにする"></video></div></div></div>
@@ -618,7 +659,7 @@ html[lang=en] .lbl .jp2{visibility:hidden}
 </div></section>
 
 <section class="sec" id="process"><div class="wrap">
-  <div class="sh hs"><div class="lbl"><span></span><span></span><span class="end"></span></div><p class="giant" data-wd data-fit-text="PROCESS">PROCESS</p><h2 class="hj"><span class="nb">現状把握から可視化まで、</span><span class="nb">4つのステップで伴走</span></h2></div>
+  <div class="sh hs"><div class="lbl"><span></span><span></span><span class="end"></span></div><p class="giant" data-wd data-fit-text="PROCESS">PROCESS</p><h2 class="hj"><span class="nb">貴社の中に、</span><span class="nb">継続的に改善できる</span><span class="nb">仕組みを残す</span></h2></div>
   <p class="lead2">現状把握と方針のすり合わせ、優先順位、役割分担、可視化の4段で進めます。可視化した結果は次のすり合わせに戻り、改善を続けます。</p>
   <ol class="st">
     <li><div class="nc"><p class="sn"><small>STEP</small><b>01</b></p><div class="chw"><canvas data-ch="s1" aria-hidden="true"></canvas></div></div><div class="bd">
@@ -642,6 +683,14 @@ html[lang=en] .lbl .jp2{visibility:hidden}
       <div class="rv"><div class="fig" style="--far:16/10;--fars:4/3"><div class="scr vd" data-dev="monitor" data-dim="b" data-dim-sp="b" data-lead="" data-lead-sp="" style="--x:8;--y:7;--w:84;--xs:6;--ys:8;--ws:88"><img class="po" src="../img/s2a_dash.webp" alt="" loading="lazy"><video data-src="../video/s2a_dash.mp4" data-t0="0" poster="../img/s2a_dash.webp" muted playsinline preload="none" aria-label="動画：ダッシュボードの画面イメージ。フロー 月次進捗で、アクセス数・新規会員獲得数・注文数・売上の目標と到達率を見て、目標に届いていない注文数を示す。続けて項目ごとの目標到達率と月次推移、経路別流入 月次進捗（経路別流入数・過去4か月推移・自然流入×ページ分類）を順に見せる"></video></div></div></div>
     </div></li>
   </ol>
+  <div class="sys">
+    <p class="sys-t">支援を通じて得られた知見や判断基準、施策の実行・改善プロセスについては、貴社の体制やご希望に応じて型化し、社内メンバーへの移管も支援します。弊社が実務を担い続けること自体を目的とするのではなく、貴社が自律的にマーケティング活動を進められる状態をともに目指します。</p>
+    <figure class="sysf" aria-label="図：お客様との関係の時間軸。Strategy2Action（価値の実証：戦略・実務・成果）→ Systemization（再現性の構築：型化・移管）→ Lighthouse（判断の後ろ盾：環境変化・再設計）。必要に応じて Strategy2Action を再開する">
+      <ol><li class="on"><b>Strategy2Action</b><span>価値の実証</span><small>戦略・実務・成果</small></li><li><b>Systemization</b><span>再現性の構築</span><small>型化・移管</small></li><li><b>Lighthouse</b><span>判断の後ろ盾</span><small>環境変化・再設計</small></li></ol>
+      <p class="sysr"><span>必要に応じて Strategy2Action を再開</span></p>
+    </figure>
+    <div class="lhl"><p>判断の後ろ盾として、施策の壁打ちや優先順位策定、現状の方針レビューなどを切り出して、継続的に相談いただける「Lighthouse」もございます。</p><a class="more" href="lighthouse.html">Lighthouse</a></div>
+  </div>
 </div></section>
 
 <section class="sec" id="price"><div class="wrap">
@@ -670,6 +719,20 @@ html[lang=en] .lbl .jp2{visibility:hidden}
   </ol>
   <div class="oi"><p class="t">その他の主な対応業界</p>
     <dl class="rows"><div class="row"><dt>BtoC</dt><dd>民間学童保育事業、人材紹介、化粧品、英語コーチング、エクステリア販売</dd></div><div class="row"><dt>BtoB</dt><dd>医療機器、SaaS、エネルギー、SIer</dd></div></dl></div>
+</div></section>
+
+<section class="sec" id="voice"><div class="wrap">
+  <div class="sh hs"><div class="lbl"><span></span><span></span><span class="end"></span></div><p class="giant" data-wd data-fit-text="VOICE">VOICE</p><h2 class="hj">お客様の声</h2></div>
+  <ol class="vc">
+    <li><p class="who"><b>公益社団法人才能教育研究会様</b><span>（スズキ・メソード）理事長 黒河内 健 様</span></p>
+      <p class="q">「調査からWeb施策まで、橋本さんに幅広く相談できることは、私たちにとって大きな価値でした。」</p>
+      <p class="q">「数字に変化が表れ始めたことで、「これをやっていけば良くなるんだ」という小さな自信を、皆が持ち始めています。」</p>
+      <a class="src" href="https://wacul.co.jp/works/suzukimethod" target="_blank" rel="noopener">株式会社WACUL様の事例紹介記事</a></li>
+    <li><p class="who"><b>株式会社誠和様</b><span>EC事業部 マネージャー 富田 望 様</span></p>
+      <p class="q">「橋本さんに現在地を教えてもらって、次にどちらの方角に向かって進めばいいのかを大まかに出していただけたというのが、一番大きかったなと思います。」</p>
+      <p class="q">「先生役をしていただきながら、自分が同じ結論を導けるように育てていただきました。」</p>
+      <a class="src" href="https://wacul.co.jp/works/seiwa" target="_blank" rel="noopener">株式会社WACUL様の事例紹介記事</a></li>
+  </ol>
 </div></section>
 
 <section class="sec" id="llmo"><div class="wrap">

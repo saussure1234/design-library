@@ -8,7 +8,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600&family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_paper.css">
-<title>メディア | サムライスタイル</title>
+<title>INSIGHTS | サムライスタイル</title>
+<meta name="description" content="事象の背景にある構造を考える。事業・マーケティング・テクノロジーなどの実務を通じて得た気付きや考察を共有します。">
+<script type="application/ld+json" id="ld-site">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "HOME", "item": "https://samurai-style.tokyo/"}, {"@type": "ListItem", "position": 2, "name": "INSIGHTS", "item": "https://samurai-style.tokyo/media"}]}]}</script>
+
 <style>
 /* ===== 見出し・リード・CTA（文言は元の図のまま） ===== */
 .md-h{max-width:1240px;margin:0 auto clamp(48px,7vh,80px);border-top:1px solid var(--ink);padding-top:clamp(36px,5vh,56px);text-align:center}
@@ -171,6 +174,7 @@ button.bx.mk[aria-expanded="true"] .mk1{background:var(--sig)}
   .lv{border-left:0}
 }
 
+.ins-lead{max-width:44em;margin:0 0 48px;font-size:16px;line-height:2;color:var(--ink2)}
 /* 図（c-media-1 をそのまま組み込み）：朱は図の元の色のまま */
 #upstream{--sig:#ff5a24}
 /* 見出しの線はページの MEDIA の見出しが持つので、図の上の線は外す */
@@ -260,19 +264,20 @@ html[lang=en] .lbl .jp2{visibility:hidden}
 <body>
 <header class="ghd">
   <a class="logo" href="../c-3d-b2.html" aria-label="SAMURAI STYLE"><img src="../img/logo.svg" alt="SAMURAI STYLE"></a>
-  <nav class="nav"><a href="../c-3d-b2.html">HOME</a><a href="service.html">SERVICE</a><a href="media.html" aria-current="page">MEDIA</a><a href="company.html">COMPANY</a><a href="recruit.html">RECRUIT</a><a class="cta" href="../c-3d-b2.html#contact">CONTACT</a><div class="lang"><span>ID</span><span>EN</span><b>JA</b></div></nav>
+  <nav class="nav"><a href="../c-3d-b2.html">HOME</a><a href="service.html">SERVICE</a><a href="media.html" aria-current="page">INSIGHTS</a><a href="company.html">COMPANY</a><a href="recruit.html">RECRUIT</a><a class="cta" href="../c-3d-b2.html#contact">CONTACT</a><div class="lang"><span>ID</span><span>EN</span><b>JA</b></div></nav>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </header>
-<div class="gov"><a href="../c-3d-b2.html">HOME</a><a href="service.html">SERVICE</a><a href="media.html">MEDIA</a><a href="company.html">COMPANY</a><a href="recruit.html">RECRUIT</a><a href="../c-3d-b2.html#contact">CONTACT</a><div class="lang"><span>ID</span><span>EN</span><b>JA</b></div></div>
+<div class="gov"><a href="../c-3d-b2.html">HOME</a><a href="service.html">SERVICE</a><a href="media.html">INSIGHTS</a><a href="company.html">COMPANY</a><a href="recruit.html">RECRUIT</a><a href="../c-3d-b2.html#contact">CONTACT</a><div class="lang"><span>ID</span><span>EN</span><b>JA</b></div></div>
 
 <main id="top">
 <section class="sec first" id="media"><div class="wrap">
-  <div class="sh" style="margin-bottom:40px"><div class="lbl"><span></span><p class="jp2">メディア</p><span class="end"></span></div><h1 class="giant" data-wd>MEDIA</h1></div>
+  <div class="sh" style="margin-bottom:28px"><div class="lbl"><span></span><p class="jp2">インサイト</p><span class="end"></span></div><h1 class="giant" data-wd>INSIGHTS</h1></div>
+  <p class="ins-lead">事象の背景にある構造を考える。事業・マーケティング・テクノロジーなどの実務を通じて得た気付きや考察を共有します。</p>
 </div></section>
 
-<div class="tabs-w"><div class="wrap"><div class="tabs" role="tablist" aria-label="メディア">
+<div class="tabs-w"><div class="wrap"><div class="tabs" role="tablist" aria-label="インサイト">
   <button type="button" role="tab" id="tb-up" aria-controls="upstream" aria-selected="true">“マーケティングの上流”について考察</button>
-  <button type="button" role="tab" id="tb-list" aria-controls="pn-list" aria-selected="false" tabindex="-1">メディア一覧</button>
+  <button type="button" role="tab" id="tb-list" aria-controls="pn-list" aria-selected="false" tabindex="-1">記事一覧</button>
 </div></div></div>
 
 <section class="sec pn" id="pn-list" role="tabpanel" aria-labelledby="tb-list" hidden><div class="wrap">
@@ -461,16 +466,15 @@ function show(id,push){tabs.forEach(t=>{const on=t.getAttribute('aria-controls')
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t.getAttribute('aria-controls'),true));
   t.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();n.click()})});
 if(location.hash==='#list')show('pn-list',false);
-/* 絞り込み：図の箱（data.json の割り当て）。記事の無い分類は出さない */
+/* 絞り込み：INSIGHTS の4分類（提案書 12/13：Business / Marketing / Technology / Thinking & Life）。記事の割り当ては仮（※要確認）。記事の無い分類は出さない */
 const cards=[...document.querySelectorAll('#pl>li')],chips=document.getElementById('chips');
+const CATS=[['Business',['decision-misalignment']],['Marketing',['marketing-sales-consensus','initiative-priority','lp-appeal-axis']],['Technology',['human-roles']],['Thinking & Life',['art-mind','dream-time']]];
+const have=new Set(cards.map(li=>li.dataset.slug)),G=[['すべて',null]];
+CATS.forEach(([k,xs])=>{const s=new Set(xs.filter(x=>have.has(x)));if(s.size)G.push([k,s])});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-fetch('../media/data.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
-  const have=new Set(cards.map(li=>li.dataset.slug)),G=[['すべて',null]];
-  for(const [k,items] of Object.entries(D.boxes||{})){const s=new Set((items||[]).filter(it=>it&&it.type==='article').map(it=>it.slug||(it.url||'').split('/').pop()).filter(x=>have.has(x)));if(s.size)G.push([k,s])}
-  chips.innerHTML=G.map(([k,s],i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-i="${i}">${esc(k)}<span class="n">${s?s.size:cards.length}</span></button>`).join('');
-  chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const s=G[+b.dataset.i][1];
-    chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));cards.forEach(li=>li.hidden=!!s&&!s.has(li.dataset.slug))});
-}).catch(e=>console.error('data.json',e));
+chips.innerHTML=G.map(([k,s],i)=>`<button type="button" class="chip" aria-pressed="${i===0}" data-i="${i}">${esc(k)}<span class="n">${s?s.size:cards.length}</span></button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const s=G[+b.dataset.i][1];
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));cards.forEach(li=>li.hidden=!!s&&!s.has(li.dataset.slug))});
 })();
 </script>
 </body>

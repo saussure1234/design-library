@@ -7,7 +7,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { SND } from './sound.js';
 import { createTVShow } from './tvshow.js';
-import { createScene5 } from './sc5.js';
+import { createScene5 } from './sc5lh.js';   // 12/14 場面5を Lighthouse に（旧＝sc5.js 人の塔）
 import { createScene4 } from './sc4.js';
 
 const root = document.documentElement;
@@ -962,7 +962,7 @@ const SCN_G = [];
 // ---------- FV：今のサイトの粒の来方をコードで再現（真っ黒に白い粒）→ 文字がそろうと粒が止まり波紋 → 宇宙へ ----------
 // 速さ・数・形は今のサイトの映像（home-hero.mp4）を実測して合わせた：中心から外へ半径に比例して広がる（毎秒 約22%）、
 // 見えている粒は1コマ 15〜30 個、短い光の粒と細く長い筋が混ざる。
-const fvx = document.getElementById('fvx'), fvSum = document.getElementById('fsum'), fvv = document.getElementById('fvv');
+const fvx = document.getElementById('fvx'), fvSum = document.getElementById('fsum'), fvPre = document.getElementById('fpre'), fvv = document.getElementById('fvv');
 const tmpFv = new THREE.Vector3();
 let fvDark = 0, fvOpened = false;
 const fvFlash = (() => { const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = TR === 'b' ? 'position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 42%,#ffffff 0%,#eef9ff 45%,#cfe9fb 100%)' : 'position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(235,248,255,1) 0%,rgba(167,228,255,.55) 30%,rgba(0,0,0,0) 70%)'; document.body.appendChild(d); return d; })();
@@ -1050,6 +1050,7 @@ function fvLayout() {
   FV.A = sp ? [{ x: W * 0.05, y: H * 0.13, s: 2.0 }, { x: W * 0.95 - wsF[1] * 1.55, y: H * 0.36, s: 1.55 }, { x: W * 0.04, y: H * 0.55, s: 2.05 }]
     : [{ x: W * 0.16, y: H * 0.17, s: 1.15 }, { x: W * 0.36, y: H * 0.39, s: 1.15 }, { x: W * 0.84 - wsF[2] * 1.15, y: H * 0.6, s: 1.15 }];
   fvSum.style.top = (yB + FV.F * 1.25) + 'px';
+  if (fvPre) fvPre.style.top = (yB - Math.max(26, FV.F * 0.32)) + 'px';   // 12/14 To be a lighthouse.（3語の上）
 }
 if (TR === 'b') fvv.parentNode.insertBefore(fvFlash, fvv);   // 白い光は粒の層のすぐ下（穴の向こう）に
 function fvFrame(dt, t, Ps) {
@@ -1058,7 +1059,7 @@ function fvFrame(dt, t, Ps) {
   FV.cx += (FV.mx - FV.cx) * 0.05; FV.cy += (FV.my - FV.cy) * 0.05;
   if (FV.A.length) fvWords.forEach((w, i) => { const a = FV.A[i], b = FV.B[i], d = [26, 48, 18][i] * (1 - e);
     w.style.transform = `translate3d(${a.x + (b.x - a.x) * e - FV.cx * d}px,${a.y + (b.y - a.y) * e - FV.cy * d}px,0) scale(${a.s + (b.s - a.s) * e})`; });
-  const sv = clamp((p - 0.7) / 0.25); fvSum.style.opacity = sv; fvSum.style.transform = `translateY(${(1 - sv) * 14}px)`;
+  const sv = clamp((p - 0.7) / 0.25); fvSum.style.opacity = sv; fvSum.style.transform = `translateY(${(1 - sv) * 14}px)`; if (fvPre) { fvPre.style.opacity = sv; fvPre.style.transform = `translateY(${(1 - sv) * -10}px)`; }
   const out = 1 - sstep(0.62, 0.8, Ps);
   fvx.style.opacity = out; fvx.style.visibility = out < 0.01 ? 'hidden' : 'visible';
   hint.style.opacity = 1 - clamp(p / 0.2);
