@@ -1125,7 +1125,7 @@ function skipGate() {
 if (gateSeen !== null || location.hash) skipGate();   // 2回目以降・ページ内リンクで来た時は入口を出さない
 gate.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => enter(b.dataset.s === '1')));
 // ---------- STORY：1回のスクロールで次の場面まで進む（途中で止まらない） ----------
-const STOPS = [0.5, 1.55, 2.55, 3.55, 4.55, 5.55, 6.55];
+const STOPS = [0.5, 1.55, 2.55, 3.55, 4.55, 5.55];   // 12/14 場面6はなくし、05（灯台）で終わる
 let snapBusy = false, snapRaf = 0, wheelAcc = 0, wheelT = 0, lastSnap = 0, gestureLock = false;
 let snapFrom = null, snapSign = 0, revAcc = 0;
 function snapTo(pT) {
@@ -1526,7 +1526,7 @@ function frame() {
   if (sc5) {
     const d5 = Math.abs(Ps - 5.55), at5 = d5 < 0.32;
     sc5.group.visible = Math.abs(Ps - 5.2) < 1.3;
-    if (at5) s5T = Math.min(1, s5T + dt / 20); else if (d5 > 0.95) s5T = 0;
+    if (at5) s5T = Math.min(1, s5T + dt / 15); else if (d5 > 0.95) s5T = 0;
     if (sc5.group.visible) s5cam = sc5.update(t, dt, Math.max(s5T, 0.02)) || null;
     sc5.audio(SND.out(), sc5.group.visible ? 1 - sstep(0.25, 0.6, d5) : 0);
   }
@@ -1568,7 +1568,7 @@ function frame() {
   }
   // 場面6：板が揃って橋になる
   const l6 = sstep(0.12, 0.95, Ps - 6);
-  if (Ps > 4.8) updatePlanks(l6, t);
+  if (s6.planks) s6.planks.visible = false; if (s6.guide) s6.guide.visible = false;   // 場面6（橋）は出さない
   s6.guide.material.opacity = (0.15 + 0.4 * sstep(-0.6, 0, Ps - 6)) * (1 - sstep(0.5, 1, l6) * 0.6) * (1 - dawn);
   farStar.scale.setScalar(70 + dawn * 520); farStar.material.opacity = 0.85;
 
@@ -1593,8 +1593,8 @@ function frame() {
     if (v > 0.35 && !p.shown) reveal(p); if (v < 0.02 && p.shown) hide(p);
   });
   // HUD：場面番号と引き出し線
-  pn.textContent = String(Math.min(6, Math.max(0, Math.round(Ps - 0.3)))).padStart(2, '0');
-  pb.style.width = clamp(Ps / 6.9) * 100 + '%';
+  pn.textContent = String(Math.min(5, Math.max(0, Math.round(Ps - 0.3)))).padStart(2, '0');
+  pb.style.width = clamp(Ps / 5.9) * 100 + '%';
   const tagOn = false;   // 座標の表示は全部消す（So 11/24）
   if (tagOn) {
     tmpV.copy(T[k]).project(camera);

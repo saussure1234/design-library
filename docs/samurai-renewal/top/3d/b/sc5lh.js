@@ -33,7 +33,10 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
   group.scale.setScalar(SC); group.position.x += SP ? 1.7 : 2.6; group.position.z -= 1.5;   // 本線の朱い線が塔の手前を横切らないよう右奥へ
   // 線の向き（水平に倒した角度）。光はここで止まる
   const ld = (lineDir ? lineDir.clone() : new THREE.Vector3(0, 0, -1)); ld.y = 0; if (ld.lengthSq() < 1e-6) ld.set(0, 0, -1); ld.normalize();
-  const aimAng = Math.atan2(ld.x, ld.z);
+  // 止まる向き＝塔から本線（朱い線）の一番近い点へ。最後に光が線に届き、灯がその間に一列に並ぶ
+  const toLine = linePoint ? new THREE.Vector3(linePoint.x - (group.position.x - center.x), 0, linePoint.z - (group.position.z - center.z)) : null;
+  const aimAng = toLine && toLine.lengthSq() > 1 ? Math.atan2(toLine.x, toLine.z) : Math.atan2(ld.x, ld.z);
+  const lineDist = toLine ? toLine.length() / SC : 20;
 
   // ---------- 岩 ----------
   const ROCK_TOP = 1.15;
@@ -115,7 +118,7 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
 
   // ---------- 朱の光（最後に線の向きへ伸びる） ----------
   const rayU = { uG: { value: 0 }, uA: { value: 0 } };
-  const rayLen = (linePoint ? Math.max(8, Math.hypot(linePoint.x, linePoint.z) + 6) : 22) / SC;
+  const rayLen = (linePoint ? Math.max(8, Math.hypot(linePoint.x - (group.position.x - center.x), linePoint.z - (group.position.z - center.z))) : 22) / SC;
   const ray = new THREE.Mesh(G(new THREE.PlaneGeometry(rayLen, 0.06, 1, 1).translate(rayLen / 2, 0, 0)), M(new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: rayU,
     vertexShader: 'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -149,7 +152,7 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
   for (let i = 0; i < (SP ? 7 : 11); i++) {
     const a = rr(0, TAU), r = rr(9, SP ? 22 : 30);
     const s = mkGlow(rr(0.5, 0.9), new THREE.Color(0xdfe8ff)); s.position.set(Math.sin(a) * r, 0.1, Math.cos(a) * r); group.add(s);
-    sigs.push({ s, a, r, lit: 0, last: -9, ph: rr(0, TAU) });
+    sigs.push({ s, a, r, lit: 0, last: -9, ph: rr(0, TAU), home: s.position.clone(), base: s.scale.x });
   }
 
   // ---------- 光（塔を見せる弱い縁取り） ----------
@@ -187,7 +190,9 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
     beamB.visible = warmK < 0.98;
     beamB.material = beamM;
     lampCore.material.opacity = st.lit; lampCore.material.color.copy(WARM).lerp(SIG, warmK * 0.6);
-    lampHalo.material.opacity = st.lit * 0.38; lampHalo.material.color.copy(lampCore.material.color);
+    const flash = sstep(0.915, 0.935, p) * (1 - sstep(0.94, 0.99, p));   // 向きがそろった瞬間に一度強く光る
+    lampHalo.material.opacity = st.lit * (0.38 + flash * 0.5) + sstep(0.95, 1, p) * 0.12; lampHalo.material.color.copy(lampCore.material.color);
+    lampHalo.scale.setScalar(6.5 * (1 + flash * 1.6 + sstep(0.95, 1, p) * 0.25));
     lampL.intensity = st.lit * 18;
     glassM.opacity = 0.04 + st.lit * 0.22;
     seaU.uAng.value = st.ang; seaU.uOn.value = sstep(0.22, 0.32, p);
@@ -200,6 +205,15 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
       g.lit = Math.max(g.lit * Math.exp(-dt * 1.6), hit);
       g.s.material.opacity = (0.12 + 0.1 * Math.sin(t * 1.3 + g.ph)) * (1 - sstep(0.9, 1, p) * 0.4) + g.lit * 0.9;
       g.s.position.y = 0.1 + Math.sin(t * 0.8 + g.ph) * 0.08;
+      // 締めくくり：散らばっていた灯が朱に変わり、光の向き（本線）に沿って一列にそろう＝シグナルが見つかる
+      const f = sstep(0.93 + i * 0.004, 0.985 + i * 0.001, p);
+      if (f > 0) {
+        const d = 2.6 + (i + 1) / (sigs.length + 1) * Math.max(6, lineDist - 2.6);
+        g.s.position.x = lerp(g.home.x, Math.sin(aimAng) * d, f); g.s.position.z = lerp(g.home.z, Math.cos(aimAng) * d, f);
+        g.s.material.color.setRGB(0.87, 0.91, 1).lerp(SIG, f);
+        g.s.material.opacity = lerp(g.s.material.opacity, 0.85 + 0.15 * Math.sin(t * 2.4 - i * 0.6), f);
+        g.s.scale.setScalar(g.base * (1 + f * 0.6));
+      } else { g.s.position.x = g.home.x; g.s.position.z = g.home.z; g.s.material.color.setRGB(0.87, 0.91, 1); g.s.scale.setScalar(g.base); }
     });
     // 朱の光が線へ伸びる
     const rg = sstep(0.9, 0.995, p);
