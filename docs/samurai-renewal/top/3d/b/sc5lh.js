@@ -58,12 +58,16 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
 
   // ---------- 灯台 ----------
   const TOWER_H = 6.6, LAMP_Y = ROCK_TOP + TOWER_H + 0.62;
-  // 本線の朱い線は灯台の手前で止まり、短い朱の線で灯につながる（12/14 So）。出口＝線の続き（遠い光）の向き
-  let lineU = null, exitAng = aimAng, exitTilt = 0, link = null;
+  // 朱の線は灯台のふもとで終わる（12/14 So）：岩の頂を線の高さにそろえ、線が岩の縁に届くよう塔を置き直す。カメラも同じだけ上げる（lift）
+  let lineU = null, exitAng = aimAng, exitTilt = 0, lift = 0;
   if (lineCurve) {
-    const lamp = group.position.clone().add(new THREE.Vector3(0, LAMP_Y * SC, 0)); let bu = 0, bd = 1e9; const q = new THREE.Vector3();
-    for (let i = 0; i <= 3000; i++) { lineCurve.getPointAt(i / 3000, q); const d = q.distanceToSquared(lamp); if (d < bd) { bd = d; bu = i / 3000; } }
-    lineU = bu; link = lineCurve.getPointAt(bu).sub(group.position).divideScalar(SC);   // 灯から見た線の端（group の中の座標）
+    let bu = 0, bd = 1e9; const q = new THREE.Vector3();
+    for (let i = 0; i <= 3000; i++) { lineCurve.getPointAt(i / 3000, q); const d = (q.x - group.position.x) ** 2 + (q.z - group.position.z) ** 2; if (d < bd) { bd = d; bu = i / 3000; } }
+    const lp = lineCurve.getPointAt(bu), dir = new THREE.Vector3(group.position.x - lp.x, 0, group.position.z - lp.z).normalize();
+    lift = lp.y - (group.position.y + ROCK_TOP * SC);
+    group.position.set(lp.x + dir.x * 2.9 * SC, group.position.y + lift, lp.z + dir.z * 2.9 * SC);
+    lineU = bu;
+    const lamp = group.position.clone().add(new THREE.Vector3(0, LAMP_Y * SC, 0));
     const ahead = lineCurve.getPointAt(1).sub(lamp); exitAng = Math.atan2(ahead.x, ahead.z); exitTilt = -Math.atan2(ahead.y, Math.hypot(ahead.x, ahead.z));   // 出口＝奥の光
   }
   const white = M(new THREE.MeshPhysicalMaterial({ color: 0xdfe3ea, roughness: 0.78, metalness: 0, sheen: 0.6, sheenColor: new THREE.Color(0xc3d2f2), sheenRoughness: 0.5, envMap: envTex, envMapIntensity: 0.3 }));
@@ -133,15 +137,6 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
     fragmentShader: 'uniform float uG,uA;varying vec2 vU;void main(){float on=smoothstep(uG,uG-.03,vU.x);float head=exp(-pow((vU.x-uG)*40.,2.))*2.5;gl_FragColor=vec4(vec3(1.,.36,.13)*(on*(1.-vU.x*.4)+head*step(.001,uG))*uA,1.);}'
   })));
   ray.rotation.y = -Math.PI / 2 + aimAng; ray.position.y = LAMP_Y; ray.frustumCulled = false; group.add(ray);
-  // 線の端→灯をつなぐ朱の短い線
-  const linkU = { uA: { value: 0 }, uT: { value: 0 } };
-  if (link) {
-    const a0 = new THREE.Vector3(0, LAMP_Y, 0), cv = new THREE.QuadraticBezierCurve3(link.clone(), new THREE.Vector3((link.x) * 0.5, LAMP_Y + 0.6, link.z * 0.5), a0);
-    const lm = new THREE.Mesh(G(new THREE.TubeGeometry(cv, 48, 0.05, 6, false)), M(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: linkU,
-      vertexShader: 'varying vec2 vU;void main(){vU=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: 'uniform float uA,uT;varying vec2 vU;void main(){float p=pow(max(0.,sin(vU.x*40.-uT*5.)),16.);gl_FragColor=vec4(vec3(1.,.32,.11)*(1.6+p*2.)*uA,1.);}' })));
-    lm.frustumCulled = false; group.add(lm);
-  }
 
 
   // ---------- 海（粒の面）：光が当たった所だけ明るくなる ----------
@@ -185,7 +180,6 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
   function update(t, dt, p, ex = 0) {
     st.p = p; st.ex = ex;
     seaU.uT.value = t;
-    linkU.uT.value = t; linkU.uA.value = sstep(0.12, 0.3, p);   // 着いた時は線が灯につながっている
     // 灯が点る（少し瞬いてから）
     const ign = sstep(0.14, 0.24, p);
     const flick = ign > 0 && ign < 1 ? (0.55 + 0.45 * Math.sin(t * 37) * Math.sin(t * 13.3)) : 1;
@@ -207,13 +201,13 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
     const warmK = sstep(0.1, 0.35, ex);
     // 出口を照らす：止まった光の帯が強く・長く伸び、奥の光まで届く
     const reach = sstep(0.15, 0.8, ex);
-    beamU.uCol.value.copy(WARM).lerp(SIG, warmK * 0.3);
+    beamU.uCol.value.copy(WARM);
     beamU.uA.value = sstep(0.2, 0.3, p) * (1 + reach * 0.9);
     beamA.scale.set(1 + reach * 0.5, 1 + reach * 0.5, 1 + reach * 5);
     beamA.rotation.x = lerp(0.045, exitTilt, aim);
     beamB.visible = warmK < 0.98; beamB.scale.setScalar(1 - warmK * 0.9);
     beamB.material = beamM;
-    lampCore.material.opacity = st.lit; lampCore.material.color.copy(WARM).lerp(SIG, warmK * 0.6);
+    lampCore.material.opacity = st.lit; lampCore.material.color.copy(WARM);
     const flash = sstep(0.16, 0.26, ex) * (1 - sstep(0.3, 0.7, ex));   // 向きがそろった瞬間に一度強く光る
     lampHalo.material.opacity = st.lit * (0.38 + flash * 0.5) + warmK * 0.12; lampHalo.material.color.copy(lampCore.material.color);
     lampHalo.scale.setScalar(6.5 * (1 + flash * 1.6 + warmK * 0.25));
@@ -245,8 +239,8 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
     ray.rotation.y = -Math.PI / 2 + st.ang;
     // カメラ：灯が回る間は少し引いて上から海を見せ、最後は灯の高さへ
     const up = sstep(0.24, 0.5, p);
-    view.lookY = 5 - up * 1.2 + sstep(0.05, 0.9, ex) * 6;   // 照らす時は視線を上げて出口を画面に入れる
-    view.camHeight = 3 + up * 3.2;
+    view.lookY = 5 + lift - up * 1.2 + sstep(0.05, 0.9, ex) * 6;   // 照らす時は視線を上げて出口を画面に入れる
+    view.camHeight = 3 + lift + up * 3.2;
     return view;
   }
   function setCamera() { /* 互換のため */ }

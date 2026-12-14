@@ -370,17 +370,17 @@ dustLayer(Q.dustF, 230, 0.12, 0.42, 0.3, 6, 0.32, new THREE.Color().setRGB(.55, 
 
 // ---------- 1本の信号（朱の光の線）＝ 画面の中の朱はこれだけ ----------
 const fogGLSL = `uniform vec3 uFogC; uniform float uFogD; float fogF(float d){ return 1.-exp(-pow(d*uFogD,2.)); }`;
-const sigU = { uTime: U.time, uHead: { value: 0.02 }, uTail: { value: 0 }, uFogC: U.fogCol, uFogD: U.fogD };
+const sigU = { uTime: U.time, uHead: { value: 0.02 }, uTail: { value: 0 }, uFw: { value: 0.05 }, uFogC: U.fogCol, uFogD: U.fogD };
 {
   const g = new THREE.TubeGeometry(lineCurve, 1600, 0.028, 6, false);
   const m = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: sigU,
     vertexShader: `varying vec2 vUv; varying float vD; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vD=-mv.z; gl_Position=projectionMatrix*mv; }`,
     fragmentShader: `varying vec2 vUv; varying float vD; uniform float uTime, uHead; ${fogGLSL}
-      uniform float uTail;
+      uniform float uTail, uFw;
       void main(){ float x=vUv.x;
         float p=pow(max(0.,sin(x*260.-uTime*5.)),24.)*1.6 + pow(max(0.,sin(x*41.-uTime*2.2)),40.)*3.;
-        float vis=smoothstep(uHead+.05,uHead-.01,x)*smoothstep(uTail-.004,uTail+.004,x);
+        float vis=smoothstep(uHead+uFw,uHead-.01*uFw/.05,x)*smoothstep(uTail-.004,uTail+.004,x);
         vec3 c=vec3(1.,.30,.10)*(2.2+p*2.5) + vec3(1.,.8,.6)*p*.8;
         gl_FragColor=vec4(c*vis*(1.-fogF(vD)*.85),1.); }`,
   });
@@ -389,8 +389,8 @@ const sigU = { uTime: U.time, uHead: { value: 0.02 }, uTail: { value: 0 }, uFogC
   const m2 = new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: sigU,
     vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalMatrix*normal; vV=-mv.xyz; gl_Position=projectionMatrix*mv; }`,
-    fragmentShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; uniform float uHead, uTime, uTail; ${fogGLSL}
-      void main(){ float f=abs(dot(normalize(vN),normalize(vV))); float vis=smoothstep(uHead+.05,uHead-.01,vUv.x)*smoothstep(uTail-.004,uTail+.004,vUv.x);
+    fragmentShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; uniform float uHead, uTime, uTail, uFw; ${fogGLSL}
+      void main(){ float f=abs(dot(normalize(vN),normalize(vV))); float vis=smoothstep(uHead+uFw,uHead-.01*uFw/.05,vUv.x)*smoothstep(uTail-.004,uTail+.004,vUv.x);
         gl_FragColor=vec4(vec3(1.,.28,.08)*pow(f,3.)*.22*vis*(1.-fogF(length(vV))*.85),1.); }`,
   });
   scene.add(fx(new THREE.Mesh(g2, m2)));
@@ -1449,8 +1449,8 @@ function frame() {
   // 信号の頭・光
   const lineU = clamp(0.012 + Ps / 6.6 * 0.86);
   let headT = Math.max(lineU, 0.06);
-  if (sc5 && sc5.lineU != null && Ps > 4.6) { const ex = sstep(5.74, 6.5, Ps), cap = CAP5; void cap; headT = Math.min(headT, sc5.lineU - 0.048); void ex; }   // 朱の線は灯台で終わる。その先は灯台の光が照らす   // 灯台に着いた時は朱を出さない。2回目のスクロールで灯台から出口へ伸びる
-  sigU.uTail.value = 0;   // 線は灯台の灯で止まり、スクロールで出口へ伸びる
+  if (sc5 && sc5.lineU != null && Ps > 4.6) { const ex = sstep(5.74, 6.5, Ps), cap = CAP5; void cap; headT = Math.min(headT, sc5.lineU - 0.004); void ex; }   // 朱の線は灯台で終わる。その先は灯台の光が照らす   // 灯台に着いた時は朱を出さない。2回目のスクロールで灯台から出口へ伸びる
+  sigU.uTail.value = 0; sigU.uFw.value = (sc5 && sc5.lineU != null && Ps > 4.8 && Ps < 7.3) ? 0.004 : 0.05;   // 灯台の場面では線の端をはっきり止める   // 線は灯台の灯で止まり、スクロールで出口へ伸びる
   sigU.uHead.value += (headT - sigU.uHead.value) * 0.05;
   head.position.copy(lineCurve.getPointAt(clamp(sigU.uHead.value)));
   headCore.position.copy(head.position);
