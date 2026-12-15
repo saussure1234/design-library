@@ -29,7 +29,7 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
   }
 
   const group = new THREE.Group(); group.position.copy(center); scene.add(group);
-  const SC = SP ? 0.5 : 0.6;                       // 人の塔と同じカメラで灯台と海が収まる大きさ（灯の高さ≒注視点）
+  const SC = SP ? 0.62 : 0.78;                       // 人の塔と同じカメラで灯台と海が収まる大きさ（灯の高さ≒注視点）
   group.scale.setScalar(SC); group.position.x += SP ? 1.7 : 2.6; group.position.z -= 1.5;   // 本線の朱い線が塔の手前を横切らないよう右奥へ
   // 線の向き（水平に倒した角度）。光はここで止まる
   const ld = (lineDir ? lineDir.clone() : new THREE.Vector3(0, 0, -1)); ld.y = 0; if (ld.lengthSq() < 1e-6) ld.set(0, 0, -1); ld.normalize();
@@ -63,14 +63,14 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
   if (lineCurve) {
     let bu = 0, bd = 1e9; const q = new THREE.Vector3();
     for (let i = 0; i <= 3000; i++) { lineCurve.getPointAt(i / 3000, q); const d = (q.x - group.position.x) ** 2 + (q.z - group.position.z) ** 2; if (d < bd) { bd = d; bu = i / 3000; } }
-    const lp = lineCurve.getPointAt(bu), dir = new THREE.Vector3(group.position.x - lp.x, 0, group.position.z - lp.z).normalize();
-    lift = lp.y - (group.position.y + ROCK_TOP * SC);
-    group.position.set(lp.x + dir.x * 2.9 * SC, group.position.y + lift, lp.z + dir.z * 2.9 * SC);
+    const lp = lineCurve.getPointAt(bu), dir = lineCurve.getTangentAt(bu).setY(0).normalize();   // 線の進む先に塔を立てる＝画面では線の真上に塔（12/15 So：線は灯台の下の中央）
+    lift = lp.y - (group.position.y + (ROCK_TOP + 0.03) * SC);
+    group.position.set(lp.x + dir.x * 1.12 * SC, group.position.y + lift, lp.z + dir.z * 1.12 * SC);
     lineU = bu;
     const lamp = group.position.clone().add(new THREE.Vector3(0, LAMP_Y * SC, 0));
     const ahead = lineCurve.getPointAt(1).sub(lamp); exitAng = Math.atan2(ahead.x, ahead.z); exitTilt = -Math.atan2(ahead.y, Math.hypot(ahead.x, ahead.z));   // 出口＝奥の光
   }
-  const white = M(new THREE.MeshPhysicalMaterial({ color: 0xdfe3ea, roughness: 0.78, metalness: 0, sheen: 0.6, sheenColor: new THREE.Color(0xc3d2f2), sheenRoughness: 0.5, envMap: envTex, envMapIntensity: 0.3 }));
+  const white = M(new THREE.MeshPhysicalMaterial({ color: 0xf4f6fa, emissive: 0x3a4250, roughness: 0.7, metalness: 0, sheen: 0.6, sheenColor: new THREE.Color(0xd6e0f6), sheenRoughness: 0.5, envMap: envTex, envMapIntensity: 0.55 }));   // 夜でも白く立つ（12/15 So：灯台が目立たない）
   const dark = M(new THREE.MeshStandardMaterial({ color: 0x14171d, roughness: 0.55, metalness: 0.3, envMap: envTex, envMapIntensity: 0.4 }));
   {
     // 塔：裾が広がる、細い円錐台（ろくろ）
@@ -239,8 +239,8 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
     ray.rotation.y = -Math.PI / 2 + st.ang;
     // カメラ：灯が回る間は少し引いて上から海を見せ、最後は灯の高さへ
     const up = sstep(0.24, 0.5, p);
-    view.lookY = 5 + lift - up * 1.2 + sstep(0.05, 0.9, ex) * 6;   // 照らす時は視線を上げて出口を画面に入れる
-    view.camHeight = 3 + lift + up * 3.2;
+    view.lookY = 5 + lift + (LAMP_Y * SC - 5) * 0.75 - up * 1.2 + sstep(0.05, 0.9, ex) * 6;   // 照らす時は視線を上げて出口を画面に入れる
+    view.camHeight = 3 + lift + (LAMP_Y * SC - 5) * 0.5 + up * 3.2;
     return view;
   }
   function setCamera() { /* 互換のため */ }

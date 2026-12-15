@@ -281,6 +281,9 @@ if (!rockGeos.length) for (let r = 0; r < 4; r++) rockGeos.push(OLD['Rock' + r] 
 if (!shardGeos.length) shardGeos.push(new THREE.TetrahedronGeometry(0.16, 0));
 const rockMat = rockMaterial(new THREE.Color(0.07, 0.12, 0.24), 0x5d6677, rockSrcMat, 'rock');
 const dummy = new THREE.Object3D();
+// 灯台の場面から出口の光までの視線（と飛び込む道）には岩を置かない：光の前に黒い塊が浮くため（12/15）
+const EXIT_A = camCurve.getPoint(5 / 6), EXIT_B = lineCurve.getPoint(1), EXIT_D = EXIT_B.clone().sub(EXIT_A), EXIT_L = EXIT_D.length(); EXIT_D.normalize();
+const inExitCone = (p) => { const v = p.clone().sub(EXIT_A), a = v.dot(EXIT_D); if (a < 2 || a > EXIT_L + 40) return false; return v.addScaledVector(EXIT_D, -a).length() < 3 + a * 0.2; };
 function scatter(mesh, n, rMin, rMax, sMin, sMax, pw, clear) {
   let i = 0, tries = 0; const col = new THREE.Color();
   while (i < n && tries < n * 40) {
@@ -288,7 +291,7 @@ function scatter(mesh, n, rMin, rMax, sMin, sMax, pw, clear) {
     const u = rr(-0.02, 1.0), base = camCurve.getPoint(clamp(u));
     if (u < 0) base.z += -u * 600;
     const p = base.add(randDir().multiplyScalar(rMin + Math.pow(rnd(), pw) * (rMax - rMin)));
-    if (distToPath(p) < clear || nearHero(p)) continue;
+    if (distToPath(p) < clear || nearHero(p) || inExitCone(p)) continue;
     dummy.position.copy(p); dummy.rotation.set(rr(0, 6.3), rr(0, 6.3), rr(0, 6.3));
     const s = sMin + Math.pow(rnd(), 3) * (sMax - sMin) * (0.4 + 0.6 * clamp(distToPath(p) / 20));
     dummy.scale.set(s * rr(.7, 1.3), s * rr(.7, 1.3), s * rr(.7, 1.3)); dummy.updateMatrix();
@@ -1131,10 +1134,10 @@ const STOPS = [0.5, 1.55, 2.55, 3.55, 4.55, 5.55, 5.72];   // 5.72＝灯台の�
 let snapBusy = false, snapRaf = 0, wheelAcc = 0, wheelT = 0, lastSnap = 0, gestureLock = false;
 let snapFrom = null, snapSign = 0, revAcc = 0;
 function snapTo(pT) {
-  const y0 = scrollY, y1 = toY(pT), t0 = performance.now(), dur = 4200;
+  const y0 = scrollY, y1 = toY(pT), t0 = performance.now(), out = pT >= 7.9 && P > 5.6, dur = out ? 6400 : 4200;   // 出口→FEATURES は長く・一定の速さに近く
   snapSign = Math.sign(y1 - y0); snapFrom = STOPS.reduce((a, q) => Math.abs(q - P) < Math.abs(a - P) ? q : a, STOPS[0]); revAcc = 0;   // 引き返し用：どの場面から動き出したか   // 場面の切り替えはゆっくり（So 11/24）
   snapBusy = true; gestureLock = true; lastSnap = t0; cancelAnimationFrame(snapRaf);
-  const step = (now) => { const k = Math.min(1, (now - t0) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const step = (now) => { const k = Math.min(1, (now - t0) / dur), e = out ? 0.5 - 0.5 * Math.cos(Math.PI * k) : k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
     scrollTo(0, y0 + (y1 - y0) * e); if (k < 1) snapRaf = requestAnimationFrame(step); else setTimeout(() => { snapBusy = false; }, 120); };
   snapRaf = requestAnimationFrame(step);
 }
@@ -1404,7 +1407,7 @@ function frame() {
   if (Math.abs(P - Ps) < 1e-4) Ps = P;
   vel = (Ps - lastPs) / Math.max(dt, 1e-3); lastPs = Ps;
   const k = Math.min(7, Math.floor(Ps)), x = Ps - k, kk = Math.min(6, k);
-  const dawn = sstep(6.9, 7.45, Ps);
+  const dawn = sstep(6.75, 7.5, Ps);
 
   // 全部が生成りになったら描かない
   const hidden = Ps > 7.8;
@@ -1413,18 +1416,20 @@ function frame() {
   if (hidden) { panels.forEach((pn) => { pn.el.style.opacity = 0; pn.el.style.pointerEvents = 'none'; if (pn.shown) hide(pn); }); s4root.style.visibility = 'hidden'; fvx.style.visibility = 'hidden'; fvv.style.visibility = 'hidden'; hint.style.opacity = 0; skip3.classList.remove('show'); SND.update({ noise: 0, travel: 0, vel: 0, dawn: 1, fv: 0, day: 1, tv: 0 }); shows.forEach((sh) => sh.show.setLevel(0)); talk1.stop(); SND.people(hands.map(() => ({ mode: 'quiet' })), 0); if (sc5) sc5.audio(SND.out(), 0); return; }
 
   // カメラ
-  const s = camS(Ps); const sf = s - Math.floor(s); const travel = Math.sin(Math.PI * clamp(sf)) * (s < 6 ? 1 : 0);
+  // 出口（5.72）から先は場面6の跡へ寄り道せず、灯台の位置からまっすぐ照らされた光の中へ入る（12/15 So：FEATURES までなめらかに）
+  const Pc = Math.min(Ps, 5.72), kc = Math.floor(Pc), xc = Pc - kc, fly = sstep(5.72, 7.5, Ps);
+  const s = camS(Pc); const sf = s - Math.floor(s); const travel = Math.sin(Math.PI * clamp(sf)) * (s < 6 ? 1 : 0);
   const pos = camCurve.getPoint(s / 6);
-  const drift = Math.sin(Math.PI * clamp((x - 0.05) / 0.95)) * 1.4 * (k < 7 ? 1 : 0);
+  const drift = Math.sin(Math.PI * clamp((xc - 0.05) / 0.95)) * 1.4;
   const tgtA = T[Math.floor(s)], tgtB = T[Math.min(6, Math.ceil(s))];
   look.copy(tgtA).lerp(tgtB, ease(sf));
   { const w5 = (Math.floor(s) === 5 ? 1 - ease(sf) : 0) + (Math.ceil(s) === 5 && Math.floor(s) !== 5 ? ease(sf) : 0);
     if (s5cam && w5 > 0) { look.y += ((s5cam.lookY ?? 5) - 5) * w5; pos.y += ((s5cam.camHeight ?? 3) - 3) * w5; } }
   { const w4 = (Math.floor(s) === 4 ? 1 - ease(sf) : 0) + (Math.ceil(s) === 4 && Math.floor(s) !== 4 ? ease(sf) : 0); if (s4.lookTarget && w4 > 0) look.add(tmpV.copy(s4.lookTarget).sub(T[4]).multiplyScalar(w4)); }
-  pos.add(tmpV.copy(T[kk]).sub(pos).normalize().multiplyScalar(drift * (1 - dawn)));
+  pos.add(tmpV.copy(T[Math.min(6, kc)]).sub(pos).normalize().multiplyScalar(drift));
   const tan = camCurve.getTangent(clamp(s / 6, 0, 1));
   look.lerp(tmpV.copy(pos).add(tan.multiplyScalar(20)), travel * 0.65);
-  if (dawn > 0) { const e = ease(dawn); pos.lerp(DAWN_POS, e); look.lerp(farStar.position, e); }
+  if (fly > 0) { const e = fly * fly * (3 - 2 * fly) * 0.6 + fly * 0.4; pos.lerp(DAWN_POS, e); look.lerp(farStar.position, sstep(0, 0.35, fly)); }
   mouse.sx += (mouse.x - mouse.sx) * 0.04; mouse.sy += (mouse.y - mouse.sy) * 0.04;
   camera.position.copy(pos).add(tmpV.set(mouse.sx * 0.9, -mouse.sy * 0.6, 0));
   lookS.lerp(look, 0.12);
@@ -1433,10 +1438,10 @@ function frame() {
   if (SP) { const w2 = ease(clamp(1 - Math.abs(Ps - 2.55) / 0.7)), fv = 62 - 24 * w2;
     if (Math.abs(camera.fov - fv) > 0.05) { camera.fov = fv; camera.updateProjectionMatrix(); U.px.value = VH * DPR * 0.5 / Math.tan(THREE.MathUtils.degToRad(fv / 2)); } }
   camera.rotateZ(Math.sin(t * 0.21) * 0.012 + travel * 0.05 * Math.sign(vel || 1));
-  const sideT = (VW < 820) ? 0 : sideOf[k] * (1 - travel) * sstep(0.1, 0.4, x) * (1 - dawn);
+  const sideT = (VW < 820) ? 0 : sideOf[kc] * (1 - travel) * sstep(0.1, 0.4, xc) * (1 - fly);
   viewShift += (sideT - viewShift) * 0.06;
-  if (VW < 820) camera.setViewOffset(VW, VH, 0, VH * spOff[k] * (1 - travel) * (1 - dawn), VW, VH);
-  else camera.setViewOffset(VW, VH, viewShift * VW * 0.15, VH * pcOffY[k] * (1 - travel) * (1 - dawn), VW, VH);
+  if (VW < 820) camera.setViewOffset(VW, VH, 0, VH * spOff[kc] * (1 - travel) * (1 - fly), VW, VH);
+  else camera.setViewOffset(VW, VH, viewShift * VW * 0.15, VH * pcOffY[kc] * (1 - travel) * (1 - fly), VW, VH);
   U.camPos.value.copy(camera.position);
 
   // 場面の切り替え＝壊して繋ぐ（短く・強く）
@@ -1575,7 +1580,7 @@ function frame() {
   const l6 = sstep(0.12, 0.95, Ps - 6);
   if (s6.planks) s6.planks.visible = false; if (s6.guide) s6.guide.visible = false;   // 場面6（橋）は出さない
   s6.guide.material.opacity = (0.15 + 0.4 * sstep(-0.6, 0, Ps - 6)) * (1 - sstep(0.5, 1, l6) * 0.6) * (1 - dawn);
-  { const lit = sstep(5.6, 5.71, Ps); farStar.scale.setScalar(70 + lit * 90 + dawn * 520); farStar.material.opacity = 0.85 + lit * 0.15; farStar.material.color.setRGB(0.91, 0.93, 1).lerp(new THREE.Color(1, 0.82, 0.62), lit * (1 - dawn)); }   // 灯台の光が届くと出口が灯る
+  { const lit = sstep(5.6, 5.71, Ps); farStar.scale.setScalar(70 + lit * 90 + sstep(5.9, 7.2, Ps) ** 1.5 * 900 + dawn * 520); farStar.material.opacity = 0.85 + lit * 0.15; farStar.material.color.setRGB(0.91, 0.93, 1).lerp(new THREE.Color(1, 0.82, 0.62), lit * (1 - dawn)); }   // 灯台の光が届くと出口が灯る。近づくほど光が画面いっぱいに広がり、そのまま白に溶ける
 
   // 夜明け：霧が明るくなり、露出が上がり、最後は生成りの紙と同じ色に
   U.dawn.value = sstep(0.1, 0.9, dawn);
@@ -1615,7 +1620,7 @@ function frame() {
   } else { tag.style.opacity = 0; ll.style.opacity = lc.style.opacity = 0; tagScene = -1; }
 
   // ピント：止まっている間は主役、移動中は手前寄り
-  const fTarget = k >= 7 ? 40 : camera.position.distanceTo(T[kk]) * (1 - travel) + 14 * travel;
+  const fTarget = k >= 7 ? 40 : camera.position.distanceTo(fly > 0.02 ? farStar.position : T[Math.min(6, kc)]) * (1 - travel) + 14 * travel;
   U.focus.value += (fTarget - U.focus.value) * 0.1;
   dofPass.uniforms.uFocus.value = U.focus.value;
   dofPass.uniforms.uAp.value = 1.15 * (1 - dawn) * (1 - 0.7 * (1 - sstep(0.25, 0.7, Math.abs(Ps - 1.55))));
