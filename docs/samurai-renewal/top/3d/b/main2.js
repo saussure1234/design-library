@@ -1055,7 +1055,7 @@ function fvLayout() {
   FV.A = sp ? [{ x: W * 0.05, y: H * 0.13, s: 2.0 }, { x: W * 0.95 - wsF[1] * 1.55, y: H * 0.36, s: 1.55 }, { x: W * 0.04, y: H * 0.55, s: 2.05 }]
     : [{ x: W * 0.16, y: H * 0.17, s: 1.15 }, { x: W * 0.36, y: H * 0.39, s: 1.15 }, { x: W * 0.84 - wsF[2] * 1.15, y: H * 0.6, s: 1.15 }];
   fvSum.style.top = (yB + FV.F * 1.25) + 'px';
-  if (fvPre) fvPre.style.top = (yB - Math.max(26, FV.F * 0.32)) + 'px';   // 12/14 To be a lighthouse.（3語の上）
+  if (fvPre) fvPre.style.top = (yB - Math.max(38, FV.F * 0.4)) + 'px';   // 12/14 To be a lighthouse.（3語の上）
 }
 if (TR === 'b') fvv.parentNode.insertBefore(fvFlash, fvv);   // 白い光は粒の層のすぐ下（穴の向こう）に
 function fvFrame(dt, t, Ps) {

@@ -239,8 +239,8 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
     ray.rotation.y = -Math.PI / 2 + st.ang;
     // カメラ：灯が回る間は少し引いて上から海を見せ、最後は灯の高さへ
     const up = sstep(0.24, 0.5, p);
-    view.lookY = 5 + lift + (LAMP_Y * SC - 5) * 0.75 - up * 1.2 + sstep(0.05, 0.9, ex) * 6;   // 照らす時は視線を上げて出口を画面に入れる
-    view.camHeight = 3 + lift + (LAMP_Y * SC - 5) * 0.5 + up * 3.2;
+    view.lookY = 5 + lift + (LAMP_Y * SC - 5) * 0.75 - up * 1.2 + sstep(0.05, 0.9, ex) * 0.6;   // 照らす時：カメラを下げて見上げる（12/16 So：上半分が空く→灯台を画面の中ほどに）
+    view.camHeight = 3 + lift + (LAMP_Y * SC - 5) * 0.5 + up * 3.2 - sstep(0.05, 0.9, ex) * 5;
     return view;
   }
   function setCamera() { /* 互換のため */ }
