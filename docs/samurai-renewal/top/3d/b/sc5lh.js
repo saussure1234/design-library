@@ -176,6 +176,7 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
   // ---------- 動き ----------
   const st = { p: 0, ex: 0, ang: exitAng + Math.PI * 0.6, spd: 0, lit: 0, aim: 0, evs: [] };
   const view = { lookY: 5, camHeight: 3 };
+  const LHT = { h: 4, l: 5 };   // 照らす時のカメラ：高さ+4・視点+5（12/16 So：灯台・光・光の先を一画面に）
   let lastIgn = false, lastAim = false;
   function update(t, dt, p, ex = 0) {
     st.p = p; st.ex = ex;
@@ -239,8 +240,8 @@ export async function createScene5({ THREE, scene, center, quality = 'pc', rende
     ray.rotation.y = -Math.PI / 2 + st.ang;
     // カメラ：灯が回る間は少し引いて上から海を見せ、最後は灯の高さへ
     const up = sstep(0.24, 0.5, p);
-    view.lookY = 5 + lift + (LAMP_Y * SC - 5) * 0.75 - up * 1.2 + sstep(0.05, 0.9, ex) * 0.6;   // 照らす時：カメラを下げて見上げる（12/16 So：上半分が空く→灯台を画面の中ほどに）
-    view.camHeight = 3 + lift + (LAMP_Y * SC - 5) * 0.5 + up * 3.2 - sstep(0.05, 0.9, ex) * 5;
+    view.lookY = 5 + lift + (LAMP_Y * SC - 5) * 0.75 - up * 1.2 + sstep(0.05, 0.9, ex) * LHT.l;   // 照らす時：上から見下ろしたまま、灯台・光・光の先がそろう位置へ（12/16 So）
+    view.camHeight = 3 + lift + (LAMP_Y * SC - 5) * 0.5 + up * 3.2 + sstep(0.05, 0.9, ex) * LHT.h;
     return view;
   }
   function setCamera() { /* 互換のため */ }
