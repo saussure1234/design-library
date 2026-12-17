@@ -171,7 +171,13 @@
       if (B.x >= A.x + A.w - 1 && B.y < A.y + A.h) {
         const x0 = A.x + A.w + 8, y0 = A.y + A.h / 2, x1 = B.x - 10, y1 = clamp(y0, B.y + 8, B.y + B.h - 8);
         P.pl(Math.abs(y1 - y0) < 1 ? [[x0, y0], [x1, y1]] : [[x0, y0], [(x0 + x1) / 2, y0], [(x0 + x1) / 2, y1], [x1, y1]], 'ink');
-        return P.pl([[x1 - ah, y1 - ah * .7], [x1, y1], [x1 - ah, y1 + ah * .7]], 'ink');
+        const it = P.pl([[x1 - ah, y1 - ah * .7], [x1, y1], [x1 - ah, y1 + ah * .7]], 'ink'); it.tip = [x1, y1]; it.side = 'r'; return it;
+      }
+      /* 左にあれば左向きの横矢印（12/16 3列のカード：実行・伴走の左に画面） */
+      if (B.x + B.w <= A.x + 1 && B.y + B.h > A.y) {
+        const x0 = A.x - 8, y0 = A.y + A.h / 2, x1 = B.x + B.w + 10, y1 = clamp(y0, B.y + 8, B.y + B.h - 8);
+        P.pl(Math.abs(y1 - y0) < 1 ? [[x0, y0], [x1, y1]] : [[x0, y0], [(x0 + x1) / 2, y0], [(x0 + x1) / 2, y1], [x1, y1]], 'ink');
+        const it = P.pl([[x1 + ah, y1 - ah * .7], [x1, y1], [x1 + ah, y1 + ah * .7]], 'ink'); it.tip = [x1, y1]; it.side = 'l'; return it;
       }
       const x0 = A.x + A.w / 2, y0 = A.y + A.h + LBL + 12, x1 = clamp(x0, B.x + 12, B.x + B.w - 12), y1 = B.y - 12;
       P.pl(Math.abs(x1 - x0) < 1 ? [[x0, y0], [x1, y1]] : [[x0, y0], [x0, (y0 + y1) / 2], [x1, (y0 + y1) / 2], [x1, y1]], 'ink');
@@ -199,7 +205,7 @@
       lastLine().done = head(2, B); }
     /* 4. 画面へ＝可視化 */
     const S = Bs[+(f.dataset.to || 0)];
-    if (S) { const it = link(N[2], S); it.done = put(sl(3), it.tip[0] - 10, it.tip[1] - 12, 'translate(-100%,-50%)'); }
+    if (S) { const it = link(N[2], S); it.done = it.side === 'l' ? put(sl(3), (it.tip[0] + N[2].x - 8) / 2, it.tip[1] - 8, 'translate(-50%,-100%)') : put(sl(3), it.tip[0] - 10, it.tip[1] - 12, 'translate(-100%,-50%)'); }
   }
 
   /* ---------- 1つの図：計測 → 線の列 → 時間で描き進む ---------- */

@@ -17,7 +17,15 @@
       '会社概要 | Samurai Style Indonesia': 'About Us | Samurai Style Indonesia',
       '代表者': 'Representative',
       '※要確認': 'To be confirmed',
-      'AI検索の最適化（LLMOHack Indonesia）、インドネシアのネットショップ向けツールの提供（Tumbuhkan）': 'AI search optimization (LLMOHack Indonesia) and tools for online shops in Indonesia (Tumbuhkan)'
+      'AI検索の最適化（LLMOHack Indonesia）、インドネシアのネットショップ向けツールの提供（Tumbuhkan）、インドネシア進出支援': 'AI search optimization (LLMOHack Indonesia), tools for online shops in Indonesia (Tumbuhkan) and Indonesia market entry support',
+      'インドネシア進出支援 | Samurai Style Indonesia': 'Indonesia Expansion Support | Samurai Style Indonesia',
+      '代表': 'President Director',
+      'ディレクター（日本窓口）': 'Director, Japan Desk',
+      'アドバイザー（サムライスタイル株式会社 代表取締役）': 'Advisor (CEO, Samurai Style Japan)',
+      '仮説立案': 'Hypothesis',
+      '戦略策定': 'Strategy',
+      '施策実行': 'Execution',
+      '中長期の事業拡大': 'Long-term growth'
     },
     id: {
       'AI検索の最適化（LLMO）': 'Optimasi pencarian AI (LLMO)',
@@ -32,7 +40,15 @@
       '会社概要 | Samurai Style Indonesia': 'Profil Perusahaan | Samurai Style Indonesia',
       '代表者': 'Perwakilan',
       '※要確認': 'Akan dikonfirmasi',
-      'AI検索の最適化（LLMOHack Indonesia）、インドネシアのネットショップ向けツールの提供（Tumbuhkan）': 'Optimasi pencarian AI (LLMOHack Indonesia) dan penyediaan tools untuk toko online di Indonesia (Tumbuhkan)'
+      'AI検索の最適化（LLMOHack Indonesia）、インドネシアのネットショップ向けツールの提供（Tumbuhkan）、インドネシア進出支援': 'Optimasi pencarian AI (LLMOHack Indonesia), penyediaan tools untuk toko online di Indonesia (Tumbuhkan), dan dukungan ekspansi ke Indonesia',
+      'インドネシア進出支援 | Samurai Style Indonesia': 'Dukungan Ekspansi ke Indonesia | Samurai Style Indonesia',
+      '代表': 'Presiden Direktur',
+      'ディレクター（日本窓口）': 'Direktur, Japan Desk',
+      'アドバイザー（サムライスタイル株式会社 代表取締役）': 'Penasihat (CEO, Samurai Style Japan)',
+      '仮説立案': 'Hipotesis',
+      '戦略策定': 'Strategi',
+      '施策実行': 'Eksekusi',
+      '中長期の事業拡大': 'Pertumbuhan jangka panjang'
     }
   };
   if (!T[L]) return;
