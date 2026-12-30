@@ -10,9 +10,12 @@
     const raw = Uint8Array.from(atob(q[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
     const K = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     const get = async f => {
-      const r = await fetch(f, { cache: 'no-cache' });
-      if (!r.ok) throw Error(f);
-      const b = new Uint8Array(await r.arrayBuffer());
+      let b;
+      for (let i = 0; !b; i++) try { /* 回線が弱い時は、少し待って4回まで読み直す */
+        const r = await fetch(f, { cache: 'no-cache' });
+        if (!r.ok) throw Error(f);
+        b = new Uint8Array(await r.arrayBuffer());
+      } catch (e) { if (i > 2) throw e; await new Promise(w => setTimeout(w, 1500 * (i + 1))); }
       return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, K, b.slice(12)));
     };
     window.IM = {};
