@@ -1,0 +1,36 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>競合の動き</title></head>
+<body><header id="h"></header><main id="m"><p style="font:16px/1.7 sans-serif;padding:24px">読み込んでいます</p></main><div id="w"></div>
+<script>
+(async () => {
+  const say = t => document.getElementById('m').firstElementChild.textContent = t;
+  const q = location.hash.slice(1).match(/^([\w-]{22})(?:\.|$)/);
+  if (!q) return say('このリンクだけでは開けません。もらったリンクを、最後まで全部コピーして開いてください。');
+  window.PRE = q[1] + '.';
+  try {
+    const raw = Uint8Array.from(atob(q[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const K = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    const get = async f => {
+      let b;
+      for (let i = 0; !b; i++) try { /* 回線が弱い時は、少し待って4回まで読み直す */
+        const r = await fetch(f, { cache: 'no-cache' });
+        if (!r.ok) throw Error(f);
+        b = new Uint8Array(await r.arrayBuffer());
+      } catch (e) { if (i > 2) throw e; await new Promise(w => setTimeout(w, 1500 * (i + 1))); }
+      return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, K, b.slice(12)));
+    };
+    window.IM = {};
+    window.LOAD = async k => {
+      const b = await get('k' + k + '.bin'), n = new DataView(b.buffer).getUint32(0, true);
+      let p = 4 + n;
+      for (const [name, len] of JSON.parse(new TextDecoder().decode(b.slice(4, p)))) {
+        IM[name] = URL.createObjectURL(new Blob([b.slice(p, p + len)], { type: 'image/webp' }));
+        p += len;
+      }
+      fill();
+    };
+    const m = JSON.parse(new TextDecoder().decode(await get('m.bin')));
+    document.head.appendChild(document.createElement('style')).textContent = m.css;
+    document.body.appendChild(document.createElement('script')).textContent = m.js;
+  } catch (e) { say('開けませんでした。リンクが途中で切れていないか確かめて、もう一度開いてください。'); }
+})();
+</script></body></html>
